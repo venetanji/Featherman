@@ -1,0 +1,50 @@
+<PlistInfoProjectFile>
+  <PropertyGroup Type="Plist" Name="loading" ID="b8e072b5-a94c-4628-9e30-aa69d1d42595" Version="2.3.2.3" />
+  <Content ExportType="Png" SortAlgorithm="MaxRects" PicturePadding="0" AllowRotation="True" AllowAnySize="False" AllowTrim="True" ctype="PlistInfoData">
+    <ImageFiles>
+      <FilePathData Path="spritesheets/loading/loading_00000.png" />
+      <FilePathData Path="spritesheets/loading/loading_00001.png" />
+      <FilePathData Path="spritesheets/loading/loading_00002.png" />
+      <FilePathData Path="spritesheets/loading/loading_00003.png" />
+      <FilePathData Path="spritesheets/loading/loading_00004.png" />
+      <FilePathData Path="spritesheets/loading/loading_00005.png" />
+      <FilePathData Path="spritesheets/loading/loading_00006.png" />
+      <FilePathData Path="spritesheets/loading/loading_00007.png" />
+      <FilePathData Path="spritesheets/loading/loading_00008.png" />
+      <FilePathData Path="spritesheets/loading/loading_00009.png" />
+      <FilePathData Path="spritesheets/loading/loading_00010.png" />
+      <FilePathData Path="spritesheets/loading/loading_00011.png" />
+      <FilePathData Path="spritesheets/loading/loading_00012.png" />
+      <FilePathData Path="spritesheets/loading/loading_00013.png" />
+      <FilePathData Path="spritesheets/loading/loading_00014.png" />
+      <FilePathData Path="spritesheets/loading/loading_00015.png" />
+      <FilePathData Path="spritesheets/loading/loading_00016.png" />
+      <FilePathData Path="spritesheets/loading/loading_00017.png" />
+      <FilePathData Path="spritesheets/loading/loading_00018.png" />
+      <FilePathData Path="spritesheets/loading/loading_00019.png" />
+      <FilePathData Path="spritesheets/loading/loading_00020.png" />
+      <FilePathData Path="spritesheets/loading/loading_000201.png" />
+      <FilePathData Path="spritesheets/loading/loading_00021.png" />
+      <FilePathData Path="spritesheets/loading/loading_00022.png" />
+      <FilePathData Path="spritesheets/loading/loading_00023.png" />
+      <FilePathData Path="spritesheets/loading/loading_00024.png" />
+      <FilePathData Path="spritesheets/loading/loading_00025.png" />
+      <FilePathData Path="spritesheets/loading/loading_00026.png" />
+      <FilePathData Path="spritesheets/loading/loading_00027.png" />
+      <FilePathData Path="spritesheets/loading/loading_00028.png" />
+      <FilePathData Path="spritesheets/loading/loading_00029.png" />
+      <FilePathData Path="spritesheets/loading/loading_00030.png" />
+      <FilePathData Path="spritesheets/loading/loading_00031.png" />
+      <FilePathData Path="spritesheets/loading/loading_00032.png" />
+      <FilePathData Path="spritesheets/loading/loading_00033.png" />
+      <FilePathData Path="spritesheets/loading/loading_00034.png" />
+      <FilePathData Path="spritesheets/loading/loading_00035.png" />
+      <FilePathData Path="spritesheets/loading/loading_00036.png" />
+      <FilePathData Path="spritesheets/loading/loading_00037.png" />
+      <FilePathData Path="spritesheets/loading/loading_00038.png" />
+      <FilePathData Path="spritesheets/loading/loading_00039.png" />
+      <FilePathData Path="spritesheets/loading/loading_00040.png" />
+    </ImageFiles>
+    <MaxSize Width="2048" Height="2048" />
+  </Content>
+</PlistInfoProjectFile>

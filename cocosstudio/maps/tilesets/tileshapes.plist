@@ -1,0 +1,1713 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<dict>
+    <key>metadata</key>
+        <dict>
+            <key>format</key>
+            <integer>1</integer>
+        </dict>
+        <key>bodies</key>
+		<dict>
+
+			<key>set1island1</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 107.50000,168.00000 }</string>	
+								<string>{ 98.00000,237.00000 }</string>	
+								<string>{ 107.50000,368.00000 }</string>	
+								<string>{ 118.00000,391.50000 }</string>	
+								<string>{ 179.00000,370.50000 }</string>	
+								<string>{ 192.50000,256.00000 }</string>	
+								<string>{ 183.00000,168.50000 }</string>	
+								<string>{ 150.00000,142.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 166.00000,395.00000 }</string>	
+								<string>{ 179.00000,370.50000 }</string>	
+								<string>{ 118.00000,391.50000 }</string>	
+								<string>{ 143.00000,404.50000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set1island2</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 245.00000,209.50000 }</string>	
+								<string>{ 167.50000,201.00000 }</string>	
+								<string>{ 105.50000,230.00000 }</string>	
+								<string>{ 190.50000,265.00000 }</string>	
+								<string>{ 248.00000,247.50000 }</string>	
+								<string>{ 255.00000,223.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 105.50000,230.00000 }</string>	
+								<string>{ 93.50000,263.00000 }</string>	
+								<string>{ 98.50000,299.00000 }</string>	
+								<string>{ 117.50000,357.00000 }</string>	
+								<string>{ 138.00000,372.50000 }</string>	
+								<string>{ 139.00000,372.50000 }</string>	
+								<string>{ 182.50000,335.00000 }</string>	
+								<string>{ 190.50000,265.00000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set2island1</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 223.00000,311.50000 }</string>	
+								<string>{ 269.00000,346.50000 }</string>	
+								<string>{ 314.00000,354.50000 }</string>	
+								<string>{ 315.00000,354.50000 }</string>	
+								<string>{ 369.50000,261.00000 }</string>	
+								<string>{ 324.00000,223.50000 }</string>	
+								<string>{ 245.50000,228.00000 }</string>	
+								<string>{ 216.50000,259.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 378.50000,295.00000 }</string>	
+								<string>{ 369.50000,261.00000 }</string>	
+								<string>{ 315.00000,354.50000 }</string>	
+								<string>{ 367.50000,329.00000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set2island2</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 222.00000,336.50000 }</string>	
+								<string>{ 279.00000,368.50000 }</string>	
+								<string>{ 280.00000,368.50000 }</string>	
+								<string>{ 350.50000,356.00000 }</string>	
+								<string>{ 375.50000,262.00000 }</string>	
+								<string>{ 324.50000,199.00000 }</string>	
+								<string>{ 248.50000,217.00000 }</string>	
+								<string>{ 206.50000,270.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 324.50000,199.00000 }</string>	
+								<string>{ 375.50000,262.00000 }</string>	
+								<string>{ 362.00000,219.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 375.50000,262.00000 }</string>	
+								<string>{ 350.50000,356.00000 }</string>	
+								<string>{ 399.50000,321.00000 }</string>	
+								<string>{ 402.50000,294.00000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set2island3</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 374.50000,357.00000 }</string>	
+								<string>{ 391.50000,263.00000 }</string>	
+								<string>{ 350.50000,209.00000 }</string>	
+								<string>{ 272.00000,203.50000 }</string>	
+								<string>{ 211.50000,248.00000 }</string>	
+								<string>{ 294.00000,350.50000 }</string>	
+								<string>{ 337.00000,386.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 209.50000,318.00000 }</string>	
+								<string>{ 233.50000,375.00000 }</string>	
+								<string>{ 252.00000,388.50000 }</string>	
+								<string>{ 253.00000,388.50000 }</string>	
+								<string>{ 270.00000,384.50000 }</string>	
+								<string>{ 294.00000,350.50000 }</string>	
+								<string>{ 211.50000,248.00000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set2island4</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 359.00000,226.50000 }</string>	
+								<string>{ 281.00000,215.50000 }</string>	
+								<string>{ 247.50000,227.00000 }</string>	
+								<string>{ 224.50000,252.00000 }</string>	
+								<string>{ 261.00000,352.50000 }</string>	
+								<string>{ 330.00000,339.50000 }</string>	
+								<string>{ 368.50000,306.00000 }</string>	
+								<string>{ 377.50000,264.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 207.00000,318.50000 }</string>	
+								<string>{ 222.00000,338.50000 }</string>	
+								<string>{ 260.00000,352.50000 }</string>	
+								<string>{ 261.00000,352.50000 }</string>	
+								<string>{ 224.50000,252.00000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set2island5</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 384.00000,220.50000 }</string>	
+								<string>{ 315.00000,208.50000 }</string>	
+								<string>{ 204.00000,233.50000 }</string>	
+								<string>{ 117.50000,324.00000 }</string>	
+								<string>{ 238.00000,356.50000 }</string>	
+								<string>{ 378.00000,342.50000 }</string>	
+								<string>{ 421.00000,301.50000 }</string>	
+								<string>{ 424.50000,251.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 165.00000,386.50000 }</string>	
+								<string>{ 166.00000,386.50000 }</string>	
+								<string>{ 238.00000,356.50000 }</string>	
+								<string>{ 117.50000,324.00000 }</string>	
+								<string>{ 130.50000,374.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 378.00000,342.50000 }</string>	
+								<string>{ 238.00000,356.50000 }</string>	
+								<string>{ 301.00000,362.50000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set2island6</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 280.00000,338.50000 }</string>	
+								<string>{ 281.00000,338.50000 }</string>	
+								<string>{ 324.00000,331.50000 }</string>	
+								<string>{ 367.00000,302.50000 }</string>	
+								<string>{ 367.00000,248.50000 }</string>	
+								<string>{ 290.00000,231.50000 }</string>	
+								<string>{ 227.00000,259.50000 }</string>	
+								<string>{ 218.50000,309.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 367.00000,248.50000 }</string>	
+								<string>{ 367.00000,302.50000 }</string>	
+								<string>{ 379.50000,271.00000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set3island1</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 209.00000,530.50000 }</string>	
+								<string>{ 249.00000,562.50000 }</string>	
+								<string>{ 316.00000,563.50000 }</string>	
+								<string>{ 367.00000,531.50000 }</string>	
+								<string>{ 409.00000,456.50000 }</string>	
+								<string>{ 262.50000,334.00000 }</string>	
+								<string>{ 207.00000,398.50000 }</string>	
+								<string>{ 186.50000,466.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 482.00000,186.50000 }</string>	
+								<string>{ 371.00000,163.50000 }</string>	
+								<string>{ 290.00000,221.50000 }</string>	
+								<string>{ 409.00000,456.50000 }</string>	
+								<string>{ 471.50000,412.00000 }</string>	
+								<string>{ 512.50000,357.00000 }</string>	
+								<string>{ 532.50000,264.00000 }</string>	
+								<string>{ 519.50000,221.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 290.00000,221.50000 }</string>	
+								<string>{ 371.00000,163.50000 }</string>	
+								<string>{ 316.00000,187.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 262.50000,334.00000 }</string>	
+								<string>{ 409.00000,456.50000 }</string>	
+								<string>{ 290.00000,221.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 249.00000,562.50000 }</string>	
+								<string>{ 279.00000,569.50000 }</string>	
+								<string>{ 280.00000,569.50000 }</string>	
+								<string>{ 316.00000,563.50000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set3island2</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 478.00000,141.50000 }</string>	
+								<string>{ 408.00000,134.50000 }</string>	
+								<string>{ 319.50000,153.00000 }</string>	
+								<string>{ 208.50000,315.00000 }</string>	
+								<string>{ 233.50000,381.00000 }</string>	
+								<string>{ 512.50000,372.00000 }</string>	
+								<string>{ 549.50000,294.00000 }</string>	
+								<string>{ 541.50000,197.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 247.00000,576.50000 }</string>	
+								<string>{ 317.00000,592.50000 }</string>	
+								<string>{ 318.00000,592.50000 }</string>	
+								<string>{ 478.50000,410.00000 }</string>	
+								<string>{ 233.50000,381.00000 }</string>	
+								<string>{ 206.50000,436.00000 }</string>	
+								<string>{ 201.50000,516.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 208.50000,315.00000 }</string>	
+								<string>{ 319.50000,153.00000 }</string>	
+								<string>{ 251.50000,190.00000 }</string>	
+								<string>{ 214.50000,237.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 446.00000,534.50000 }</string>	
+								<string>{ 472.50000,490.00000 }</string>	
+								<string>{ 478.50000,410.00000 }</string>	
+								<string>{ 318.00000,592.50000 }</string>	
+								<string>{ 393.00000,577.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 233.50000,381.00000 }</string>	
+								<string>{ 478.50000,410.00000 }</string>	
+								<string>{ 512.50000,372.00000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set4island1</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 126.50000,308.00000 }</string>	
+								<string>{ 223.00000,337.50000 }</string>	
+								<string>{ 224.00000,337.50000 }</string>	
+								<string>{ 332.00000,278.50000 }</string>	
+								<string>{ 233.00000,236.50000 }</string>	
+								<string>{ 162.00000,239.50000 }</string>	
+								<string>{ 124.00000,260.50000 }</string>	
+								<string>{ 115.50000,285.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 357.00000,185.50000 }</string>	
+								<string>{ 286.00000,185.50000 }</string>	
+								<string>{ 247.50000,206.00000 }</string>	
+								<string>{ 233.00000,236.50000 }</string>	
+								<string>{ 332.00000,278.50000 }</string>	
+								<string>{ 401.00000,270.50000 }</string>	
+								<string>{ 415.50000,250.00000 }</string>	
+								<string>{ 409.50000,215.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 332.00000,278.50000 }</string>	
+								<string>{ 224.00000,337.50000 }</string>	
+								<string>{ 284.00000,326.50000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set4island2</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 387.00000,240.50000 }</string>	
+								<string>{ 347.00000,208.50000 }</string>	
+								<string>{ 288.00000,192.50000 }</string>	
+								<string>{ 209.00000,193.50000 }</string>	
+								<string>{ 267.50000,277.00000 }</string>	
+								<string>{ 332.00000,318.50000 }</string>	
+								<string>{ 382.00000,306.50000 }</string>	
+								<string>{ 403.50000,280.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 165.00000,281.50000 }</string>	
+								<string>{ 216.50000,290.00000 }</string>	
+								<string>{ 267.50000,277.00000 }</string>	
+								<string>{ 209.00000,193.50000 }</string>	
+								<string>{ 150.50000,228.00000 }</string>	
+								<string>{ 145.50000,254.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 331.00000,318.50000 }</string>	
+								<string>{ 332.00000,318.50000 }</string>	
+								<string>{ 267.50000,277.00000 }</string>	
+								<string>{ 288.00000,304.50000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set4island3</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 119.00000,346.50000 }</string>	
+								<string>{ 120.00000,346.50000 }</string>	
+								<string>{ 204.00000,304.50000 }</string>	
+								<string>{ 353.00000,206.50000 }</string>	
+								<string>{ 247.00000,208.50000 }</string>	
+								<string>{ 143.00000,267.50000 }</string>	
+								<string>{ 107.50000,315.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 384.50000,222.00000 }</string>	
+								<string>{ 353.00000,206.50000 }</string>	
+								<string>{ 256.00000,293.50000 }</string>	
+								<string>{ 399.00000,306.50000 }</string>	
+								<string>{ 412.50000,296.00000 }</string>	
+								<string>{ 416.50000,262.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 353.00000,206.50000 }</string>	
+								<string>{ 204.00000,304.50000 }</string>	
+								<string>{ 256.00000,293.50000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set5island1</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 287.50000,224.00000 }</string>	
+								<string>{ 234.50000,215.00000 }</string>	
+								<string>{ 216.00000,232.50000 }</string>	
+								<string>{ 216.50000,292.00000 }</string>	
+								<string>{ 239.00000,310.50000 }</string>	
+								<string>{ 240.00000,310.50000 }</string>	
+								<string>{ 303.50000,259.00000 }</string>	
+								<string>{ 305.50000,242.00000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set5island2</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 250.00000,334.50000 }</string>	
+								<string>{ 251.00000,334.50000 }</string>	
+								<string>{ 299.00000,315.50000 }</string>	
+								<string>{ 314.50000,286.00000 }</string>	
+								<string>{ 293.00000,213.50000 }</string>	
+								<string>{ 217.50000,272.00000 }</string>	
+								<string>{ 215.50000,316.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 217.50000,272.00000 }</string>	
+								<string>{ 293.00000,213.50000 }</string>	
+								<string>{ 244.00000,195.50000 }</string>	
+								<string>{ 210.50000,205.00000 }</string>	
+								<string>{ 195.50000,236.00000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set6island1</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 107.50000,226.00000 }</string>	
+								<string>{ 126.50000,254.00000 }</string>	
+								<string>{ 250.00000,286.50000 }</string>	
+								<string>{ 194.00000,210.50000 }</string>	
+								<string>{ 162.50000,182.00000 }</string>	
+								<string>{ 114.00000,191.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 250.00000,286.50000 }</string>	
+								<string>{ 251.00000,286.50000 }</string>	
+								<string>{ 301.00000,177.50000 }</string>	
+								<string>{ 278.00000,165.50000 }</string>	
+								<string>{ 233.00000,167.50000 }</string>	
+								<string>{ 194.00000,210.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 325.50000,221.00000 }</string>	
+								<string>{ 301.00000,177.50000 }</string>	
+								<string>{ 251.00000,286.50000 }</string>	
+								<string>{ 285.00000,280.50000 }</string>	
+								<string>{ 319.00000,254.50000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>set6island2</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 225.00000,311.50000 }</string>	
+								<string>{ 226.00000,311.50000 }</string>	
+								<string>{ 200.50000,208.00000 }</string>	
+								<string>{ 191.50000,249.00000 }</string>	
+								<string>{ 187.00000,297.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 171.50000,141.00000 }</string>	
+								<string>{ 132.50000,174.00000 }</string>	
+								<string>{ 116.00000,241.50000 }</string>	
+								<string>{ 138.00000,252.50000 }</string>	
+								<string>{ 178.00000,238.50000 }</string>	
+								<string>{ 200.50000,208.00000 }</string>	
+								<string>{ 213.50000,186.00000 }</string>	
+								<string>{ 211.50000,151.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 297.00000,196.50000 }</string>	
+								<string>{ 271.00000,191.50000 }</string>	
+								<string>{ 221.00000,223.50000 }</string>	
+								<string>{ 226.00000,311.50000 }</string>	
+								<string>{ 298.00000,281.50000 }</string>	
+								<string>{ 319.50000,255.00000 }</string>	
+								<string>{ 321.00000,220.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 200.50000,208.00000 }</string>	
+								<string>{ 226.00000,311.50000 }</string>	
+								<string>{ 221.00000,223.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 191.50000,249.00000 }</string>	
+								<string>{ 200.50000,208.00000 }</string>	
+								<string>{ 178.00000,238.50000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>breeding</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,1.02000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 1252.00000,1.22000 }</string>	
+								<string>{ 290.00000,-1170.78000 }</string>	
+								<string>{ 82.00000,-1216.78000 }</string>	
+								<string>{ 2.00000,-1216.78000 }</string>	
+								<string>{ -0.50000,-0.28000 }</string>
+							</array>
+							<array>	
+								<string>{ 2047.50000,-1214.28000 }</string>	
+								<string>{ 1863.00000,-1158.78000 }</string>	
+								<string>{ 1252.00000,1.22000 }</string>	
+								<string>{ 2044.00000,1.22000 }</string>
+							</array>
+							<array>	
+								<string>{ 730.00000,-1133.78000 }</string>	
+								<string>{ 1252.00000,1.22000 }</string>	
+								<string>{ 1223.00000,-1102.78000 }</string>	
+								<string>{ 1058.00000,-1150.78000 }</string>
+							</array>
+							<array>	
+								<string>{ 1223.00000,-1102.78000 }</string>	
+								<string>{ 1252.00000,1.22000 }</string>	
+								<string>{ 1743.00000,-1138.78000 }</string>	
+								<string>{ 1455.00000,-1146.78000 }</string>
+							</array>
+							<array>	
+								<string>{ 290.00000,-1170.78000 }</string>	
+								<string>{ 1252.00000,1.22000 }</string>	
+								<string>{ 730.00000,-1133.78000 }</string>	
+								<string>{ 530.00000,-1172.78000 }</string>
+							</array>
+							<array>	
+								<string>{ 1743.00000,-1138.78000 }</string>	
+								<string>{ 1252.00000,1.22000 }</string>	
+								<string>{ 1863.00000,-1158.78000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>wintering</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 5.00000,0.50000 }</string>	
+								<string>{ 1910.00000,1158.50000 }</string>	
+								<string>{ 2046.00000,1190.50000 }</string>	
+								<string>{ 2047.50000,3.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 946.00000,1145.50000 }</string>	
+								<string>{ 5.00000,0.50000 }</string>	
+								<string>{ 398.00000,1176.50000 }</string>	
+								<string>{ 692.00000,1186.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 1910.00000,1158.50000 }</string>	
+								<string>{ 5.00000,0.50000 }</string>	
+								<string>{ 1481.00000,1150.50000 }</string>	
+								<string>{ 1676.00000,1170.50000 }</string>
+							</array>
+							<array>	
+								<string>{ 70.00000,1206.50000 }</string>	
+								<string>{ 195.50000,1204.00000 }</string>	
+								<string>{ 398.00000,1176.50000 }</string>	
+								<string>{ 5.00000,0.50000 }</string>	
+								<string>{ -0.50000,1186.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 1481.00000,1150.50000 }</string>	
+								<string>{ 5.00000,0.50000 }</string>	
+								<string>{ 946.00000,1145.50000 }</string>	
+								<string>{ 1230.00000,1162.50000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>ocean</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.56000,0.33300 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>3</integer>
+                        <key>isSensor</key>
+                        <true/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ -57.92000,112.30200 }</string>	
+								<string>{ -33.92000,87.30200 }</string>	
+								<string>{ -116.92000,-105.19800 }</string>	
+								<string>{ -151.42000,-75.19800 }</string>	
+								<string>{ -189.42000,-18.19800 }</string>	
+								<string>{ -199.42000,24.80200 }</string>	
+								<string>{ -185.42000,102.80200 }</string>	
+								<string>{ -126.92000,137.30200 }</string>
+							</array>
+							<array>	
+								<string>{ 126.58000,81.80200 }</string>	
+								<string>{ 140.58000,49.80200 }</string>	
+								<string>{ 138.08000,-3.69800 }</string>	
+								<string>{ 5.08000,-100.19800 }</string>	
+								<string>{ -116.92000,-105.19800 }</string>	
+								<string>{ -33.92000,87.30200 }</string>	
+								<string>{ 71.08000,126.30200 }</string>
+							</array>
+							<array>	
+								<string>{ 5.08000,-100.19800 }</string>	
+								<string>{ 138.08000,-3.69800 }</string>	
+								<string>{ 95.08000,-67.69800 }</string>
+							</array>
+							<array>	
+								<string>{ -57.92000,112.30200 }</string>	
+								<string>{ -56.92000,112.30200 }</string>	
+								<string>{ -33.92000,87.30200 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>STORE</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 47.50000,87.00000 }</string>	
+								<string>{ 126.00000,53.00000 }</string>	
+								<string>{ 135.50000,25.00000 }</string>	
+								<string>{ 140.00000,-5.00000 }</string>	
+								<string>{ 11.00000,28.00000 }</string>	
+								<string>{ 12.00000,46.00000 }</string>	
+								<string>{ 17.00000,79.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 126.00000,53.00000 }</string>	
+								<string>{ 47.50000,87.00000 }</string>	
+								<string>{ 116.00000,86.00000 }</string>
+							</array>
+							<array>	
+								<string>{ 11.00000,28.00000 }</string>	
+								<string>{ 140.00000,-5.00000 }</string>	
+								<string>{ 11.00000,-5.00000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key></key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.00000,0.00000 }</string>
+                <key>fixtures</key>
+                <array>
+
+				</array>
+			</dict>
+
+			<key>cliff1</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.49600,0.43151 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ -57.47600,-29.00000 }</string>	
+								<string>{ -58.47600,32.00000 }</string>	
+								<string>{ -7.47600,31.00000 }</string>	
+								<string>{ 53.52400,24.00000 }</string>	
+								<string>{ 56.52400,-34.00000 }</string>
+							</array>
+							<array>	
+								<string>{ -7.47600,31.00000 }</string>	
+								<string>{ -58.47600,32.00000 }</string>	
+								<string>{ -36.97600,44.50000 }</string>
+							</array>
+							<array>	
+								<string>{ -7.47600,31.00000 }</string>	
+								<string>{ 15.02400,49.50000 }</string>	
+								<string>{ 16.02400,49.50000 }</string>	
+								<string>{ 53.52400,24.00000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>cliff2</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.52600,0.48889 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 2.50800,-51.00000 }</string>	
+								<string>{ -26.99200,26.50000 }</string>	
+								<string>{ 4.00800,52.50000 }</string>	
+								<string>{ 5.00800,52.50000 }</string>	
+								<string>{ 68.50800,1.00000 }</string>	
+								<string>{ 64.00800,-51.50000 }</string>
+							</array>
+							<array>	
+								<string>{ -26.99200,26.50000 }</string>	
+								<string>{ 2.50800,-51.00000 }</string>	
+								<string>{ -87.99200,-13.50000 }</string>	
+								<string>{ -66.99200,42.50000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>cliff3</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.49600,0.38800 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ -69.45200,44.05200 }</string>	
+								<string>{ -49.45200,35.05200 }</string>	
+								<string>{ -60.95200,-33.44800 }</string>	
+								<string>{ -101.45200,-22.94800 }</string>	
+								<string>{ -109.45200,21.05200 }</string>
+							</array>
+							<array>	
+								<string>{ 106.54800,-29.94800 }</string>	
+								<string>{ 35.54800,32.05200 }</string>	
+								<string>{ 65.04800,53.55200 }</string>	
+								<string>{ 66.04800,53.55200 }</string>	
+								<string>{ 103.54800,28.05200 }</string>
+							</array>
+							<array>	
+								<string>{ 17.04800,48.55200 }</string>	
+								<string>{ 35.54800,32.05200 }</string>	
+								<string>{ -60.95200,-33.44800 }</string>	
+								<string>{ -49.45200,35.05200 }</string>
+							</array>
+							<array>	
+								<string>{ 35.54800,32.05200 }</string>	
+								<string>{ 106.54800,-29.94800 }</string>	
+								<string>{ -60.95200,-33.44800 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>cliff4</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.49600,0.44700 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 33.05600,-46.52700 }</string>	
+								<string>{ -9.94400,-25.52700 }</string>	
+								<string>{ 25.05600,22.47300 }</string>	
+								<string>{ 75.55600,34.97300 }</string>	
+								<string>{ 111.05600,21.47300 }</string>	
+								<string>{ 110.55600,-38.02700 }</string>
+							</array>
+							<array>	
+								<string>{ -129.44400,30.97300 }</string>	
+								<string>{ -90.94400,36.47300 }</string>	
+								<string>{ 15.05600,36.47300 }</string>	
+								<string>{ 25.05600,22.47300 }</string>	
+								<string>{ -9.94400,-25.52700 }</string>	
+								<string>{ -95.94400,-39.52700 }</string>
+							</array>
+							<array>	
+								<string>{ -90.94400,36.47300 }</string>	
+								<string>{ -129.44400,30.97300 }</string>	
+								<string>{ -117.94400,41.47300 }</string>
+							</array>
+							<array>	
+								<string>{ -90.94400,36.47300 }</string>	
+								<string>{ -58.94400,69.47300 }</string>	
+								<string>{ -57.94400,69.47300 }</string>	
+								<string>{ -19.94400,36.47300 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>cliff5</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.48700,0.42900 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ -93.08100,47.43700 }</string>	
+								<string>{ -52.08100,33.43700 }</string>	
+								<string>{ -45.58100,-40.06300 }</string>	
+								<string>{ -118.08100,-6.56300 }</string>
+							</array>
+							<array>	
+								<string>{ 11.91900,39.43700 }</string>	
+								<string>{ -45.58100,-40.06300 }</string>	
+								<string>{ -52.08100,33.43700 }</string>	
+								<string>{ -17.08100,57.43700 }</string>
+							</array>
+							<array>	
+								<string>{ 105.41900,-16.06300 }</string>	
+								<string>{ 25.91900,-50.56300 }</string>	
+								<string>{ -45.58100,-40.06300 }</string>	
+								<string>{ 11.91900,39.43700 }</string>	
+								<string>{ 82.91900,39.43700 }</string>	
+								<string>{ 122.91900,32.43700 }</string>	
+								<string>{ 129.41900,7.93700 }</string>
+							</array>
+							<array>	
+								<string>{ 11.91900,39.43700 }</string>	
+								<string>{ 43.91900,72.43700 }</string>	
+								<string>{ 44.91900,72.43700 }</string>	
+								<string>{ 82.91900,39.43700 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>cliff6</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.46452,0.44800 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ -13.00000,-34.46800 }</string>	
+								<string>{ -57.00000,26.53200 }</string>	
+								<string>{ 23.00000,48.53200 }</string>	
+								<string>{ 24.00000,48.53200 }</string>	
+								<string>{ 63.50000,26.03200 }</string>	
+								<string>{ 56.50000,-26.96800 }</string>
+							</array>
+							<array>	
+								<string>{ -57.00000,26.53200 }</string>	
+								<string>{ -13.00000,-34.46800 }</string>	
+								<string>{ -53.50000,-23.96800 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>cliff7</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.46023,0.43300 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ 87.50000,-1.99100 }</string>	
+								<string>{ 32.00000,-41.49100 }</string>	
+								<string>{ -29.50000,-48.99100 }</string>	
+								<string>{ -67.50000,26.00900 }</string>	
+								<string>{ -28.00000,29.50900 }</string>	
+								<string>{ 76.00000,29.50900 }</string>
+							</array>
+							<array>	
+								<string>{ -28.00000,29.50900 }</string>	
+								<string>{ 2.00000,62.50900 }</string>	
+								<string>{ 3.00000,62.50900 }</string>	
+								<string>{ 41.00000,29.50900 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+			<key>cliff8</key>
+			<dict>
+				<key>anchorpoint</key>
+                <string>{ 0.45900,0.54200 }</string>
+                <key>fixtures</key>
+                <array>
+
+					<dict>
+                        <key>mass</key>
+                        <real>2</real>
+                        <key>elasticity</key>
+                        <real>0</real>
+                        <key>friction</key>
+                        <real>0</real>
+                        <key>surface_velocity</key>
+                        <string>{ 0.00000,0.00000 }</string>
+                        <key>layers</key>
+                        <integer>0</integer>
+                        <key>group</key>
+                        <integer>0</integer>
+                        <key>collision_type</key>
+                        <integer>0</integer>
+                        <key>isSensor</key>
+                        <false/>
+                        <key>fixture_type</key>
+                        <string>POLYGON</string>
+                        
+						<key>polygons</key>
+						<array>
+							<array>	
+								<string>{ -10.49800,-10.04000 }</string>	
+								<string>{ 18.50200,9.96000 }</string>	
+								<string>{ 55.00200,-7.54000 }</string>	
+								<string>{ 48.00200,-29.54000 }</string>	
+								<string>{ 5.00200,-40.54000 }</string>
+							</array>
+							<array>	
+								<string>{ -10.49800,-10.04000 }</string>	
+								<string>{ -51.49800,2.96000 }</string>	
+								<string>{ -51.49800,29.96000 }</string>	
+								<string>{ -5.99800,43.46000 }</string>	
+								<string>{ -4.99800,43.46000 }</string>	
+								<string>{ 18.50200,9.96000 }</string>
+							</array>
+						</array>
+                        
+					</dict>
+
+				</array>
+			</dict>
+
+		</dict>
+	</dict>
+</plist>
+
+
+
+
