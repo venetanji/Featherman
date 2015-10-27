@@ -1431,32 +1431,32 @@
           </ScaleFrame>
         </Timeline>
         <Timeline ActionTag="-1689950972" Property="Position">
-          <PointFrame FrameIndex="12" X="-48.5000" Y="-65.0000">
+          <PointFrame FrameIndex="11" X="-48.5000" Y="-65.0000">
             <EasingData Type="0" />
           </PointFrame>
-          <PointFrame FrameIndex="13" X="-48.5000" Y="-65.0000">
+          <PointFrame FrameIndex="12" X="-48.5000" Y="-65.0000">
             <EasingData Type="0" />
           </PointFrame>
         </Timeline>
         <Timeline ActionTag="-1689950972" Property="Scale">
-          <ScaleFrame FrameIndex="12" X="1.0000" Y="1.0000">
+          <ScaleFrame FrameIndex="11" X="1.0000" Y="1.0000">
             <EasingData Type="0" />
           </ScaleFrame>
-          <ScaleFrame FrameIndex="13" X="1.0000" Y="1.0000">
+          <ScaleFrame FrameIndex="12" X="1.0000" Y="1.0000">
             <EasingData Type="0" />
           </ScaleFrame>
         </Timeline>
         <Timeline ActionTag="-1689950972" Property="RotationSkew">
-          <ScaleFrame FrameIndex="12" X="0.0000" Y="0.0000">
+          <ScaleFrame FrameIndex="11" X="0.0000" Y="0.0000">
             <EasingData Type="0" />
           </ScaleFrame>
-          <ScaleFrame FrameIndex="13" X="0.0000" Y="0.0000">
+          <ScaleFrame FrameIndex="12" X="0.0000" Y="0.0000">
             <EasingData Type="0" />
           </ScaleFrame>
         </Timeline>
         <Timeline ActionTag="-1689950972" Property="VisibleForFrame">
-          <BoolFrame FrameIndex="12" Tween="False" Value="True" />
-          <BoolFrame FrameIndex="13" Tween="False" Value="False" />
+          <BoolFrame FrameIndex="11" Tween="False" Value="True" />
+          <BoolFrame FrameIndex="12" Tween="False" Value="False" />
         </Timeline>
         <Timeline ActionTag="766101877" Property="Position">
           <PointFrame FrameIndex="0" X="-47.6998" Y="-65.2670">
@@ -1471,9 +1471,6 @@
           <PointFrame FrameIndex="12" X="-47.6998" Y="-65.2670">
             <EasingData Type="0" />
           </PointFrame>
-          <PointFrame FrameIndex="13" X="-47.6998" Y="-65.2670">
-            <EasingData Type="0" />
-          </PointFrame>
         </Timeline>
         <Timeline ActionTag="766101877" Property="Scale">
           <ScaleFrame FrameIndex="0" X="1.0000" Y="1.0000">
@@ -1483,9 +1480,6 @@
             <EasingData Type="0" />
           </ScaleFrame>
           <ScaleFrame FrameIndex="12" X="1.0000" Y="1.0000">
-            <EasingData Type="0" />
-          </ScaleFrame>
-          <ScaleFrame FrameIndex="13" X="1.0000" Y="1.0000">
             <EasingData Type="0" />
           </ScaleFrame>
         </Timeline>
@@ -1502,13 +1496,10 @@
           <ScaleFrame FrameIndex="12" X="0.0000" Y="0.0000">
             <EasingData Type="0" />
           </ScaleFrame>
-          <ScaleFrame FrameIndex="13" X="0.0000" Y="0.0000">
-            <EasingData Type="0" />
-          </ScaleFrame>
         </Timeline>
         <Timeline ActionTag="766101877" Property="VisibleForFrame">
-          <BoolFrame FrameIndex="12" Tween="False" Value="True" />
-          <BoolFrame FrameIndex="13" Tween="False" Value="False" />
+          <BoolFrame FrameIndex="11" Tween="False" Value="True" />
+          <BoolFrame FrameIndex="12" Tween="False" Value="False" />
         </Timeline>
         <Timeline ActionTag="-814268669" Property="Position">
           <PointFrame FrameIndex="0" X="-47.6998" Y="-65.2670">
@@ -1523,9 +1514,6 @@
           <PointFrame FrameIndex="12" X="-47.6998" Y="-65.2670">
             <EasingData Type="0" />
           </PointFrame>
-          <PointFrame FrameIndex="13" X="-47.6998" Y="-65.2670">
-            <EasingData Type="0" />
-          </PointFrame>
         </Timeline>
         <Timeline ActionTag="-814268669" Property="Scale">
           <ScaleFrame FrameIndex="0" X="1.0000" Y="1.0000">
@@ -1535,9 +1523,6 @@
             <EasingData Type="0" />
           </ScaleFrame>
           <ScaleFrame FrameIndex="12" X="1.0000" Y="1.0000">
-            <EasingData Type="0" />
-          </ScaleFrame>
-          <ScaleFrame FrameIndex="13" X="1.0000" Y="1.0000">
             <EasingData Type="0" />
           </ScaleFrame>
         </Timeline>
@@ -1554,13 +1539,10 @@
           <ScaleFrame FrameIndex="12" X="0.0000" Y="0.0000">
             <EasingData Type="0" />
           </ScaleFrame>
-          <ScaleFrame FrameIndex="13" X="0.0000" Y="0.0000">
-            <EasingData Type="0" />
-          </ScaleFrame>
         </Timeline>
         <Timeline ActionTag="-814268669" Property="VisibleForFrame">
-          <BoolFrame FrameIndex="12" Tween="False" Value="True" />
-          <BoolFrame FrameIndex="13" Tween="False" Value="False" />
+          <BoolFrame FrameIndex="11" Tween="False" Value="True" />
+          <BoolFrame FrameIndex="12" Tween="False" Value="False" />
         </Timeline>
       </Animation>
       <AnimationList>
