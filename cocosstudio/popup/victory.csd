@@ -2,7 +2,7 @@
   <PropertyGroup Type="Node" Name="victory" ID="802e844c-2b77-42d5-bda1-0040bda010e6" Version="2.3.2.3" />
   <Content ctype="GameProjectContent">
     <Content>
-      <Animation Duration="75" Speed="1.0000" ActivedAnimationName="spin">
+      <Animation Duration="75" Speed="1.0000" ActivedAnimationName="open">
         <Timeline ActionTag="-817748030" Property="Position">
           <PointFrame FrameIndex="0" X="0.0006" Y="0.0000">
             <EasingData Type="0" />
@@ -81,15 +81,15 @@
       <ObjectData Name="Node" Tag="33" ctype="GameNodeObjectData">
         <Size X="0.0000" Y="0.0000" />
         <Children>
-          <AbstractNodeData Name="rainbow" ActionTag="-817748030" Tag="35" RotationSkewX="77.9955" RotationSkewY="77.9975" IconVisible="False" LeftMargin="-246.3284" RightMargin="-246.6716" TopMargin="-468.9214" BottomMargin="-24.0785" Rotation="77.9955" ctype="SpriteObjectData">
+          <AbstractNodeData Name="rainbow" ActionTag="-817748030" Tag="35" IconVisible="False" LeftMargin="-246.3515" RightMargin="-246.6485" TopMargin="-246.9437" BottomMargin="-246.0563" ctype="SpriteObjectData">
             <Size X="493.0000" Y="493.0000" />
             <AnchorPoint ScaleX="0.4997" ScaleY="0.4991" />
-            <Position X="0.0009" Y="222.0000" />
-            <Scale ScaleX="1.0000" ScaleY="1.0000" />
+            <Position X="0.0006" />
+            <Scale ScaleX="0.0100" ScaleY="0.0100" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/inGameUi/dialogues/vitory-2-13.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+            <FileData Type="Normal" Path="spritesheets/inGameUi/dialogues/vitory-2-13.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
           <AbstractNodeData Name="victory" ActionTag="-583473913" Tag="34" IconVisible="False" LeftMargin="-294.0000" RightMargin="-294.0000" TopMargin="-345.5000" BottomMargin="-345.5000" ctype="SpriteObjectData">
@@ -104,9 +104,9 @@
                 <PrePosition X="0.3717" Y="0.1824" />
                 <PreSize X="0.1803" Y="0.1505" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/retry-button2-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/retry-button2-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/retry-button-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/retry-button2-12.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/retry-button2-12.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/retry-button-12.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -119,13 +119,13 @@
                 <PrePosition X="0.6877" Y="0.1824" />
                 <PreSize X="0.1806" Y="0.1507" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/home-button3.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/home-button2-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/home-button-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/inGameUi/buttons/home-button3.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/inGameUi/buttons/home-button2-12.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/inGameUi/buttons/home-button-12.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
-              <AbstractNodeData Name="flock" ActionTag="655372744" Tag="6" RotationSkewX="-6.9235" RotationSkewY="-6.9270" IconVisible="False" LeftMargin="266.4244" RightMargin="252.5756" TopMargin="243.8857" BottomMargin="393.1143" FontSize="48" LabelText="20" HorizontalAlignmentType="HT_Center" OutlineEnabled="True" ShadowOffsetX="2.0000" ShadowOffsetY="-2.0000" ShadowEnabled="True" Rotation="-6.9235" ctype="TextObjectData">
+              <AbstractNodeData Name="flock" ActionTag="655372744" Tag="6" RotationSkewX="-6.9235" RotationSkewY="-6.9270" IconVisible="False" LeftMargin="266.4244" RightMargin="252.5756" TopMargin="243.8857" BottomMargin="393.1143" FontSize="48" LabelText="20" HorizontalAlignmentType="HT_Center" OutlineEnabled="True" ShadowOffsetX="2.0000" ShadowOffsetY="-2.0000" ShadowEnabled="True" ctype="TextObjectData">
                 <Size X="68.0000" Y="53.0000" />
                 <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
                 <Position X="300.4244" Y="419.6143" />
@@ -164,11 +164,11 @@
             </Children>
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position />
-            <Scale ScaleX="1.0000" ScaleY="1.0000" />
+            <Scale ScaleX="0.0100" ScaleY="0.0100" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/inGameUi/dialogues/vitory-1-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+            <FileData Type="Normal" Path="spritesheets/inGameUi/dialogues/vitory-1-12.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
         </Children>

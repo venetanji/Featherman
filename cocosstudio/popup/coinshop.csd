@@ -45,7 +45,7 @@
       <ObjectData Name="Node" Tag="82" ctype="GameNodeObjectData">
         <Size X="0.0000" Y="0.0000" />
         <Children>
-          <AbstractNodeData Name="coin-shop" ActionTag="-605409819" Tag="83" IconVisible="False" LeftMargin="-269.5000" RightMargin="-269.5000" TopMargin="-312.0000" BottomMargin="-308.0000" ctype="SpriteObjectData">
+          <AbstractNodeData Name="coin-shop" ActionTag="-605409819" Tag="83" IconVisible="False" LeftMargin="-269.5000" RightMargin="-269.5000" TopMargin="-310.0000" BottomMargin="-310.0000" ctype="SpriteObjectData">
             <Size X="539.0000" Y="620.0000" />
             <Children>
               <AbstractNodeData Name="coin_package1" ActionTag="30019285" UserData="coin_package1" Tag="83" IconVisible="False" LeftMargin="82.0000" RightMargin="65.0000" TopMargin="157.9133" BottomMargin="359.0867" TouchEnable="True" FontSize="14" Scale9Enable="True" LeftEage="15" RightEage="15" TopEage="11" BottomEage="11" Scale9OriginX="15" Scale9OriginY="11" Scale9Width="362" Scale9Height="81" ShadowOffsetX="2.0000" ShadowOffsetY="-2.0000" ctype="ButtonObjectData">
@@ -192,20 +192,20 @@
                 <PrePosition X="0.9052" Y="0.7974" />
                 <PreSize X="0.1264" Y="0.1113" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/close-button1-14.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/close-button2-14.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/close-button1-14.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/close-button1-14.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/close-button2-14.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/close-button1-14.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
             </Children>
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-            <Position Y="2.0000" />
-            <Scale ScaleX="1.0000" ScaleY="1.0000" />
+            <Position />
+            <Scale ScaleX="0.0001" ScaleY="0.0001" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/inGameUi/dialogues/coinshop-1-13.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+            <FileData Type="Normal" Path="spritesheets/inGameUi/dialogues/coinshop-1-13.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
         </Children>

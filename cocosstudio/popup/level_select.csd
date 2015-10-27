@@ -18,9 +18,9 @@
                 <PrePosition X="0.5195" Y="0.2736" />
                 <PreSize X="0.0000" Y="0.0000" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/aviatorbutton3-16.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/aviatorbutton2-16.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/aviatorbutton1-16.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/aviatorbutton3-16.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/aviatorbutton2-16.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/aviatorbutton1-16.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -33,9 +33,9 @@
                 <PrePosition X="0.5195" Y="0.4957" />
                 <PreSize X="0.6606" Y="0.1899" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/juvenilebutton3-16.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/juvenilebutton2-16.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/juvenilebutton1-16.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/juvenilebutton3-16.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/juvenilebutton2-16.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/juvenilebutton1-16.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -48,13 +48,13 @@
                 <PrePosition X="0.5195" Y="0.7301" />
                 <PreSize X="0.6606" Y="0.1899" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/hatchingbutton3-16.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/hatchingbutton2-16.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/hatchingbutton1-16.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/hatchingbutton3-16.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/hatchingbutton2-16.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/hatchingbutton1-16.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
-              <AbstractNodeData Name="close" ActionTag="2074447219" Tag="49" IconVisible="False" LeftMargin="336.3818" RightMargin="31.6182" TopMargin="21.5297" BottomMargin="483.4703" TouchEnable="True" FontSize="14" Scale9Enable="True" LeftEage="15" RightEage="15" TopEage="11" BottomEage="11" Scale9OriginX="15" Scale9OriginY="11" Scale9Width="38" Scale9Height="47" ShadowOffsetX="2.0000" ShadowOffsetY="-2.0000" ctype="ButtonObjectData">
+              <AbstractNodeData Name="close" ActionTag="2074447219" Tag="49" IconVisible="False" LeftMargin="336.3818" RightMargin="31.6182" TopMargin="21.5297" BottomMargin="483.4703" TouchEnable="True" FontSize="14" Scale9Enable="True" LeftEage="15" RightEage="15" TopEage="11" BottomEage="11" Scale9OriginX="15" Scale9OriginY="11" Scale9Width="37" Scale9Height="46" ShadowOffsetX="2.0000" ShadowOffsetY="-2.0000" ctype="ButtonObjectData">
                 <Size X="68.0000" Y="69.0000" />
                 <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
                 <Position X="370.3818" Y="517.9703" />
@@ -63,9 +63,9 @@
                 <PrePosition X="0.8495" Y="0.9024" />
                 <PreSize X="0.1560" Y="0.1202" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/close-button1-14.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/close-button2-14.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/close-button1-14.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/close-button1-14.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/close-button2-14.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/close-button1-14.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -76,7 +76,7 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/modeselection-17.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+            <FileData Type="Normal" Path="spritesheets/nonGameUi/lobby/modeselection-17.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
         </Children>

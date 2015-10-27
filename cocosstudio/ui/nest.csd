@@ -52,67 +52,67 @@
         </Timeline>
         <Timeline ActionTag="-61569386" Property="FileData">
           <TextureFrame FrameIndex="65" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00199.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00199.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="66" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00200.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00200.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="67" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00201.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00201.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="68" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00202.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00202.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="69" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00203.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00203.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="70" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00204.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00204.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="71" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00205.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00205.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="72" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00206.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00206.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="73" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00207.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00207.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="74" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00208.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00208.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="75" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00209.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00209.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="76" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00210.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00210.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="77" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00211.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00211.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="78" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00212.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00212.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="79" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00213.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00213.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="80" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00214.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00214.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="81" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00215.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00215.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="82" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00216.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00216.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="83" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00217.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00217.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="84" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00218.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00218.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="85" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00219.png" Plist="maps/tilesets/islands.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00219.png" Plist="" />
           </TextureFrame>
         </Timeline>
         <Timeline ActionTag="1730220483" Property="FileData">
@@ -182,61 +182,61 @@
         </Timeline>
         <Timeline ActionTag="994847330" Property="FileData">
           <TextureFrame FrameIndex="65" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00183.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00183.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="66" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00184.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00184.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="67" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00185.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00185.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="68" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00186.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00186.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="69" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00187.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00187.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="70" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00188.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00188.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="71" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00189.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00189.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="72" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00190.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00190.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="73" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00191.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00191.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="74" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00192.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00192.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="75" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00193.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00193.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="76" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00194.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00194.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="77" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00195.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00195.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="78" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00196.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00196.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="79" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00197.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00197.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="80" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00198.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00198.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="81" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00199.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00199.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="82" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00200.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00200.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="83" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00201.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00201.png" Plist="" />
           </TextureFrame>
         </Timeline>
         <Timeline ActionTag="1377827626" Property="Position">
@@ -289,7 +289,7 @@
       </Animation>
       <AnimationList>
         <AnimationInfo Name="hatch" StartIndex="0" EndIndex="85">
-          <RenderColor A="150" R="123" G="104" B="238" />
+          <RenderColor A="255" R="123" G="104" B="238" />
         </AnimationInfo>
       </AnimationList>
       <ObjectData Name="Node" ctype="GameNodeObjectData">
@@ -303,7 +303,7 @@
             <CColor A="255" R="230" G="255" B="253" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/nest/circle_00000.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <FileData Type="Normal" Path="spritesheets/nest/circle_00000.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
           <AbstractNodeData Name="rockcircle_3" ActionTag="-459425260" Tag="4" IconVisible="False" LeftMargin="-112.8322" RightMargin="-137.1678" TopMargin="-94.3262" BottomMargin="-155.6738" ctype="SpriteObjectData">
@@ -314,7 +314,7 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/nest/rockcircle.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <FileData Type="Normal" Path="spritesheets/nest/rockcircle.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
           <AbstractNodeData Name="nestback_5" ActionTag="-1443287686" Tag="6" IconVisible="False" LeftMargin="-217.7040" RightMargin="-232.2960" TopMargin="-205.9441" BottomMargin="-94.0559" ctype="SpriteObjectData">
@@ -325,10 +325,10 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/nest/nestback.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <FileData Type="Normal" Path="spritesheets/nest/nestback.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
-          <AbstractNodeData Name="egg1" ActionTag="-61569386" Tag="24" RotationSkewX="-12.9621" RotationSkewY="-12.9619" IconVisible="False" LeftMargin="-95.0375" RightMargin="-104.9625" TopMargin="-94.3196" BottomMargin="-105.6804" Rotation="-12.9621" ctype="SpriteObjectData">
+          <AbstractNodeData Name="egg1" ActionTag="-61569386" Tag="24" RotationSkewX="-12.9621" RotationSkewY="-12.9619" IconVisible="False" LeftMargin="-95.0375" RightMargin="-104.9625" TopMargin="-94.3196" BottomMargin="-105.6804" ctype="SpriteObjectData">
             <Size X="200.0000" Y="200.0000" />
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position X="4.9625" Y="-5.6804" />
@@ -336,7 +336,7 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00199.png" Plist="maps/tilesets/islands.plist" />
+            <FileData Type="Normal" Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00199.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
           <AbstractNodeData Name="egg2" ActionTag="1730220483" VisibleForFrame="False" Tag="26" IconVisible="False" LeftMargin="-180.6334" RightMargin="-19.3666" TopMargin="-86.9772" BottomMargin="-113.0228" ctype="SpriteObjectData">
@@ -350,7 +350,7 @@
             <FileData Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg2born/egg2born_00195.png" Plist="spritesheets/bird/bird.plist" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
-          <AbstractNodeData Name="egg3" ActionTag="994847330" VisibleForFrame="False" Tag="27" RotationSkewX="18.1419" RotationSkewY="18.1412" IconVisible="False" LeftMargin="-13.9178" RightMargin="-186.0822" TopMargin="-92.5677" BottomMargin="-107.4323" Rotation="18.1419" ctype="SpriteObjectData">
+          <AbstractNodeData Name="egg3" ActionTag="994847330" VisibleForFrame="False" Tag="27" RotationSkewX="18.1419" RotationSkewY="18.1412" IconVisible="False" LeftMargin="-13.9178" RightMargin="-186.0822" TopMargin="-92.5677" BottomMargin="-107.4323" ctype="SpriteObjectData">
             <Size X="200.0000" Y="200.0000" />
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position X="86.0822" Y="-7.4323" />
@@ -358,7 +358,7 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00183.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <FileData Type="Normal" Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00183.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
           <AbstractNodeData Name="nestfront_4" CanEdit="False" ActionTag="-771878572" Tag="5" IconVisible="False" LeftMargin="-209.4072" RightMargin="-240.5928" TopMargin="-96.3706" BottomMargin="-203.6294" ctype="SpriteObjectData">
@@ -369,10 +369,10 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/nest/nestfront.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <FileData Type="Normal" Path="spritesheets/nest/nestfront.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
-          <AbstractNodeData Name="LoadingBar_1" ActionTag="1377827626" Tag="39" RotationSkewX="-90.0000" RotationSkewY="-90.0000" IconVisible="False" LeftMargin="-243.4867" RightMargin="43.4867" TopMargin="-116.9377" BottomMargin="102.9377" ProgressInfo="100" Rotation="-90.0000" ctype="LoadingBarObjectData">
+          <AbstractNodeData Name="LoadingBar_1" ActionTag="1377827626" Tag="39" RotationSkewX="-90.0000" RotationSkewY="-90.0000" IconVisible="False" LeftMargin="-243.4867" RightMargin="43.4867" TopMargin="-116.9377" BottomMargin="102.9377" ProgressInfo="100" ctype="LoadingBarObjectData">
             <Size X="200.0000" Y="14.0000" />
             <AnchorPoint ScaleY="0.5000" />
             <Position X="-243.4867" Y="109.9377" />
@@ -390,7 +390,7 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/nest/thermomete.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <FileData Type="Normal" Path="spritesheets/nest/thermomete.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
           <AbstractNodeData Name="gear" ActionTag="-1466432616" Tag="21" IconVisible="False" LeftMargin="-212.5680" RightMargin="169.5680" TopMargin="-224.5878" BottomMargin="182.5878" ctype="SpriteObjectData">
@@ -401,7 +401,7 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/nest/gear.png" Plist="spritesheets/collectibles/collectibles.plist" />
+            <FileData Type="Normal" Path="spritesheets/nest/gear.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
         </Children>

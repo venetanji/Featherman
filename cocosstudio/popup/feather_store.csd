@@ -24,7 +24,7 @@
         </Timeline>
         <Timeline ActionTag="-986823028" Property="FileData">
           <TextureFrame FrameIndex="15" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/inGameUi/quest/eye.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/inGameUi/quest/eye.png" Plist="" />
           </TextureFrame>
         </Timeline>
         <Timeline ActionTag="1329954470" Property="RotationSkew">
@@ -77,13 +77,13 @@
       <ObjectData Name="Node" Tag="41" ctype="GameNodeObjectData">
         <Size X="0.0000" Y="0.0000" />
         <Children>
-          <AbstractNodeData Name="store" ActionTag="-1315813219" Tag="42" IconVisible="False" LeftMargin="-244.4668" RightMargin="-342.5332" TopMargin="-206.2665" BottomMargin="-207.7335" ctype="SpriteObjectData">
+          <AbstractNodeData Name="store" ActionTag="-1315813219" Tag="42" IconVisible="False" LeftMargin="-293.5000" RightMargin="-293.5000" TopMargin="-207.0000" BottomMargin="-207.0000" ctype="SpriteObjectData">
             <Size X="587.0000" Y="414.0000" />
             <Children>
               <AbstractNodeData Name="feathermanbody" ActionTag="1333271152" Tag="44" IconVisible="False" LeftMargin="-306.8575" RightMargin="255.8575" TopMargin="-508.8667" BottomMargin="-535.1333" ctype="SpriteObjectData">
                 <Size X="638.0000" Y="1458.0000" />
                 <Children>
-                  <AbstractNodeData Name="eye" ActionTag="-986823028" Tag="45" RotationSkewX="-6.0000" RotationSkewY="-6.0000" IconVisible="False" LeftMargin="162.1833" RightMargin="220.8167" TopMargin="483.7411" BottomMargin="863.2589" Rotation="-6.0000" ctype="SpriteObjectData">
+                  <AbstractNodeData Name="eye" ActionTag="-986823028" Tag="45" RotationSkewX="-6.0000" RotationSkewY="-6.0000" IconVisible="False" LeftMargin="162.1833" RightMargin="220.8167" TopMargin="483.7411" BottomMargin="863.2589" ctype="SpriteObjectData">
                     <Size X="255.0000" Y="111.0000" />
                     <AnchorPoint ScaleX="0.4939" ScaleY="0.2744" />
                     <Position X="288.1278" Y="893.7173" />
@@ -91,7 +91,7 @@
                     <CColor A="255" R="255" G="255" B="255" />
                     <PrePosition X="0.4516" Y="0.6130" />
                     <PreSize X="0.0000" Y="0.0000" />
-                    <FileData Type="MarkedSubImage" Path="spritesheets/inGameUi/quest/eye.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+                    <FileData Type="Normal" Path="spritesheets/inGameUi/quest/eye.png" Plist="" />
                     <BlendFunc Src="1" Dst="771" />
                   </AbstractNodeData>
                 </Children>
@@ -100,11 +100,11 @@
                 <Scale ScaleX="0.3500" ScaleY="0.3500" />
                 <CColor A="255" R="255" G="255" B="255" />
                 <PrePosition X="0.0207" Y="0.4683" />
-                <PreSize X="0.0000" Y="0.0000" />
-                <FileData Type="MarkedSubImage" Path="spritesheets/inGameUi/quest/feathmanbody.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+                <PreSize X="1.0869" Y="3.5217" />
+                <FileData Type="Normal" Path="spritesheets/inGameUi/quest/feathmanbody.png" Plist="" />
                 <BlendFunc Src="1" Dst="771" />
               </AbstractNodeData>
-              <AbstractNodeData Name="hand" ActionTag="1329954470" Tag="43" RotationSkewX="-8.3348" RotationSkewY="-8.3485" IconVisible="False" LeftMargin="-69.4468" RightMargin="314.4468" TopMargin="-144.4719" BottomMargin="37.4719" Rotation="-8.3348" ctype="SpriteObjectData">
+              <AbstractNodeData Name="hand" ActionTag="1329954470" Tag="43" RotationSkewX="-8.3348" RotationSkewY="-8.3485" IconVisible="False" LeftMargin="-69.4468" RightMargin="314.4468" TopMargin="-144.4719" BottomMargin="37.4719" ctype="SpriteObjectData">
                 <Size X="342.0000" Y="521.0000" />
                 <AnchorPoint ScaleX="0.2555" ScaleY="0.3112" />
                 <Position X="17.9342" Y="199.6071" />
@@ -112,7 +112,7 @@
                 <CColor A="255" R="255" G="255" B="255" />
                 <PrePosition X="0.0306" Y="0.4821" />
                 <PreSize X="0.0000" Y="0.0000" />
-                <FileData Type="MarkedSubImage" Path="spritesheets/inGameUi/quest/hand2.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+                <FileData Type="Normal" Path="spritesheets/inGameUi/quest/hand2.png" Plist="" />
                 <BlendFunc Src="1" Dst="771" />
               </AbstractNodeData>
               <AbstractNodeData Name="feather1" ActionTag="1384827690" Tag="48" IconVisible="False" LeftMargin="116.7657" RightMargin="365.2343" TopMargin="159.6979" BottomMargin="113.3021" TouchEnable="True" FontSize="14" Scale9Enable="True" LeftEage="15" RightEage="15" TopEage="11" BottomEage="11" Scale9OriginX="15" Scale9OriginY="11" Scale9Width="75" Scale9Height="119" ShadowOffsetX="2.0000" ShadowOffsetY="-2.0000" ctype="ButtonObjectData">
@@ -124,9 +124,9 @@
                 <PrePosition X="0.2884" Y="0.4440" />
                 <PreSize X="0.1789" Y="0.3406" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/featherbuy1.2-button-18.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/featherbuy1.1-button-18.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/featherbuy1.0-button-18.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/inGameUi/buttons/featherbuy1.2-button-18.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/inGameUi/buttons/featherbuy1.1-button-18.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/inGameUi/buttons/featherbuy1.0-button-18.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -139,9 +139,9 @@
                 <PrePosition X="0.5304" Y="0.4440" />
                 <PreSize X="0.1789" Y="0.3406" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/featherbuy2.2-button-18.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/featherbuy2.1-button-18.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/featherbuy2.0-button-18.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/inGameUi/buttons/featherbuy2.2-button-18.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/inGameUi/buttons/featherbuy2.1-button-18.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/inGameUi/buttons/featherbuy2.0-button-18.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -154,9 +154,9 @@
                 <PrePosition X="0.7497" Y="0.4512" />
                 <PreSize X="0.1789" Y="0.3406" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/featherbuy3.2-button-18.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/featherbuy3.1-button-18.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/featherbuy3.0-button-18.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/inGameUi/buttons/featherbuy3.2-button-18.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/inGameUi/buttons/featherbuy3.1-button-18.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/inGameUi/buttons/featherbuy3.0-button-18.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -205,20 +205,20 @@
                 <PrePosition X="0.8783" Y="0.8794" />
                 <PreSize X="0.1141" Y="0.1643" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/lobbysetting-close3-22.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/lobbysetting-close2-22.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/lobbysetting-close1-22.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/lobbysetting-close3-22.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/lobbysetting-close2-22.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/lobbysetting-close1-22.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
             </Children>
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-            <Position X="49.0332" Y="-0.7335" />
-            <Scale ScaleX="1.0000" ScaleY="1.0000" />
+            <Position />
+            <Scale ScaleX="0.0100" ScaleY="0.0100" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/inGameUi/dialogues/store-1-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+            <FileData Type="Normal" Path="spritesheets/inGameUi/dialogues/store-1-12.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
         </Children>
