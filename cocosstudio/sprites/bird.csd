@@ -2,7 +2,7 @@
   <PropertyGroup Type="Node" Name="bird" ID="ef4f2861-2e52-42f2-a907-80f2609f2022" Version="2.3.2.3" />
   <Content ctype="GameProjectContent">
     <Content>
-      <Animation Duration="548" Speed="1.0000">
+      <Animation Duration="523" Speed="1.0000" ActivedAnimationName="flapping">
         <Timeline ActionTag="-666180898" Property="FileData">
           <TextureFrame FrameIndex="311" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00001.png" Plist="spritesheets/bird/bird.plist" />
@@ -334,41 +334,11 @@
           </ScaleFrame>
         </Timeline>
         <Timeline ActionTag="1092999133" Property="FileData">
-          <TextureFrame FrameIndex="0" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00000.png" Plist="spritesheets/bird/bird.plist" />
+          <TextureFrame FrameIndex="23" Tween="False">
+            <TextureFile Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00001.png" Plist="" />
           </TextureFrame>
-          <TextureFrame FrameIndex="1" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00001.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="2" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00002.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="3" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00003.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="4" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00004.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="5" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00005.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="6" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00006.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="7" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00007.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="8" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00008.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="9" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00009.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="10" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00010.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="11" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00011.png" Plist="spritesheets/bird/bird.plist" />
+          <TextureFrame FrameIndex="24" Tween="False">
+            <TextureFile Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00001.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="25" Tween="False">
             <TextureFile Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00001.png" Plist="" />
@@ -1426,81 +1396,171 @@
           <TextureFrame FrameIndex="523" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/landinggeneral__00099.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="524" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00000.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="525" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00001.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="526" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00002.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="527" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00003.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="528" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00004.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="529" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00005.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="530" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00006.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="531" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00007.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="532" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00008.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="533" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00009.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="534" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00010.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="535" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birdflying__00011.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="536" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="537" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="538" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="539" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="540" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="541" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="542" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="543" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="544" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="545" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="546" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="547" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="548" Tween="False">
-            <TextureFile Type="Default" Path="" Plist="" />
-          </TextureFrame>
+        </Timeline>
+        <Timeline ActionTag="1092999133" Property="Position">
+          <PointFrame FrameIndex="23" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </PointFrame>
+          <PointFrame FrameIndex="24" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </PointFrame>
+          <PointFrame FrameIndex="25" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </PointFrame>
+        </Timeline>
+        <Timeline ActionTag="1092999133" Property="Scale">
+          <ScaleFrame FrameIndex="23" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="24" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="25" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+        </Timeline>
+        <Timeline ActionTag="1092999133" Property="RotationSkew">
+          <ScaleFrame FrameIndex="23" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="24" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="25" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+        </Timeline>
+        <Timeline ActionTag="-1689950972" Property="Position">
+          <PointFrame FrameIndex="12" X="-48.5000" Y="-65.0000">
+            <EasingData Type="0" />
+          </PointFrame>
+          <PointFrame FrameIndex="13" X="-48.5000" Y="-65.0000">
+            <EasingData Type="0" />
+          </PointFrame>
+        </Timeline>
+        <Timeline ActionTag="-1689950972" Property="Scale">
+          <ScaleFrame FrameIndex="12" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="13" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+        </Timeline>
+        <Timeline ActionTag="-1689950972" Property="RotationSkew">
+          <ScaleFrame FrameIndex="12" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="13" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+        </Timeline>
+        <Timeline ActionTag="-1689950972" Property="VisibleForFrame">
+          <BoolFrame FrameIndex="12" Tween="False" Value="True" />
+          <BoolFrame FrameIndex="13" Tween="False" Value="False" />
+        </Timeline>
+        <Timeline ActionTag="766101877" Property="Position">
+          <PointFrame FrameIndex="0" X="-47.6998" Y="-65.2670">
+            <EasingData Type="0" />
+          </PointFrame>
+          <PointFrame FrameIndex="5" X="-13.5501" Y="-79.4074">
+            <EasingData Type="2" />
+          </PointFrame>
+          <PointFrame FrameIndex="11" X="-47.6998" Y="-65.2670">
+            <EasingData Type="0" />
+          </PointFrame>
+          <PointFrame FrameIndex="12" X="-47.6998" Y="-65.2670">
+            <EasingData Type="0" />
+          </PointFrame>
+          <PointFrame FrameIndex="13" X="-47.6998" Y="-65.2670">
+            <EasingData Type="0" />
+          </PointFrame>
+        </Timeline>
+        <Timeline ActionTag="766101877" Property="Scale">
+          <ScaleFrame FrameIndex="0" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="11" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="12" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="13" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+        </Timeline>
+        <Timeline ActionTag="766101877" Property="RotationSkew">
+          <ScaleFrame FrameIndex="0" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="5" X="-24.9999" Y="-24.9998">
+            <EasingData Type="2" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="11" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="12" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="13" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+        </Timeline>
+        <Timeline ActionTag="766101877" Property="VisibleForFrame">
+          <BoolFrame FrameIndex="12" Tween="False" Value="True" />
+          <BoolFrame FrameIndex="13" Tween="False" Value="False" />
+        </Timeline>
+        <Timeline ActionTag="-814268669" Property="Position">
+          <PointFrame FrameIndex="0" X="-47.6998" Y="-65.2670">
+            <EasingData Type="0" />
+          </PointFrame>
+          <PointFrame FrameIndex="5" X="-73.8460" Y="-39.1218">
+            <EasingData Type="2" />
+          </PointFrame>
+          <PointFrame FrameIndex="11" X="-47.6998" Y="-65.2670">
+            <EasingData Type="0" />
+          </PointFrame>
+          <PointFrame FrameIndex="12" X="-47.6998" Y="-65.2670">
+            <EasingData Type="0" />
+          </PointFrame>
+          <PointFrame FrameIndex="13" X="-47.6998" Y="-65.2670">
+            <EasingData Type="0" />
+          </PointFrame>
+        </Timeline>
+        <Timeline ActionTag="-814268669" Property="Scale">
+          <ScaleFrame FrameIndex="0" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="11" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="12" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="13" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+        </Timeline>
+        <Timeline ActionTag="-814268669" Property="RotationSkew">
+          <ScaleFrame FrameIndex="0" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="5" X="24.9999" Y="24.9998">
+            <EasingData Type="2" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="11" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="12" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="13" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+        </Timeline>
+        <Timeline ActionTag="-814268669" Property="VisibleForFrame">
+          <BoolFrame FrameIndex="12" Tween="False" Value="True" />
+          <BoolFrame FrameIndex="13" Tween="False" Value="False" />
         </Timeline>
       </Animation>
       <AnimationList>
@@ -1531,7 +1591,7 @@
             <FileData Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00001.png" Plist="spritesheets/bird/bird.plist" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
-          <AbstractNodeData Name="bird" ActionTag="1092999133" Tag="67" IconVisible="False" LeftMargin="-48.5000" RightMargin="-48.5000" TopMargin="-65.0000" BottomMargin="-65.0000" ctype="SpriteObjectData">
+          <AbstractNodeData Name="bird" ActionTag="1092999133" VisibleForFrame="False" Tag="67" IconVisible="False" LeftMargin="-64.0000" RightMargin="-64.0000" TopMargin="-64.0000" BottomMargin="-64.0000" ctype="SpriteObjectData">
             <Size X="128.0000" Y="128.0000" />
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position />
@@ -1539,7 +1599,40 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birds hatch _00122.png" Plist="spritesheets/bird/bird.plist" />
+            <FileData Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00001.png" Plist="" />
+            <BlendFunc Src="1" Dst="771" />
+          </AbstractNodeData>
+          <AbstractNodeData Name="birdflying_body" ActionTag="-1689950972" Tag="416" IconVisible="False" LeftMargin="-48.5000" RightMargin="-48.5000" TopMargin="-65.0000" BottomMargin="-65.0000" ctype="SpriteObjectData">
+            <Size X="97.0000" Y="130.0000" />
+            <AnchorPoint />
+            <Position X="-48.5000" Y="-65.0000" />
+            <Scale ScaleX="1.0000" ScaleY="1.0000" />
+            <CColor A="255" R="255" G="255" B="255" />
+            <PrePosition />
+            <PreSize X="0.0000" Y="0.0000" />
+            <FileData Type="Normal" Path="spritesheets/bird/birdframes/birdflying_body.png" Plist="" />
+            <BlendFunc Src="770" Dst="771" />
+          </AbstractNodeData>
+          <AbstractNodeData Name="birdflying_wingleft" ActionTag="766101877" Tag="417" IconVisible="False" LeftMargin="-47.6998" RightMargin="-49.3002" TopMargin="-64.7330" BottomMargin="-65.2670" ctype="SpriteObjectData">
+            <Size X="97.0000" Y="130.0000" />
+            <AnchorPoint />
+            <Position X="-47.6998" Y="-65.2670" />
+            <Scale ScaleX="1.0000" ScaleY="1.0000" />
+            <CColor A="255" R="255" G="255" B="255" />
+            <PrePosition />
+            <PreSize X="0.0000" Y="0.0000" />
+            <FileData Type="Normal" Path="spritesheets/bird/birdframes/birdflying_wingleft.png" Plist="" />
+            <BlendFunc Src="1" Dst="771" />
+          </AbstractNodeData>
+          <AbstractNodeData Name="birdflying_wingright" ActionTag="-814268669" Tag="418" IconVisible="False" LeftMargin="-47.6998" RightMargin="-49.3002" TopMargin="-64.7330" BottomMargin="-65.2670" ctype="SpriteObjectData">
+            <Size X="97.0000" Y="130.0000" />
+            <AnchorPoint />
+            <Position X="-47.6998" Y="-65.2670" />
+            <Scale ScaleX="1.0000" ScaleY="1.0000" />
+            <CColor A="255" R="255" G="255" B="255" />
+            <PrePosition />
+            <PreSize X="0.0000" Y="0.0000" />
+            <FileData Type="Normal" Path="spritesheets/bird/birdframes/birdflying_wingright.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
         </Children>

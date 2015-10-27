@@ -90,7 +90,7 @@
           </ScaleFrame>
         </Timeline>
         <Timeline ActionTag="1010443109" Property="VisibleForFrame">
-          <BoolFrame FrameIndex="37" Tween="False" Value="True" />
+          <BoolFrame FrameIndex="38" Tween="False" Value="True" />
           <BoolFrame FrameIndex="101" Tween="False" Value="False" />
         </Timeline>
         <Timeline ActionTag="856635296" Property="Scale">
@@ -198,13 +198,13 @@
       <ObjectData Name="Skeleton" Tag="8" Length="20.0000" RotationSkewX="0.0000" RotationSkewY="0.0000" ctype="SkeletonNodeObjectData">
         <Size X="1.0000" Y="1.0000" />
         <Children>
-          <AbstractNodeData Name="swim" ActionTag="1010443109" ZOrder="14" VisibleForFrame="False" Alpha="192" Tag="52" Length="190.0000" RotationSkewX="-5.6185" RotationSkewY="-5.6185" ctype="BoneNodeObjectData">
+          <AbstractNodeData Name="swim" ActionTag="1010443109" ZOrder="14" Alpha="192" Tag="52" Length="190.0000" RotationSkewX="-17.2154" RotationSkewY="-17.2154" ctype="BoneNodeObjectData">
             <Size X="0.0000" Y="0.0000" />
             <Children>
-              <AbstractNodeData Name="Bone_15" ActionTag="1028165334" ZOrder="15" Alpha="192" Tag="53" Length="73.0000" RotationSkewX="6.0676" RotationSkewY="6.0676" ctype="BoneNodeObjectData">
+              <AbstractNodeData Name="Bone_15" ActionTag="1028165334" ZOrder="15" Alpha="192" Tag="53" Length="73.0000" RotationSkewX="11.1094" RotationSkewY="11.1094" ctype="BoneNodeObjectData">
                 <Size X="0.0000" Y="0.0000" />
                 <Children>
-                  <AbstractNodeData Name="Bone_16" ActionTag="581202708" ZOrder="16" Alpha="192" Tag="54" Length="62.0000" RotationSkewX="14.0883" RotationSkewY="14.0844" ctype="BoneNodeObjectData">
+                  <AbstractNodeData Name="Bone_16" ActionTag="581202708" ZOrder="16" Alpha="192" Tag="54" Length="62.0000" RotationSkewX="14.5766" RotationSkewY="14.5728" ctype="BoneNodeObjectData">
                     <Size X="0.0000" Y="0.0000" />
                     <Children>
                       <AbstractNodeData Name="Sprite_18" ActionTag="-790877832" Alpha="192" Tag="49" RotationSkewX="2.7672" RotationSkewY="2.7726" IconVisible="False" LeftMargin="-28.5000" RightMargin="-339.5000" TopMargin="-91.1595" BottomMargin="-96.8405" ctype="SpriteObjectData">
@@ -216,13 +216,13 @@
                         <PrePosition X="156.0000" Y="-2.3405" />
                         <PreSize X="0.0000" Y="0.0000" />
                         <FileData Type="Normal" Path="spritesheets/shark/shark swim.png" Plist="" />
-                        <BlendFunc Src="770" Dst="771" />
+                        <BlendFunc Src="1" Dst="771" />
                       </AbstractNodeData>
                     </Children>
                     <Position X="70.0269" Y="-0.0156" />
                     <Scale ScaleX="1.0000" ScaleY="1.0000" />
-                    <CColor A="255" R="255" G="255" B="255" />
-                    <BlendFunc Src="770" Dst="771" />
+                    <CColor A="255" R="173" G="216" B="230" />
+                    <BlendFunc Src="1" Dst="771" />
                     <BoneColor A="255" R="25" G="25" B="25" />
                   </AbstractNodeData>
                   <AbstractNodeData Name="Sprite_19" ActionTag="2114005193" Alpha="192" Tag="50" RotationSkewX="-1.5704" RotationSkewY="-1.5686" IconVisible="False" LeftMargin="-31.5000" RightMargin="-336.5000" TopMargin="-92.1595" BottomMargin="-95.8405" ctype="SpriteObjectData">
@@ -234,13 +234,13 @@
                     <PrePosition X="153.0000" Y="-1.3405" />
                     <PreSize X="0.0000" Y="0.0000" />
                     <FileData Type="Normal" Path="spritesheets/shark/shark swim2.png" Plist="" />
-                    <BlendFunc Src="770" Dst="771" />
+                    <BlendFunc Src="1" Dst="771" />
                   </AbstractNodeData>
                 </Children>
                 <Position X="179.0153" Y="0.2917" />
                 <Scale ScaleX="1.0000" ScaleY="1.0000" />
-                <CColor A="255" R="255" G="255" B="255" />
-                <BlendFunc Src="770" Dst="771" />
+                <CColor A="255" R="173" G="216" B="230" />
+                <BlendFunc Src="1" Dst="771" />
                 <BoneColor A="255" R="25" G="25" B="25" />
               </AbstractNodeData>
               <AbstractNodeData Name="Sprite_20" ActionTag="387955597" Alpha="192" Tag="51" RotationSkewX="-0.3007" RotationSkewY="-0.3007" IconVisible="False" LeftMargin="-41.5000" RightMargin="-326.5000" TopMargin="-92.1595" BottomMargin="-95.8405" ctype="SpriteObjectData">
@@ -252,20 +252,20 @@
                 <PrePosition X="143.0000" Y="-1.3405" />
                 <PreSize X="0.0000" Y="0.0000" />
                 <FileData Type="Normal" Path="spritesheets/shark/shark swim3.png" Plist="" />
-                <BlendFunc Src="770" Dst="771" />
+                <BlendFunc Src="1" Dst="771" />
               </AbstractNodeData>
             </Children>
             <Position X="1.0000" Y="-1.3405" />
             <Scale ScaleX="1.0000" ScaleY="1.0000" />
-            <CColor A="255" R="255" G="255" B="255" />
-            <BlendFunc Src="770" Dst="771" />
+            <CColor A="255" R="173" G="216" B="230" />
+            <BlendFunc Src="1" Dst="771" />
             <BoneColor A="255" R="25" G="25" B="25" />
           </AbstractNodeData>
           <AbstractNodeData Name="jump up" ActionTag="856635296" VisibleForFrame="False" Tag="10" IconVisible="False" LeftMargin="-71.0000" RightMargin="-70.0000" TopMargin="-70.0000" BottomMargin="-71.0000" ctype="SpriteObjectData">
             <Size X="142.0000" Y="142.0000" />
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position />
-            <Scale ScaleX="1.0000" ScaleY="1.0000" />
+            <Scale ScaleX="0.0012" ScaleY="0.0100" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
@@ -276,6 +276,17 @@
             <Size X="142.0000" Y="142.0000" />
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position />
+            <Scale ScaleX="1.0000" ScaleY="1.0000" />
+            <CColor A="255" R="255" G="255" B="255" />
+            <PrePosition />
+            <PreSize X="0.0000" Y="0.0000" />
+            <FileData Type="Normal" Path="spritesheets/shark/shark bite1.png" Plist="" />
+            <BlendFunc Src="770" Dst="771" />
+          </AbstractNodeData>
+          <AbstractNodeData Name="jump down" ActionTag="-757513683" VisibleForFrame="False" Tag="17" IconVisible="False" LeftMargin="-71.0000" RightMargin="-70.0000" TopMargin="-70.0000" BottomMargin="-71.0000" ctype="SpriteObjectData">
+            <Size X="142.0000" Y="142.0000" />
+            <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
+            <Position />
             <Scale ScaleX="1.2500" ScaleY="1.2500" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
@@ -283,18 +294,7 @@
             <FileData Type="Normal" Path="spritesheets/shark/shark bite4.png" Plist="" />
             <BlendFunc Src="770" Dst="771" />
           </AbstractNodeData>
-          <AbstractNodeData Name="jump down" ActionTag="-757513683" Tag="17" IconVisible="False" LeftMargin="-71.0000" RightMargin="-70.0000" TopMargin="-70.0000" BottomMargin="-71.0000" ctype="SpriteObjectData">
-            <Size X="142.0000" Y="142.0000" />
-            <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-            <Position />
-            <Scale ScaleX="0.0100" ScaleY="0.0100" />
-            <CColor A="255" R="255" G="255" B="255" />
-            <PrePosition />
-            <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="Normal" Path="spritesheets/shark/shark bite4.png" Plist="" />
-            <BlendFunc Src="770" Dst="771" />
-          </AbstractNodeData>
-          <AbstractNodeData Name="splash" ActionTag="866110269" Tag="42" IconVisible="True" RightMargin="1.0000" TopMargin="1.0000" ctype="ParticleObjectData">
+          <AbstractNodeData Name="splash" ActionTag="866110269" VisibleForFrame="False" Tag="42" IconVisible="True" RightMargin="1.0000" TopMargin="1.0000" ctype="ParticleObjectData">
             <Size X="0.0000" Y="0.0000" />
             <AnchorPoint />
             <Position />

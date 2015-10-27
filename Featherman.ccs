@@ -363,18 +363,9 @@
               <Image Name="landinggeneral__00097.png" />
               <Image Name="landinggeneral__00098.png" />
               <Image Name="landinggeneral__00099.png" />
-              <Image Name="birdflying__00000.png" />
-              <Image Name="birdflying__00001.png" />
-              <Image Name="birdflying__00002.png" />
-              <Image Name="birdflying__00003.png" />
-              <Image Name="birdflying__00004.png" />
-              <Image Name="birdflying__00005.png" />
-              <Image Name="birdflying__00006.png" />
-              <Image Name="birdflying__00007.png" />
-              <Image Name="birdflying__00008.png" />
-              <Image Name="birdflying__00009.png" />
-              <Image Name="birdflying__00010.png" />
-              <Image Name="birdflying__00011.png" />
+              <Image Name="birdflying_body.png" />
+              <Image Name="birdflying_wingleft.png" />
+              <Image Name="birdflying_wingright.png" />
             </Folder>
             <Folder Name="waterframes">
               <Image Name="1landingwater_00001.png" />
