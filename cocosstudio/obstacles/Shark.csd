@@ -198,13 +198,13 @@
       <ObjectData Name="Skeleton" Tag="8" Length="20.0000" RotationSkewX="0.0000" RotationSkewY="0.0000" ctype="SkeletonNodeObjectData">
         <Size X="1.0000" Y="1.0000" />
         <Children>
-          <AbstractNodeData Name="swim" ActionTag="1010443109" ZOrder="14" VisibleForFrame="False" Alpha="192" Tag="52" Length="190.0000" RotationSkewX="-5.6185" RotationSkewY="-5.6185" ctype="BoneNodeObjectData">
+          <AbstractNodeData Name="swim" ActionTag="1010443109" ZOrder="14" Alpha="192" Tag="52" Length="190.0000" RotationSkewX="-5.6185" RotationSkewY="-5.6185" ctype="BoneNodeObjectData">
             <Size X="0.0000" Y="0.0000" />
             <Children>
-              <AbstractNodeData Name="Bone_15" ActionTag="1028165334" ZOrder="15" Alpha="192" Tag="53" Length="73.0000" RotationSkewX="6.0676" RotationSkewY="6.0676" ctype="BoneNodeObjectData">
+              <AbstractNodeData Name="Bone_15" ActionTag="1028165334" ZOrder="15" Alpha="192" Tag="53" Length="73.0000" RotationSkewX="5.5154" RotationSkewY="5.5154" ctype="BoneNodeObjectData">
                 <Size X="0.0000" Y="0.0000" />
                 <Children>
-                  <AbstractNodeData Name="Bone_16" ActionTag="581202708" ZOrder="16" Alpha="192" Tag="54" Length="62.0000" RotationSkewX="14.0883" RotationSkewY="14.0844" ctype="BoneNodeObjectData">
+                  <AbstractNodeData Name="Bone_16" ActionTag="581202708" ZOrder="16" Alpha="192" Tag="54" Length="62.0000" RotationSkewX="13.4526" RotationSkewY="13.4487" ctype="BoneNodeObjectData">
                     <Size X="0.0000" Y="0.0000" />
                     <Children>
                       <AbstractNodeData Name="Sprite_18" ActionTag="-790877832" Alpha="192" Tag="49" RotationSkewX="2.7672" RotationSkewY="2.7726" IconVisible="False" LeftMargin="-28.5000" RightMargin="-339.5000" TopMargin="-91.1595" BottomMargin="-96.8405" ctype="SpriteObjectData">
@@ -261,7 +261,7 @@
             <BlendFunc Src="1" Dst="771" />
             <BoneColor A="255" R="25" G="25" B="25" />
           </AbstractNodeData>
-          <AbstractNodeData Name="jump up" ActionTag="856635296" Tag="10" IconVisible="False" LeftMargin="-71.0000" RightMargin="-70.0000" TopMargin="-70.0000" BottomMargin="-71.0000" ctype="SpriteObjectData">
+          <AbstractNodeData Name="jump up" ActionTag="856635296" VisibleForFrame="False" Tag="10" IconVisible="False" LeftMargin="-71.0000" RightMargin="-70.0000" TopMargin="-70.0000" BottomMargin="-71.0000" ctype="SpriteObjectData">
             <Size X="142.0000" Y="142.0000" />
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position />
@@ -294,7 +294,7 @@
             <FileData Type="Normal" Path="spritesheets/shark/shark bite4.png" Plist="" />
             <BlendFunc Src="770" Dst="771" />
           </AbstractNodeData>
-          <AbstractNodeData Name="splash" ActionTag="866110269" Tag="42" IconVisible="True" RightMargin="1.0000" TopMargin="1.0000" ctype="ParticleObjectData">
+          <AbstractNodeData Name="splash" ActionTag="866110269" VisibleForFrame="False" Tag="42" IconVisible="True" RightMargin="1.0000" TopMargin="1.0000" ctype="ParticleObjectData">
             <Size X="0.0000" Y="0.0000" />
             <AnchorPoint />
             <Position />
