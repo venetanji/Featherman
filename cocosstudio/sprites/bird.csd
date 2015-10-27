@@ -2,336 +2,161 @@
   <PropertyGroup Type="Node" Name="bird" ID="ef4f2861-2e52-42f2-a907-80f2609f2022" Version="2.3.2.3" />
   <Content ctype="GameProjectContent">
     <Content>
-      <Animation Duration="523" Speed="1.0000" ActivedAnimationName="hatchsit">
-        <Timeline ActionTag="-666180898" Property="FileData">
+      <Animation Duration="523" Speed="1.0000" ActivedAnimationName="sealandingsit">
+        <Timeline ActionTag="-635117559" Property="FileData">
           <TextureFrame FrameIndex="311" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00001.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="312" Tween="False">
+          <TextureFrame FrameIndex="313" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00002.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="313" Tween="False">
+          <TextureFrame FrameIndex="315" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00003.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="314" Tween="False">
+          <TextureFrame FrameIndex="317" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00004.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="315" Tween="False">
+          <TextureFrame FrameIndex="319" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00005.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="316" Tween="False">
+          <TextureFrame FrameIndex="321" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00006.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="317" Tween="False">
+          <TextureFrame FrameIndex="323" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00007.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="318" Tween="False">
+          <TextureFrame FrameIndex="325" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00008.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="319" Tween="False">
+          <TextureFrame FrameIndex="327" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00009.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="320" Tween="False">
+          <TextureFrame FrameIndex="329" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00010.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="321" Tween="False">
+          <TextureFrame FrameIndex="331" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00011.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="322" Tween="False">
+          <TextureFrame FrameIndex="333" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00012.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="323" Tween="False">
+          <TextureFrame FrameIndex="335" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00013.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="324" Tween="False">
+          <TextureFrame FrameIndex="337" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00014.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="325" Tween="False">
+          <TextureFrame FrameIndex="339" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00015.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="326" Tween="False">
+          <TextureFrame FrameIndex="341" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00016.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="327" Tween="False">
+          <TextureFrame FrameIndex="343" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00017.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="328" Tween="False">
+          <TextureFrame FrameIndex="345" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00018.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="329" Tween="False">
+          <TextureFrame FrameIndex="347" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00019.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="330" Tween="False">
+          <TextureFrame FrameIndex="349" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00020.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="331" Tween="False">
+          <TextureFrame FrameIndex="351" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00021.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="332" Tween="False">
+          <TextureFrame FrameIndex="353" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00022.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="333" Tween="False">
+          <TextureFrame FrameIndex="355" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00023.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="334" Tween="False">
+          <TextureFrame FrameIndex="357" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00024.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="335" Tween="False">
+          <TextureFrame FrameIndex="359" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00025.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="336" Tween="False">
+          <TextureFrame FrameIndex="361" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00026.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="337" Tween="False">
+          <TextureFrame FrameIndex="363" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00027.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="338" Tween="False">
+          <TextureFrame FrameIndex="365" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00028.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="339" Tween="False">
+          <TextureFrame FrameIndex="367" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00029.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="340" Tween="False">
+          <TextureFrame FrameIndex="369" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00030.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="341" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00031.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="342" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00032.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="343" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00033.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="344" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00034.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="345" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00035.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="346" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00036.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="347" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00037.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="348" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00038.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="349" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00039.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="350" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00040.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="351" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00041.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="352" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00042.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="353" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00043.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="354" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00044.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="355" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00045.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="356" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00046.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="357" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00047.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="358" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00048.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="359" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00049.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="360" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00050.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="361" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00051.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="362" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00052.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="363" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00053.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="364" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00054.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="365" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00055.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="366" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00056.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="367" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00057.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="368" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00058.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="369" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00059.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="370" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00060.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
           <TextureFrame FrameIndex="371" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00061.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="372" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00062.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00001.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="373" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00063.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="374" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00064.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00002.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="375" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00065.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="376" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00066.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00003.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="377" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00067.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="378" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00068.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00004.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="379" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00069.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="380" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00070.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00005.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="381" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00071.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="382" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00072.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00006.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="383" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00073.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="384" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00074.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00007.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="385" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00075.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="386" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00076.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00008.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="387" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00077.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="388" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00078.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00009.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="389" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00079.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="390" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00080.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00010.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="391" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00081.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="392" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00082.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00011.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="393" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00083.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="394" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00084.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00012.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="395" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00085.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="396" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00086.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00013.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="397" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00087.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="398" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00088.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00014.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="399" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00089.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="400" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00090.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00015.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="401" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00091.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="402" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00092.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00016.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="403" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00093.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="404" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00094.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00017.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="405" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00095.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="406" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00096.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00018.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="407" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00097.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="408" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00098.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00019.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="409" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00099.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="410" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00100.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00020.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="411" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00101.png" Plist="spritesheets/bird/bird.plist" />
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00021.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="412" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00102.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="413" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00102.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-        </Timeline>
-        <Timeline ActionTag="-666180898" Property="VisibleForFrame">
-          <BoolFrame FrameIndex="311" Tween="False" Value="True" />
-          <BoolFrame FrameIndex="413" Tween="False" Value="False" />
-        </Timeline>
-        <Timeline ActionTag="-666180898" Property="Position">
-          <PointFrame FrameIndex="413" X="7.0000" Y="-44.0000">
-            <EasingData Type="0" />
-          </PointFrame>
-        </Timeline>
-        <Timeline ActionTag="-666180898" Property="Scale">
-          <ScaleFrame FrameIndex="413" X="1.0000" Y="1.0000">
-            <EasingData Type="0" />
-          </ScaleFrame>
-        </Timeline>
-        <Timeline ActionTag="-666180898" Property="RotationSkew">
-          <ScaleFrame FrameIndex="413" X="0.0000" Y="0.0000">
-            <EasingData Type="0" />
-          </ScaleFrame>
         </Timeline>
         <Timeline ActionTag="1092999133" Property="FileData">
           <TextureFrame FrameIndex="23" Tween="False">
@@ -622,14 +447,8 @@
           <TextureFrame FrameIndex="123" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birds hatch _00102.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="124" Tween="False">
-            <TextureFile Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00098.png" Plist="" />
-          </TextureFrame>
           <TextureFrame FrameIndex="125" Tween="False">
             <TextureFile Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00101.png" Plist="" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="126" Tween="False">
-            <TextureFile Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00104.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="127" Tween="False">
             <TextureFile Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00103.png" Plist="" />
@@ -670,14 +489,8 @@
           <TextureFrame FrameIndex="140" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birds hatch _00117.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
-          <TextureFrame FrameIndex="141" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birds hatch _00121.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
           <TextureFrame FrameIndex="142" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birds hatch _00118.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="143" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birds hatch _00119.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
           <TextureFrame FrameIndex="144" Tween="False">
             <TextureFile Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00113.png" Plist="" />
@@ -687,9 +500,6 @@
           </TextureFrame>
           <TextureFrame FrameIndex="146" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birds hatch _00120.png" Plist="spritesheets/bird/bird.plist" />
-          </TextureFrame>
-          <TextureFrame FrameIndex="147" Tween="False">
-            <TextureFile Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00124.png" Plist="" />
           </TextureFrame>
           <TextureFrame FrameIndex="148" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/birdframes/birds hatch _00125.png" Plist="spritesheets/bird/bird.plist" />
@@ -1545,7 +1355,7 @@
       <ObjectData Name="Node" Tag="3" ctype="GameNodeObjectData">
         <Size X="0.0000" Y="0.0000" />
         <Children>
-          <AbstractNodeData Name="1water" ActionTag="-666180898" Tag="68" IconVisible="False" LeftMargin="-57.0000" RightMargin="-71.0000" TopMargin="15.5000" BottomMargin="-72.5000" ctype="SpriteObjectData">
+          <AbstractNodeData Name="water" ActionTag="-635117559" Tag="455" IconVisible="False" LeftMargin="-57.0000" RightMargin="-71.0000" TopMargin="15.5000" BottomMargin="-72.5000" ctype="SpriteObjectData">
             <Size X="128.0000" Y="57.0000" />
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position X="7.0000" Y="-44.0000" />
@@ -1553,18 +1363,18 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00001.png" Plist="spritesheets/bird/bird.plist" />
-            <BlendFunc Src="1" Dst="771" />
+            <FileData Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00018.png" Plist="spritesheets/bird/bird.plist" />
+            <BlendFunc Src="770" Dst="771" />
           </AbstractNodeData>
-          <AbstractNodeData Name="bird" ActionTag="1092999133" Tag="67" IconVisible="False" LeftMargin="-64.0000" RightMargin="-64.0000" TopMargin="-64.0000" BottomMargin="-64.0000" ctype="SpriteObjectData">
-            <Size X="128.0000" Y="128.0000" />
+          <AbstractNodeData Name="bird" ActionTag="1092999133" Tag="67" IconVisible="False" LeftMargin="-60.0000" RightMargin="-60.0000" TopMargin="-60.0000" BottomMargin="-60.0000" ctype="SpriteObjectData">
+            <Size X="120.0000" Y="120.0000" />
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position />
             <Scale ScaleX="1.0000" ScaleY="1.0000" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00070.png" Plist="" />
+            <FileData Type="MarkedSubImage" Path="spritesheets/bird/birdframes/landingbird_00131.png" Plist="spritesheets/bird/bird.plist" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
           <AbstractNodeData Name="birdflying_body" ActionTag="-1689950972" VisibleForFrame="False" Tag="416" IconVisible="False" LeftMargin="-48.5000" RightMargin="-48.5000" TopMargin="-65.0000" BottomMargin="-65.0000" ctype="SpriteObjectData">
