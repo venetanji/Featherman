@@ -3,7 +3,34 @@
   <Content ctype="GameProjectContent">
     <Content>
       <Animation Duration="523" Speed="1.0000" ActivedAnimationName="sealandingsit">
+        <Timeline ActionTag="-635117559" Property="Position">
+          <PointFrame FrameIndex="310" X="7.0000" Y="-44.0000">
+            <EasingData Type="0" />
+          </PointFrame>
+          <PointFrame FrameIndex="412" X="7.0000" Y="-44.0000">
+            <EasingData Type="0" />
+          </PointFrame>
+        </Timeline>
+        <Timeline ActionTag="-635117559" Property="Scale">
+          <ScaleFrame FrameIndex="310" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="412" X="1.0000" Y="1.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+        </Timeline>
+        <Timeline ActionTag="-635117559" Property="RotationSkew">
+          <ScaleFrame FrameIndex="310" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+          <ScaleFrame FrameIndex="412" X="0.0000" Y="0.0000">
+            <EasingData Type="0" />
+          </ScaleFrame>
+        </Timeline>
         <Timeline ActionTag="-635117559" Property="FileData">
+          <TextureFrame FrameIndex="310" Tween="False">
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00001.png" Plist="spritesheets/bird/bird.plist" />
+          </TextureFrame>
           <TextureFrame FrameIndex="311" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00001.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
@@ -157,6 +184,14 @@
           <TextureFrame FrameIndex="411" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00021.png" Plist="spritesheets/bird/bird.plist" />
           </TextureFrame>
+          <TextureFrame FrameIndex="412" Tween="False">
+            <TextureFile Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00021.png" Plist="spritesheets/bird/bird.plist" />
+          </TextureFrame>
+        </Timeline>
+        <Timeline ActionTag="-635117559" Property="VisibleForFrame">
+          <BoolFrame FrameIndex="309" Tween="False" Value="False" />
+          <BoolFrame FrameIndex="310" Tween="False" Value="True" />
+          <BoolFrame FrameIndex="413" Tween="False" Value="False" />
         </Timeline>
         <Timeline ActionTag="1092999133" Property="FileData">
           <TextureFrame FrameIndex="23" Tween="False">
@@ -1355,7 +1390,7 @@
       <ObjectData Name="Node" Tag="3" ctype="GameNodeObjectData">
         <Size X="0.0000" Y="0.0000" />
         <Children>
-          <AbstractNodeData Name="water" ActionTag="-635117559" Tag="455" IconVisible="False" LeftMargin="-57.0000" RightMargin="-71.0000" TopMargin="15.5000" BottomMargin="-72.5000" ctype="SpriteObjectData">
+          <AbstractNodeData Name="water" ActionTag="-635117559" VisibleForFrame="False" Tag="455" IconVisible="False" LeftMargin="-57.0000" RightMargin="-71.0000" TopMargin="15.5000" BottomMargin="-72.5000" ctype="SpriteObjectData">
             <Size X="128.0000" Y="57.0000" />
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position X="7.0000" Y="-44.0000" />
@@ -1363,21 +1398,21 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00018.png" Plist="spritesheets/bird/bird.plist" />
+            <FileData Type="MarkedSubImage" Path="spritesheets/bird/waterframes/1landingwater_00001.png" Plist="spritesheets/bird/bird.plist" />
             <BlendFunc Src="770" Dst="771" />
           </AbstractNodeData>
-          <AbstractNodeData Name="bird" ActionTag="1092999133" Tag="67" IconVisible="False" LeftMargin="-60.0000" RightMargin="-60.0000" TopMargin="-60.0000" BottomMargin="-60.0000" ctype="SpriteObjectData">
-            <Size X="120.0000" Y="120.0000" />
+          <AbstractNodeData Name="bird" ActionTag="1092999133" VisibleForFrame="False" Tag="67" IconVisible="False" LeftMargin="-64.0000" RightMargin="-64.0000" TopMargin="-64.0000" BottomMargin="-64.0000" ctype="SpriteObjectData">
+            <Size X="128.0000" Y="128.0000" />
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position />
             <Scale ScaleX="1.0000" ScaleY="1.0000" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/bird/birdframes/landingbird_00131.png" Plist="spritesheets/bird/bird.plist" />
+            <FileData Type="Normal" Path="spritesheets/bird/birdframes/birds hatch _00001.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
-          <AbstractNodeData Name="birdflying_body" ActionTag="-1689950972" VisibleForFrame="False" Tag="416" IconVisible="False" LeftMargin="-48.5000" RightMargin="-48.5000" TopMargin="-65.0000" BottomMargin="-65.0000" ctype="SpriteObjectData">
+          <AbstractNodeData Name="birdflying_body" ActionTag="-1689950972" Tag="416" IconVisible="False" LeftMargin="-48.5000" RightMargin="-48.5000" TopMargin="-65.0000" BottomMargin="-65.0000" ctype="SpriteObjectData">
             <Size X="97.0000" Y="130.0000" />
             <AnchorPoint />
             <Position X="-48.5000" Y="-65.0000" />
@@ -1388,7 +1423,7 @@
             <FileData Type="Normal" Path="spritesheets/bird/birdframes/birdflying_body.png" Plist="" />
             <BlendFunc Src="770" Dst="771" />
           </AbstractNodeData>
-          <AbstractNodeData Name="birdflying_wingleft" ActionTag="766101877" VisibleForFrame="False" Tag="417" IconVisible="False" LeftMargin="-47.6998" RightMargin="-49.3002" TopMargin="-64.7330" BottomMargin="-65.2670" ctype="SpriteObjectData">
+          <AbstractNodeData Name="birdflying_wingleft" ActionTag="766101877" Tag="417" IconVisible="False" LeftMargin="-47.6998" RightMargin="-49.3002" TopMargin="-64.7330" BottomMargin="-65.2670" ctype="SpriteObjectData">
             <Size X="97.0000" Y="130.0000" />
             <AnchorPoint />
             <Position X="-47.6998" Y="-65.2670" />
@@ -1399,7 +1434,7 @@
             <FileData Type="Normal" Path="spritesheets/bird/birdframes/birdflying_wingleft.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
-          <AbstractNodeData Name="birdflying_wingright" ActionTag="-814268669" VisibleForFrame="False" Tag="418" IconVisible="False" LeftMargin="-47.6998" RightMargin="-49.3002" TopMargin="-64.7330" BottomMargin="-65.2670" ctype="SpriteObjectData">
+          <AbstractNodeData Name="birdflying_wingright" ActionTag="-814268669" Tag="418" IconVisible="False" LeftMargin="-47.6998" RightMargin="-49.3002" TopMargin="-64.7330" BottomMargin="-65.2670" ctype="SpriteObjectData">
             <Size X="97.0000" Y="130.0000" />
             <AnchorPoint />
             <Position X="-47.6998" Y="-65.2670" />
