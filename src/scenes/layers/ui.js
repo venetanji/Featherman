@@ -40,6 +40,11 @@ var UILayer = cc.Layer.extend({
 				this.coinShop.show();
 			}
 		}, this);
+    
+    
+    sdkbox.IAP.init();
+    sdkbox.IAP.setDebug(true);
+    sdkbox.IAP.setListener(this.coinShop);
 		
 		
 		this.addChild(this.gameUi, 6000);
