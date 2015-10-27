@@ -1,0 +1,37 @@
+{
+    "project_type": "javascript",
+
+    "debugMode" : 1,
+    "showFPS" : false,
+    "frameRate" : 60,
+    "id" : "gameCanvas",
+    "renderMode" : 0,
+    "engineDir":"frameworks/cocos2d-html5",
+
+    "modules" : ["cocos2d", "cocostudio", "chipmunk"],
+
+    "jsList":[
+        "src/resource.js",
+        "src/gcp.js",
+        "src/game_logic.js",
+        "src/scenes/intro.js",
+        "src/scenes/lobby.js",
+        "src/scenes/game.js",
+        "src/scenes/layers/ui.js",
+        "src/scenes/layers/world.js",
+        "src/scenes/layers/script.js",
+        "src/scenes/layers/quest.js",
+        "src/scenes/layers/seasons.js",
+        "src/scenes/layers/dialogues.js",
+        "src/scenes/layers/coinshop.js",
+        "src/sprites/bird.js",
+        "src/sprites/obstacle.js",
+        "src/sprites/collectible.js",
+        "src/sprites/stick.js",
+        "src/sprites/nest.js",
+        "src/sprites/player.js",
+        "src/sprites/featherman.js",
+        "src/sprites/coin.js",
+        "src/sprites/island.js"
+    ]
+}

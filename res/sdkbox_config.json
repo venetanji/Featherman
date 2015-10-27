@@ -1,0 +1,28 @@
+{
+	
+    "android": {
+        "iap": {
+            "items": {
+                "coin_package1": {
+                    "id": "coin_package1"
+                },
+                "coin_package2": {
+                    "id": "coin_package2"
+                },
+                "coin_package3": {
+                    "id": "coin_package3"
+                }
+            }, 
+            "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxvdK75dySwxY3HLmkQ1AplxJH2ChrG/gWHyQUgBtUnkFcz4/xTPXzCgmFczqglPx0dysH8mKAiRMLxGSgflwboIqNNthWBnoUhmEi/GMp0pW3+czvhsc8qTd7E0GA9bV/dO4LqiOPcMs8DpSJjwJkRNSMR65Wi4d6viDyD5ReOOyxHAeKio8KpIRlgmaHxeQ693LwnMr5D2IJw+ffr0DCLluBK+H0ZMdic77uTor0mdby6dsZKZvaTv9EiYZEMwcAU0eeEAQBLzjhDE/kJr8ogdSo7lWkfbhCdW+57Hgu3Cjym+UAdqWV7wo6jdwRo2IHpMKu2TL3wdXfD6d6tD89wIDAQAB"
+        }
+    }, 
+    "ios": {
+        "iap": {
+            "items": {
+                "coin_package": {
+                    "id": "coin_package"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,204 @@
+{
+  "ID": "dc7a5a5a-a3f3-437e-9061-ef593b469a61",
+  "Version": "2.3.2.3",
+  "Name": "hand",
+  "Content": {
+    "Content": {
+      "Animation": {
+        "Duration": 0,
+        "Speed": 1.0,
+        "Timelines": [],
+        "ctype": "TimelineActionData"
+      },
+      "AnimationList": [],
+      "ObjectData": {
+        "Tag": 38,
+        "Children": [
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/tutorial/hand tutorial.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {},
+            "Position": {
+              "X": -127.2271,
+              "Y": -127.2274
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -127.2271,
+            "RightMargin": -127.7729,
+            "TopMargin": -127.7726,
+            "BottomMargin": -127.2274,
+            "Tag": 39,
+            "ActionTag": 859487601,
+            "Size": {
+              "X": 255.0,
+              "Y": 255.0
+            },
+            "Name": "hand",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/tutorial/hand tutorial1.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {},
+            "Position": {
+              "X": -127.2271,
+              "Y": -127.2274
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -127.2271,
+            "RightMargin": -127.7729,
+            "TopMargin": -127.7726,
+            "BottomMargin": -127.2274,
+            "Tag": 40,
+            "ActionTag": 289161544,
+            "Size": {
+              "X": 255.0,
+              "Y": 255.0
+            },
+            "VisibleForFrame": false,
+            "Name": "line",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/tutorial/hand tutorial2.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {},
+            "Position": {
+              "X": -127.2271,
+              "Y": -127.2274
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -127.2271,
+            "RightMargin": -127.7729,
+            "TopMargin": -127.7726,
+            "BottomMargin": -127.2274,
+            "Tag": 41,
+            "ActionTag": 503949028,
+            "Size": {
+              "X": 255.0,
+              "Y": 255.0
+            },
+            "VisibleForFrame": false,
+            "Name": "arrow",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/tutorial/hand tutorial3.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {},
+            "Position": {
+              "X": -127.2271,
+              "Y": -127.2274
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -127.2271,
+            "RightMargin": -127.7729,
+            "TopMargin": -127.7726,
+            "BottomMargin": -127.2274,
+            "Tag": 42,
+            "ActionTag": -964217364,
+            "Size": {
+              "X": 255.0,
+              "Y": 255.0
+            },
+            "VisibleForFrame": false,
+            "Name": "circle",
+            "ctype": "SpriteObjectData"
+          }
+        ],
+        "Size": {
+          "X": 0.0,
+          "Y": 0.0
+        },
+        "Name": "Node",
+        "ctype": "SingleNodeObjectData"
+      },
+      "UsedResources": [
+        "spritesheets/inGameUi/inGameUi.plist",
+        "spritesheets/inGameUi/inGameUi.png"
+      ],
+      "ctype": "GameProjectData"
+    }
+  },
+  "Type": "Node"
+}
