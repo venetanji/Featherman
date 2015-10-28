@@ -221,6 +221,10 @@ var Bird = cc.Sprite.extend({
 	isLanded: function () {
 		return (this.state == SM.BIRD.LANDED) || (this.state == SM.BIRD.WATERFLOAT);
 	},
+  
+  isWaterLanded: function () {
+    return this.state == SM.BIRD.WATERFLOAT;
+  },
 	
 	currentArea: function (type) {
 		var type = type || "island";
