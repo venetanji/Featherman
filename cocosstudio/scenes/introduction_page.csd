@@ -18,9 +18,9 @@
                 <PrePosition X="0.4946" Y="-0.3985" />
                 <PreSize X="0.4745" Y="0.4152" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/supportbutton3-21.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/supportbutton2-21.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/supportbutton1-21.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/supportbutton3-21.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/supportbutton2-21.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/supportbutton1-21.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -32,7 +32,7 @@
                 <CColor A="255" R="255" G="255" B="255" />
                 <PrePosition X="0.4946" Y="1.5096" />
                 <PreSize X="0.0000" Y="0.0000" />
-                <FileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/intro/logo_hagao.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <FileData Type="Normal" Path="spritesheets/nonGameUi/intro/logo_hagao.png" Plist="" />
                 <BlendFunc Src="1" Dst="771" />
               </AbstractNodeData>
               <AbstractNodeData Name="Thanks to" ActionTag="271444334" Tag="6" IconVisible="False" LeftMargin="248.9998" RightMargin="256.0002" TopMargin="-36.0092" BottomMargin="224.0092" FontSize="30" LabelText="Thanks to&#xA;" ShadowOffsetX="2.0000" ShadowOffsetY="-2.0000" ctype="TextObjectData">
@@ -104,9 +104,9 @@
                 <PrePosition X="-0.1272" Y="3.0377" />
                 <PreSize X="0.0000" Y="0.0000" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/retry-button3-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/retry-button2-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/retry-button-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/retry-button3-12.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/retry-button2-12.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/retry-button-12.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>

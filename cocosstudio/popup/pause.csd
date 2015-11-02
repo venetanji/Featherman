@@ -48,9 +48,9 @@
                 <PrePosition X="0.5417" Y="0.6304" />
                 <PreSize X="0.0963" Y="0.0836" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/on-button2-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/on-button1-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/on-button-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/on-button2-12.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/on-button1-12.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/on-button-12.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -63,13 +63,13 @@
                 <PrePosition X="0.7229" Y="0.6304" />
                 <PreSize X="0.0963" Y="0.0836" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/off-button2-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/off-button1-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/off-button-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/off-button2-12.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/off-button1-12.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/off-button-12.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
-              <AbstractNodeData Name="play" ActionTag="-1285232717" Tag="71" IconVisible="False" PositionPercentXEnabled="True" HorizontalEdge="BothEdge" LeftMargin="358.8860" RightMargin="75.1140" TopMargin="403.0354" BottomMargin="90.9646" TouchEnable="True" FontSize="14" Scale9Enable="True" LeftEage="15" RightEage="15" TopEage="15" BottomEage="15" Scale9OriginX="15" Scale9OriginY="15" Scale9Width="76" Scale9Height="74" ShadowOffsetX="2.0000" ShadowOffsetY="-2.0000" ctype="ButtonObjectData">
+              <AbstractNodeData Name="play" ActionTag="-1285232717" Tag="71" IconVisible="False" HorizontalEdge="BothEdge" LeftMargin="358.8860" RightMargin="75.1140" TopMargin="403.0354" BottomMargin="90.9646" TouchEnable="True" FontSize="14" Scale9Enable="True" LeftEage="15" RightEage="15" TopEage="15" BottomEage="15" Scale9OriginX="15" Scale9OriginY="15" Scale9Width="76" Scale9Height="74" ShadowOffsetX="2.0000" ShadowOffsetY="-2.0000" ctype="ButtonObjectData">
                 <Size X="106.0000" Y="104.0000" />
                 <AnchorPoint ScaleX="1.0000" />
                 <Position X="464.8860" Y="90.9646" />
@@ -78,9 +78,9 @@
                 <PrePosition X="0.8609" Y="0.1521" />
                 <PreSize X="0.1963" Y="0.1739" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/play-button3-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/play-button2-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/play-button-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/inGameUi/buttons/play-button3-12.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/inGameUi/buttons/play-button2-12.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/inGameUi/buttons/play-button-12.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -93,9 +93,9 @@
                 <PrePosition X="0.5043" Y="0.2391" />
                 <PreSize X="0.1963" Y="0.1739" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/retry-button3-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/retry-button2-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/retry-button-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/retry-button3-12.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/retry-button2-12.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/retry-button-12.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -108,9 +108,9 @@
                 <PrePosition X="0.2395" Y="0.2391" />
                 <PreSize X="0.1963" Y="0.1739" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/home-button3.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/home-button2-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/inGameUi/buttons/home-button-12.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/inGameUi/buttons/home-button3.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/inGameUi/buttons/home-button2-12.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/inGameUi/buttons/home-button-12.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -123,9 +123,9 @@
                 <PrePosition X="0.5433" Y="0.5093" />
                 <PreSize X="0.0963" Y="0.0836" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/on-button2-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/on-button1-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/on-button-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/on-button2-12.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/on-button1-12.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/on-button-12.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -138,9 +138,9 @@
                 <PrePosition X="0.7246" Y="0.5093" />
                 <PreSize X="0.0963" Y="0.0836" />
                 <TextColor A="255" R="65" G="65" B="70" />
-                <DisabledFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/off-button2-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <PressedFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/off-button1-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
-                <NormalFileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/off-button-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+                <DisabledFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/off-button2-12.png" Plist="" />
+                <PressedFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/off-button1-12.png" Plist="" />
+                <NormalFileData Type="Normal" Path="spritesheets/nonGameUi/lobby/off-button-12.png" Plist="" />
                 <OutlineColor A="255" R="255" G="0" B="0" />
                 <ShadowColor A="255" R="110" G="110" B="110" />
               </AbstractNodeData>
@@ -151,7 +151,7 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/lobby/pause-1-12.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
+            <FileData Type="Normal" Path="spritesheets/nonGameUi/lobby/pause-1-12.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
         </Children>

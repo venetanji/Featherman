@@ -2,7 +2,7 @@
   <PropertyGroup Type="Node" Name="coin_rotating" ID="408ff5e3-c3d2-4fc7-a911-6292e1df97f9" Version="2.3.2.3" />
   <Content ctype="GameProjectContent">
     <Content>
-      <Animation Duration="20" Speed="0.3333" ActivedAnimationName="animation0">
+      <Animation Duration="20" Speed="0.3333" ActivedAnimationName="rotate">
         <Timeline ActionTag="-1842777607" Property="FileData">
           <TextureFrame FrameIndex="0" Tween="False">
             <TextureFile Type="MarkedSubImage" Path="spritesheets/collectibles/gold/gold.png" Plist="spritesheets/bird/bird.plist" />
@@ -128,7 +128,7 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/collectibles/gold/gold.png" Plist="spritesheets/bird/bird.plist" />
+            <FileData Type="MarkedSubImage" Path="spritesheets/collectibles/gold/gold2b.png" Plist="spritesheets/bird/bird.plist" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
           <AbstractNodeData Name="silver" Visible="False" ActionTag="-433394708" Tag="11" IconVisible="False" LeftMargin="-100.0000" RightMargin="-100.0000" TopMargin="-100.5000" BottomMargin="-100.5000" ctype="SpriteObjectData">
@@ -139,7 +139,7 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="Normal" Path="spritesheets/collectibles/gold/silver-16.png" Plist="" />
+            <FileData Type="Normal" Path="spritesheets/collectibles/gold/silver2b-16.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
           <AbstractNodeData Name="copper" Visible="False" ActionTag="1155277475" Tag="12" IconVisible="False" LeftMargin="-100.0000" RightMargin="-100.0000" TopMargin="-100.5000" BottomMargin="-100.5000" ctype="SpriteObjectData">
@@ -150,7 +150,7 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="Normal" Path="spritesheets/collectibles/gold/copper-16.png" Plist="" />
+            <FileData Type="Normal" Path="spritesheets/collectibles/gold/copper2b-16.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
         </Children>

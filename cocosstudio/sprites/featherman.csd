@@ -41,7 +41,7 @@
         </Timeline>
         <Timeline ActionTag="703047519" Property="FileData">
           <TextureFrame FrameIndex="0" Tween="False">
-            <TextureFile Type="MarkedSubImage" Path="spritesheets/inGameUi/quest/eye.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+            <TextureFile Type="Normal" Path="spritesheets/inGameUi/quest/eye.png" Plist="" />
           </TextureFrame>
         </Timeline>
         <Timeline ActionTag="2008842401" Property="Position">
@@ -68,7 +68,7 @@
       <ObjectData Name="Node" Tag="7" ctype="GameNodeObjectData">
         <Size X="0.0000" Y="0.0000" />
         <Children>
-          <AbstractNodeData Name="hand" ActionTag="-1539082776" Tag="14" RotationSkewX="-8.3348" RotationSkewY="-8.3485" IconVisible="False" LeftMargin="-81.1703" RightMargin="-260.8297" TopMargin="-437.7921" BottomMargin="-83.2079" Rotation="-8.3348" ctype="SpriteObjectData">
+          <AbstractNodeData Name="hand" ActionTag="-1539082776" Tag="14" RotationSkewX="-8.3348" RotationSkewY="-8.3485" IconVisible="False" LeftMargin="-81.1703" RightMargin="-260.8297" TopMargin="-437.7921" BottomMargin="-83.2079" ctype="SpriteObjectData">
             <Size X="342.0000" Y="521.0000" />
             <AnchorPoint ScaleX="0.2555" ScaleY="0.3112" />
             <Position X="6.2107" Y="78.9273" />
@@ -76,13 +76,13 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/inGameUi/quest/hand2.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+            <FileData Type="Normal" Path="spritesheets/inGameUi/quest/hand2.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
           <AbstractNodeData Name="feathermanbody" ActionTag="1422225661" Tag="15" IconVisible="False" LeftMargin="-318.5806" RightMargin="-319.4194" TopMargin="-805.1880" BottomMargin="-652.8120" ctype="SpriteObjectData">
             <Size X="638.0000" Y="1458.0000" />
             <Children>
-              <AbstractNodeData Name="eye" ActionTag="703047519" Tag="16" RotationSkewX="-6.0000" RotationSkewY="-6.0000" IconVisible="False" LeftMargin="162.1833" RightMargin="220.8167" TopMargin="483.7411" BottomMargin="863.2589" Rotation="-6.0000" ctype="SpriteObjectData">
+              <AbstractNodeData Name="eye" ActionTag="703047519" Tag="16" RotationSkewX="-6.0000" RotationSkewY="-6.0000" IconVisible="False" LeftMargin="162.1833" RightMargin="220.8167" TopMargin="483.7411" BottomMargin="863.2589" ctype="SpriteObjectData">
                 <Size X="255.0000" Y="111.0000" />
                 <AnchorPoint ScaleX="0.4939" ScaleY="0.2744" />
                 <Position X="288.1278" Y="893.7173" />
@@ -90,7 +90,7 @@
                 <CColor A="255" R="255" G="255" B="255" />
                 <PrePosition X="0.4516" Y="0.6130" />
                 <PreSize X="0.0000" Y="0.0000" />
-                <FileData Type="MarkedSubImage" Path="spritesheets/inGameUi/quest/eye.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+                <FileData Type="Normal" Path="spritesheets/inGameUi/quest/eye.png" Plist="" />
                 <BlendFunc Src="1" Dst="771" />
               </AbstractNodeData>
             </Children>
@@ -100,7 +100,7 @@
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />
-            <FileData Type="MarkedSubImage" Path="spritesheets/inGameUi/quest/feathmanbody.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
+            <FileData Type="Normal" Path="spritesheets/inGameUi/quest/feathmanbody.png" Plist="" />
             <BlendFunc Src="1" Dst="771" />
           </AbstractNodeData>
           <AbstractNodeData Name="sprinkle" ActionTag="2008842401" Tag="45" IconVisible="True" LeftMargin="-3.0000" RightMargin="3.0000" TopMargin="-6.0000" BottomMargin="6.0000" ctype="ParticleObjectData">

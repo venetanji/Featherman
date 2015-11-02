@@ -255,10 +255,10 @@
       <ObjectData Name="Node" Tag="29" ctype="GameNodeObjectData">
         <Size X="0.0000" Y="0.0000" />
         <Children>
-          <AbstractNodeData Name="bubble_1" ActionTag="-1202126467" Alpha="127" Tag="44" IconVisible="False" LeftMargin="-249.9983" RightMargin="-250.0017" TopMargin="-200.9998" BottomMargin="-201.0002" ctype="SpriteObjectData">
+          <AbstractNodeData Name="bubble_1" ActionTag="-1202126467" Alpha="127" Tag="44" IconVisible="False" LeftMargin="-199.1347" RightMargin="-300.8653" TopMargin="-165.3953" BottomMargin="-236.6047" ctype="SpriteObjectData">
             <Size X="500.0000" Y="402.0000" />
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-            <Position X="0.0017" Y="-0.0002" />
+            <Position X="50.8653" Y="-35.6047" />
             <Scale ScaleX="1.5425" ScaleY="1.5425" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
