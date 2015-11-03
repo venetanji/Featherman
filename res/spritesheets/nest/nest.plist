@@ -7,7 +7,7 @@
 			<key>spritesheets/nest/nestback.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{847,1},{342,176}}</string>
+				<string>{{842,0},{342,176}}</string>
 				<key>offset</key>
 				<string>{5,-19}</string>
 				<key>rotated</key>
@@ -18,7 +18,7 @@
 			<key>spritesheets/nest/nestfront.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{439,1},{406,204}}</string>
+				<string>{{436,0},{406,204}}</string>
 				<key>offset</key>
 				<string>{1,-14}</string>
 				<key>rotated</key>
@@ -29,7 +29,7 @@
 			<key>spritesheets/nest/rockcircle.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1191,1},{223,154}}</string>
+				<string>{{1184,0},{223,154}}</string>
 				<key>offset</key>
 				<string>{-2,-37}</string>
 				<key>rotated</key>
@@ -40,18 +40,18 @@
 			<key>spritesheets/nest/sticks1.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1415,1486},{70,73}}</string>
+				<string>{{1326,223},{70,73}}</string>
 				<key>offset</key>
 				<string>{-19,18}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/nest/sticks2.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1996,1},{89,38}}</string>
+				<string>{{1126,176},{89,38}}</string>
 				<key>offset</key>
 				<string>{3,15}</string>
 				<key>rotated</key>
@@ -62,7 +62,7 @@
 			<key>spritesheets/nest/sticks3.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{88,1901},{78,69}}</string>
+				<string>{{1326,154},{78,69}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -70,10 +70,21 @@
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
+			<key>spritesheets/nest/thermomete.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{1979,0},{54,142}}</string>
+				<key>offset</key>
+				<string>{2,0}</string>
+				<key>rotated</key>
+				<false />
+				<key>sourceSize</key>
+				<string>{96,177}</string>
+			</dict>
 			<key>spritesheets/nest/circle_00000.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1,1},{436,429}}</string>
+				<string>{{0,0},{436,429}}</string>
 				<key>offset</key>
 				<string>{4,10}</string>
 				<key>rotated</key>
@@ -84,7 +95,7 @@
 			<key>spritesheets/nest/egg1.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1996,92},{40,65}}</string>
+				<string>{{1126,265},{40,65}}</string>
 				<key>offset</key>
 				<string>{-4,5}</string>
 				<key>rotated</key>
@@ -95,7 +106,7 @@
 			<key>spritesheets/nest/egg2.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1135,323},{38,66}}</string>
+				<string>{{1125,330},{38,66}}</string>
 				<key>offset</key>
 				<string>{6,-3}</string>
 				<key>rotated</key>
@@ -106,7 +117,7 @@
 			<key>spritesheets/nest/egg3.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1094,317},{39,66}}</string>
+				<string>{{1086,312},{39,66}}</string>
 				<key>offset</key>
 				<string>{-5,5}</string>
 				<key>rotated</key>
@@ -114,659 +125,21 @@
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00199.png</key>
+			<key>spritesheets/nest/gear.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{296,432},{91,153}}</string>
+				<string>{{1086,396},{43,42}}</string>
 				<key>offset</key>
-				<string>{-4,5}</string>
+				<string>{0,0}</string>
 				<key>rotated</key>
 				<false />
 				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00200.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1508,392},{91,140}}</string>
-				<key>offset</key>
-				<string>{-4,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00201.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1283,481},{91,140}}</string>
-				<key>offset</key>
-				<string>{-4,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00202.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1157,583},{91,140}}</string>
-				<key>offset</key>
-				<string>{-4,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00203.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1055,696},{91,139}}</string>
-				<key>offset</key>
-				<string>{-4,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00204.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1792,326},{93,139}}</string>
-				<key>offset</key>
-				<string>{-5,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00205.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{486,979},{95,138}}</string>
-				<key>offset</key>
-				<string>{-6,-3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00206.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1700,140},{98,138}}</string>
-				<key>offset</key>
-				<string>{-7,-3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00207.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{139,616},{100,137}}</string>
-				<key>offset</key>
-				<string>{-8,-3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00208.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,432},{103,136}}</string>
-				<key>offset</key>
-				<string>{-10,-4}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00209.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{958,449},{105,136}}</string>
-				<key>offset</key>
-				<string>{-11,-4}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00210.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,537},{102,136}}</string>
-				<key>offset</key>
-				<string>{-9,-4}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00211.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1561,140},{99,137}}</string>
-				<key>offset</key>
-				<string>{-8,-3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00212.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{94,904},{96,138}}</string>
-				<key>offset</key>
-				<string>{-6,-3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00213.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1933,326},{93,139}}</string>
-				<key>offset</key>
-				<string>{-5,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00214.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1508,485},{91,139}}</string>
-				<key>offset</key>
-				<string>{-4,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00215.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1653,391},{91,142}}</string>
-				<key>offset</key>
-				<string>{-4,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00216.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{334,1039},{91,144}}</string>
-				<key>offset</key>
-				<string>{-4,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00217.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{340,854},{91,146}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00218.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1840,140},{91,148}}</string>
-				<key>offset</key>
-				<string>{-4,2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00219.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1840,233},{91,148}}</string>
-				<key>offset</key>
-				<string>{-4,2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00195.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{139,524},{90,154}}</string>
-				<key>offset</key>
-				<string>{-3,5}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00196.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,641},{93,147}}</string>
-				<key>offset</key>
-				<string>{-2,2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00197.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{389,480},{93,148}}</string>
-				<key>offset</key>
-				<string>{-2,2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00198.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{389,575},{92,149}}</string>
-				<key>offset</key>
-				<string>{-2,3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00199.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{727,207},{90,161}}</string>
-				<key>offset</key>
-				<string>{-3,9}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00200.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{724,370},{90,158}}</string>
-				<key>offset</key>
-				<string>{-3,7}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00201.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{139,432},{90,155}}</string>
-				<key>offset</key>
-				<string>{-3,6}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00202.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{540,611},{90,151}}</string>
-				<key>offset</key>
-				<string>{-3,4}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00203.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{245,889},{90,147}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00204.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,941},{90,147}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00205.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{93,1002},{90,147}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00206.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,1090},{90,147}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00207.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{488,887},{90,147}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00208.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{337,947},{90,147}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00209.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{242,1038},{90,147}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00210.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{93,1094},{90,147}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00211.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{93,1186},{90,147}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00212.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,1239},{90,147}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00213.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{785,758},{90,148}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00214.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{340,762},{90,148}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00215.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{490,795},{90,148}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00216.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{640,835},{90,148}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00217.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1700,240},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00218.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1561,241},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00219.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1416,278},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00220.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1191,432},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00221.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1065,545},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00222.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{911,587},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00223.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{812,607},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00224.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{693,684},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00225.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{540,703},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00226.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{904,679},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00227.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{389,669},{91,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00228.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{96,718},{91,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00229.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,790},{91,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00230.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{247,738},{91,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00231.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{94,811},{91,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00232.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{295,587},{92,149}}</string>
-				<key>offset</key>
-				<string>{-2,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
+				<string>{43,42}</string>
 			</dict>
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00183.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{816,453},{93,152}}</string>
+				<string>{{717,356},{93,152}}</string>
 				<key>offset</key>
 				<string>{-1,0}</string>
 				<key>rotated</key>
@@ -777,18 +150,18 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00184.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{717,530},{93,152}}</string>
+				<string>{{136,429},{93,152}}</string>
 				<key>offset</key>
 				<string>{-2,0}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00185.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1094,391},{95,152}}</string>
+				<string>{{720,204},{95,152}}</string>
 				<key>offset</key>
 				<string>{-3,0}</string>
 				<key>rotated</key>
@@ -799,7 +172,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00186.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{439,207},{134,142}}</string>
+				<string>{{436,204},{134,142}}</string>
 				<key>offset</key>
 				<string>{-22,-5}</string>
 				<key>rotated</key>
@@ -810,7 +183,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00187.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{580,343},{132,142}}</string>
+				<string>{{575,338},{132,142}}</string>
 				<key>offset</key>
 				<string>{-21,-5}</string>
 				<key>rotated</key>
@@ -821,7 +194,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00188.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{583,207},{134,142}}</string>
+				<string>{{578,204},{134,142}}</string>
 				<key>offset</key>
 				<string>{-22,-5}</string>
 				<key>rotated</key>
@@ -832,7 +205,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00189.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1191,157},{136,142}}</string>
+				<string>{{1184,154},{136,142}}</string>
 				<key>offset</key>
 				<string>{-23,-5}</string>
 				<key>rotated</key>
@@ -843,7 +216,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00190.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{847,179},{136,142}}</string>
+				<string>{{842,176},{136,142}}</string>
 				<key>offset</key>
 				<string>{-23,-5}</string>
 				<key>rotated</key>
@@ -854,7 +227,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00191.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{991,179},{136,142}}</string>
+				<string>{{984,176},{136,142}}</string>
 				<key>offset</key>
 				<string>{-23,-5}</string>
 				<key>rotated</key>
@@ -865,7 +238,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00192.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1416,1},{137,143}}</string>
+				<string>{{1407,0},{137,143}}</string>
 				<key>offset</key>
 				<string>{-24,-4}</string>
 				<key>rotated</key>
@@ -876,7 +249,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00193.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1561,1},{137,143}}</string>
+				<string>{{1550,0},{137,143}}</string>
 				<key>offset</key>
 				<string>{-24,-4}</string>
 				<key>rotated</key>
@@ -887,7 +260,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00194.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1706,1},{137,143}}</string>
+				<string>{{1693,0},{137,143}}</string>
 				<key>offset</key>
 				<string>{-24,-4}</string>
 				<key>rotated</key>
@@ -898,7 +271,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00195.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1851,1},{137,143}}</string>
+				<string>{{1836,0},{137,143}}</string>
 				<key>offset</key>
 				<string>{-24,-4}</string>
 				<key>rotated</key>
@@ -909,7 +282,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00196.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1416,140},{136,143}}</string>
+				<string>{{1407,137},{136,143}}</string>
 				<key>offset</key>
 				<string>{-23,-4}</string>
 				<key>rotated</key>
@@ -920,7 +293,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00197.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1191,295},{135,142}}</string>
+				<string>{{1166,290},{135,142}}</string>
 				<key>offset</key>
 				<string>{-23,-5}</string>
 				<key>rotated</key>
@@ -931,7 +304,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00198.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{439,343},{135,139}}</string>
+				<string>{{436,338},{135,139}}</string>
 				<key>offset</key>
 				<string>{-23,-6}</string>
 				<key>rotated</key>
@@ -942,7 +315,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00199.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{819,317},{134,137}}</string>
+				<string>{{815,312},{134,137}}</string>
 				<key>offset</key>
 				<string>{-22,-7}</string>
 				<key>rotated</key>
@@ -953,7 +326,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00200.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{580,477},{132,135}}</string>
+				<string>{{575,470},{132,135}}</string>
 				<key>offset</key>
 				<string>{-21,-8}</string>
 				<key>rotated</key>
@@ -964,7 +337,7 @@
 			<key>spritesheets/nest/hatchanimation/egg1born/egg1born_00201.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{958,317},{130,134}}</string>
+				<string>{{952,312},{130,134}}</string>
 				<key>offset</key>
 				<string>{-20,-9}</string>
 				<key>rotated</key>
@@ -972,2766 +345,236 @@
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/nest/gear.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00199.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{911,453},{43,42}}</string>
+				<string>{{136,522},{91,153}}</string>
 				<key>offset</key>
-				<string>{0,0}</string>
+				<string>{-4,5}</string>
 				<key>rotated</key>
 				<false />
 				<key>sourceSize</key>
-				<string>{43,42}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/nest/thermomete.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00200.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1135,179},{54,142}}</string>
+				<string>{{1399,273},{91,140}}</string>
 				<key>offset</key>
-				<string>{2,0}</string>
+				<string>{-4,-2}</string>
 				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{96,177}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00001.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1854,421},{103,70}}</string>
-				<key>offset</key>
-				<string>{-4,-11}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00002.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1854,526},{103,70}}</string>
-				<key>offset</key>
-				<string>{-4,-11}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00003.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1854,631},{102,70}}</string>
-				<key>offset</key>
-				<string>{-4,-11}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00004.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1893,1025},{102,70}}</string>
-				<key>offset</key>
-				<string>{-4,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00005.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1785,1096},{102,70}}</string>
-				<key>offset</key>
-				<string>{-4,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00006.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1633,1165},{102,70}}</string>
-				<key>offset</key>
-				<string>{-4,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00007.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1889,1097},{101,70}}</string>
-				<key>offset</key>
-				<string>{-4,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00008.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1737,1168},{101,70}}</string>
-				<key>offset</key>
-				<string>{-4,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00009.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1590,1237},{101,70}}</string>
-				<key>offset</key>
-				<string>{-4,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00010.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1840,1169},{101,70}}</string>
-				<key>offset</key>
-				<string>{-4,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00011.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1943,1169},{101,70}}</string>
-				<key>offset</key>
-				<string>{-4,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00012.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1458,1265},{100,70}}</string>
-				<key>offset</key>
-				<string>{-3,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00013.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1488,1192},{100,71}}</string>
-				<key>offset</key>
-				<string>{-3,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00014.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1693,1240},{99,71}}</string>
-				<key>offset</key>
-				<string>{-3,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00015.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1155,1196},{99,71}}</string>
-				<key>offset</key>
-				<string>{-3,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00016.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1256,1196},{99,71}}</string>
-				<key>offset</key>
-				<string>{-3,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00017.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1357,1223},{99,71}}</string>
-				<key>offset</key>
-				<string>{-3,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00018.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1560,1309},{97,72}}</string>
-				<key>offset</key>
-				<string>{-3,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00019.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1020,1223},{97,72}}</string>
-				<key>offset</key>
-				<string>{-3,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00020.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1119,1269},{96,72}}</string>
-				<key>offset</key>
-				<string>{-2,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00021.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1020,1297},{96,72}}</string>
-				<key>offset</key>
-				<string>{-2,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00022.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{874,1313},{96,72}}</string>
-				<key>offset</key>
-				<string>{-2,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00023.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{766,1343},{95,72}}</string>
-				<key>offset</key>
-				<string>{-2,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00024.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{633,1383},{95,72}}</string>
-				<key>offset</key>
-				<string>{-2,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00025.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1217,1269},{94,72}}</string>
-				<key>offset</key>
-				<string>{-1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00026.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1313,1296},{93,72}}</string>
-				<key>offset</key>
-				<string>{-2,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00027.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1408,1337},{92,72}}</string>
-				<key>offset</key>
-				<string>{-1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00028.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1118,1343},{92,72}}</string>
-				<key>offset</key>
-				<string>{-1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00029.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1212,1343},{92,72}}</string>
-				<key>offset</key>
-				<string>{-1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00030.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1306,1370},{91,72}}</string>
-				<key>offset</key>
-				<string>{-1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00031.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{972,1371},{91,72}}</string>
-				<key>offset</key>
-				<string>{-1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00032.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{863,1387},{90,72}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00033.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{730,1417},{90,72}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00034.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{397,1627},{89,72}}</string>
-				<key>offset</key>
-				<string>{-1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00035.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{289,1683},{89,72}}</string>
-				<key>offset</key>
-				<string>{-1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00036.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1746,1318},{88,72}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00037.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1836,1391},{88,72}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00038.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1762,1392},{87,72}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00039.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1738,1556},{87,72}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00040.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1562,1619},{87,72}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00041.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1483,1624},{87,72}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00042.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1651,1619},{87,72}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00043.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1895,1723},{86,72}}</string>
-				<key>offset</key>
-				<string>{1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00044.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1719,1784},{86,72}}</string>
-				<key>offset</key>
-				<string>{1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00045.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1807,1784},{86,72}}</string>
-				<key>offset</key>
-				<string>{1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00046.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1895,1797},{86,72}}</string>
-				<key>offset</key>
-				<string>{1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00047.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{999,1569},{86,72}}</string>
-				<key>offset</key>
-				<string>{1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00048.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{898,1597},{86,72}}</string>
-				<key>offset</key>
-				<string>{1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00049.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{791,1613},{86,72}}</string>
-				<key>offset</key>
-				<string>{1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00050.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{690,1643},{86,72}}</string>
-				<key>offset</key>
-				<string>{1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00051.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{577,1685},{86,72}}</string>
-				<key>offset</key>
-				<string>{1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00052.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{469,1712},{86,72}}</string>
-				<key>offset</key>
-				<string>{1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00053.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{355,1776},{86,72}}</string>
-				<key>offset</key>
-				<string>{1,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00054.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1487,1536},{86,73}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00055.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1660,1469},{86,73}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00056.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1748,1481},{86,73}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00057.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1922,1496},{86,73}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00058.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1836,1542},{86,73}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00059.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1911,1571},{86,73}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00060.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1307,1563},{86,73}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00061.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1395,1563},{86,73}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00062.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1562,1544},{86,73}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00063.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1650,1544},{86,73}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00064.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1399,1411},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00065.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1240,1444},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00066.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1043,1494},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00067.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1132,1494},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00068.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{910,1522},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00069.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{809,1538},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00070.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{702,1568},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00071.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{601,1610},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00072.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{488,1637},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00073.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{380,1701},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00074.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{266,1757},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00075.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{177,1826},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00076.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1881,1241},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00077.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1970,1241},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00078.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1881,1316},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00079.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1970,1330},{87,73}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00080.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{613,1534},{87,74}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00081.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{525,1548},{87,74}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00082.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{417,1551},{87,74}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00083.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{308,1607},{87,74}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00084.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{200,1673},{87,74}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00085.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{90,1748},{87,74}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00086.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,1820},{87,74}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00087.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,1973},{86,74}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00088.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1502,1383},{86,74}}</string>
-				<key>offset</key>
-				<string>{0,-11}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00089.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{633,1457},{86,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00090.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{525,1471},{86,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00091.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1065,1417},{86,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00092.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{955,1445},{86,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00093.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{822,1461},{86,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00094.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{721,1491},{86,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00095.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{179,1749},{85,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00096.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{90,1824},{85,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00097.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,1896},{85,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00098.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1153,1417},{85,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00099.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{89,1972},{85,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00100.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1794,1241},{85,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00101.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1659,1313},{85,75}}</string>
-				<key>offset</key>
-				<string>{0,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00102.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1926,1419},{84,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00103.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1590,1390},{84,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00104.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1488,1459},{84,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00105.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1329,1486},{84,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00106.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1221,1519},{84,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00107.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1676,1392},{84,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00108.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1836,1465},{84,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00109.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1574,1467},{84,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00110.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1557,1693},{83,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00111.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1725,1630},{83,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00112.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1810,1630},{83,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00113.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1895,1646},{83,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00114.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1725,1707},{83,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00115.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1642,1708},{83,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00116.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1810,1707},{83,75}}</string>
-				<key>offset</key>
-				<string>{1,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00117.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{443,1786},{82,75}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00118.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{349,1850},{82,75}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00119.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{259,1910},{82,75}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00120.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1170,1596},{82,75}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00121.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1069,1647},{82,75}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00122.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{962,1721},{82,75}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00123.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{861,1749},{82,75}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00124.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{266,1832},{81,76}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00125.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{176,1901},{81,76}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00126.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1087,1569},{81,76}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00127.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{986,1643},{81,76}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00128.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{879,1671},{81,76}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00129.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{778,1687},{81,76}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00130.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{665,1717},{81,76}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00131.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{557,1759},{81,76}}</string>
-				<key>offset</key>
-				<string>{2,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00132.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{748,1765},{80,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00133.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{640,1795},{80,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00134.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{527,1837},{80,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00135.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{433,1863},{80,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00136.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{343,1927},{80,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00137.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1254,1638},{80,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00138.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1153,1673},{80,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00139.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{515,1915},{79,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00140.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{425,1941},{79,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00141.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1336,1638},{79,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00142.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1417,1713},{79,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00143.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1498,1770},{79,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00144.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1579,1793},{79,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00145.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1660,1858},{79,76}}</string>
-				<key>offset</key>
-				<string>{3,-10}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00146.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1046,1724},{78,77}}</string>
-				<key>offset</key>
-				<string>{4,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00147.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{945,1798},{78,77}}</string>
-				<key>offset</key>
-				<string>{4,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00148.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{830,1826},{78,77}}</string>
-				<key>offset</key>
-				<string>{4,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00149.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{722,1843},{78,77}}</string>
-				<key>offset</key>
-				<string>{4,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00150.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{609,1873},{78,77}}</string>
-				<key>offset</key>
-				<string>{4,-10}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00151.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1335,157},{79,106}}</string>
-				<key>offset</key>
-				<string>{2,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00152.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1335,265},{79,106}}</string>
-				<key>offset</key>
-				<string>{2,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00153.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1335,373},{79,106}}</string>
-				<key>offset</key>
-				<string>{2,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00154.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1525,1110},{80,106}}</string>
-				<key>offset</key>
-				<string>{2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00155.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1380,1141},{80,106}}</string>
-				<key>offset</key>
-				<string>{2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00156.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1677,1082},{81,106}}</string>
-				<key>offset</key>
-				<string>{1,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00157.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1898,941},{82,106}}</string>
-				<key>offset</key>
-				<string>{1,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00158.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1785,1012},{82,106}}</string>
-				<key>offset</key>
-				<string>{1,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00159.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1272,1111},{83,106}}</string>
-				<key>offset</key>
-				<string>{0,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00160.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1417,1055},{84,106}}</string>
-				<key>offset</key>
-				<string>{0,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00161.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1677,995},{85,106}}</string>
-				<key>offset</key>
-				<string>{-1,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00162.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1569,1023},{85,106}}</string>
-				<key>offset</key>
-				<string>{-1,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00163.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1790,924},{86,106}}</string>
-				<key>offset</key>
-				<string>{-1,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00164.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,1712},{87,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00165.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1898,852},{87,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00166.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{92,1658},{88,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00167.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,1496},{89,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00168.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,1604},{89,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00169.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1416,429},{90,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00170.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{242,1187},{90,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00171.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1,1388},{90,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00172.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1245,914},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00173.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1682,807},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00174.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1574,835},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00175.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1461,867},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00176.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1353,923},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00177.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1093,941},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00178.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{948,1031},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00179.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{831,1061},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00180.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{696,1101},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00181.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{550,1189},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00182.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{442,1269},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00183.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{309,1325},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00184.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{201,1391},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00185.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{93,1470},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00186.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1201,1008},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00187.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{93,1375},{93,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00188.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1056,1035},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00189.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{939,1125},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00190.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{804,1155},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00191.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{658,1195},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00192.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{550,1283},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00193.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{417,1363},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00194.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{309,1419},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00195.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{201,1485},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00196.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{92,1564},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00197.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1916,758},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00198.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1790,830},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00199.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1682,901},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00200.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1569,929},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00201.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1461,961},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00202.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1309,1017},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00203.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1164,1102},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00204.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1047,1129},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00205.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{912,1219},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00206.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{766,1249},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00207.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{658,1289},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00208.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{525,1377},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00209.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{417,1457},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00210.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{309,1513},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00211.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{200,1579},{92,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00212.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1700,712},{93,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00213.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1808,735},{93,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00214.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1574,740},{93,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00215.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1466,772},{93,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00216.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1353,828},{93,106}}</string>
-				<key>offset</key>
-				<string>{-3,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00217.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{840,965},{94,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00218.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{723,1005},{94,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00219.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{588,1093},{94,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00220.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{442,1173},{94,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00221.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{334,1229},{94,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00222.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{201,1295},{94,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00223.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1376,537},{95,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00224.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1250,623},{95,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00225.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{877,771},{95,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00226.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1746,421},{95,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00227.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1746,518},{95,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00228.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00201.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1649,535},{95,106}}</string>
+				<string>{{1308,293},{91,140}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-4,-2}</string>
 				<key>rotated</key>
 				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00229.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1926,467},{95,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00230.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1746,615},{95,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00231.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00202.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1926,564},{95,106}}</string>
+				<string>{{1399,364},{91,140}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-4,-2}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00232.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00203.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1926,661},{95,106}}</string>
+				<string>{{1129,425},{91,139}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-4,-2}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00233.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00204.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1484,578},{95,106}}</string>
+				<string>{{1832,137},{93,139}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-5,-2}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00234.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00205.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1358,634},{95,106}}</string>
+				<string>{{1550,137},{95,138}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-6,-3}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00235.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00206.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1250,720},{95,106}}</string>
+				<string>{{227,532},{98,138}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-7,-3}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00236.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00207.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1148,725},{95,106}}</string>
+				<string>{{0,636},{100,137}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-8,-3}</string>
 				<key>rotated</key>
 				<false />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00237.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00208.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1592,643},{95,106}}</string>
+				<string>{{288,429},{103,136}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-10,-4}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00238.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00209.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1466,675},{95,106}}</string>
+				<string>{{0,429},{105,136}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-11,-4}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00239.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00210.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1358,731},{95,106}}</string>
+				<string>{{0,534},{102,136}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-9,-4}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00240.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00211.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1245,817},{95,106}}</string>
+				<string>{{424,473},{99,137}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-8,-3}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00241.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00212.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1148,833},{95,106}}</string>
+				<string>{{0,773},{96,138}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-6,-3}</string>
 				<key>rotated</key>
 				<false />
-				<key>sourceSize</key>
-				<string>{128,128}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00242.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{985,837},{95,106}}</string>
-				<key>offset</key>
-				<string>{-2,-2}</string>
-				<key>rotated</key>
-				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00243.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00213.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{877,868},{95,106}}</string>
+				<string>{{1688,228},{93,139}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-5,-2}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00244.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00214.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{732,908},{95,106}}</string>
+				<string>{{1268,433},{91,139}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-4,-2}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00245.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00215.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{626,985},{95,106}}</string>
+				<string>{{1550,232},{91,142}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-4,-1}</string>
 				<key>rotated</key>
 				<false />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00246.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00216.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{480,1076},{95,106}}</string>
+				<string>{{1688,137},{91,144}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-4,0}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00247.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00217.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{334,1132},{95,106}}</string>
+				<string>{{100,675},{91,146}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-4,1}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00248.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00218.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{93,1278},{95,106}}</string>
+				<string>{{365,572},{91,148}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-4,2}</string>
 				<key>rotated</key>
 				<true />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/birds hatch _00249.png</key>
+			<key>spritesheets/nest/hatchanimation/egg3born/egg3born_00219.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{985,934},{95,106}}</string>
+				<string>{{227,630},{91,148}}</string>
 				<key>offset</key>
-				<string>{-2,-2}</string>
+				<string>{-4,2}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
-				<string>{128,128}</string>
+				<string>{200,200}</string>
 			</dict>
 		</dict>
 		<key>metadata</key>
@@ -3743,14 +586,14 @@
 			<key>realTextureFileName</key>
 			<string>nest.png</string>
 			<key>size</key>
-			<string>{2048,2048}</string>
+			<string>{2048,1024}</string>
 		</dict>
 		<key>texture</key>
 		<dict>
 			<key>width</key>
 			<integer>2048</integer>
 			<key>height</key>
-			<integer>2048</integer>
+			<integer>1024</integer>
 		</dict>
 	</dict>
 </plist>

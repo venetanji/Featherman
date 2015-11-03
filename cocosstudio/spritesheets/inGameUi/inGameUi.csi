@@ -1,6 +1,64 @@
 <PlistInfoProjectFile>
   <PropertyGroup Type="Plist" Name="inGameUi" ID="4887372d-7583-4bb6-9113-a484382dba92" Version="2.3.2.3" />
   <Content ExportType="Png" SortAlgorithm="MaxRects" PicturePadding="2" AllowRotation="True" AllowAnySize="False" AllowTrim="True" ctype="PlistInfoData">
+    <ImageFiles>
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy1.0-button-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy1.1-button-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy1.2-button-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy1-button-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy2.0-button-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy2.1-button-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy2.2-button-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy2-button-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy3.0-button-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy3.1-button-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy3.2-button-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/featherbuy4-button-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/go-button1-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/go-button2-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/go-button3-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/home-button-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/home-button2-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/home-button3.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/play-button-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/play-button2-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/play-button3-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/use feather-button-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/usefeather-button2-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/usefeather-button3-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/purchase button1.1-17.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/purchase button1.2-17.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/purchase button1.3-17.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/purchase button2.1-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/purchase button2.2-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/purchase button2.3-18.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/purchase button3.1-19.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/purchase button3.2-19.png" />
+      <FilePathData Path="spritesheets/inGameUi/buttons/purchase button3.3-19.png" />
+      <FilePathData Path="spritesheets/inGameUi/dialogues/ohh-1-13.png" />
+      <FilePathData Path="spritesheets/inGameUi/dialogues/revive-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/dialogues/coinshop-1-13.png" />
+      <FilePathData Path="spritesheets/inGameUi/dialogues/store-1-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/dialogues/vitory-1-12.png" />
+      <FilePathData Path="spritesheets/inGameUi/dialogues/vitory-2-13.png" />
+      <FilePathData Path="spritesheets/inGameUi/hud/coin-05.png" />
+      <FilePathData Path="spritesheets/inGameUi/hud/feather-05.png" />
+      <FilePathData Path="spritesheets/inGameUi/hud/flocksize.png" />
+      <FilePathData Path="spritesheets/inGameUi/hud/pause-07.png" />
+      <FilePathData Path="spritesheets/inGameUi/hud/purchase-button1-14.png" />
+      <FilePathData Path="spritesheets/inGameUi/hud/purchase-button2-14.png" />
+      <FilePathData Path="spritesheets/inGameUi/hud/purchase-button3-14.png" />
+      <FilePathData Path="spritesheets/inGameUi/hud/plus-06.png" />
+      <FilePathData Path="spritesheets/inGameUi/hud/stamina-05.png" />
+      <FilePathData Path="spritesheets/inGameUi/quest/eye.png" />
+      <FilePathData Path="spritesheets/inGameUi/quest/feathmanbody.png" />
+      <FilePathData Path="spritesheets/inGameUi/quest/hand2.png" />
+      <FilePathData Path="spritesheets/inGameUi/quest/quest-01.png" />
+      <FilePathData Path="spritesheets/inGameUi/tutorial/hand tutorial.png" />
+      <FilePathData Path="spritesheets/inGameUi/tutorial/hand tutorial1.png" />
+      <FilePathData Path="spritesheets/inGameUi/tutorial/hand tutorial2.png" />
+      <FilePathData Path="spritesheets/inGameUi/tutorial/hand tutorial3.png" />
+    </ImageFiles>
     <MaxSize Width="2048" Height="2048" />
   </Content>
 </PlistInfoProjectFile>

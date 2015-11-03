@@ -1,0 +1,923 @@
+{
+  "ID": "fe465e47-8e67-4344-9b99-e009497b190d",
+  "Version": "2.3.2.3",
+  "Name": "coinshop",
+  "Content": {
+    "Content": {
+      "Animation": {
+        "Duration": 120,
+        "Speed": 1.0,
+        "Timelines": [
+          {
+            "ActionTag": -605409819,
+            "Property": "Position",
+            "Frames": [
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 0.0,
+                "Y": 2.0,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 0.0,
+                "Y": 2.0,
+                "FrameIndex": 120,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -605409819,
+            "Property": "Scale",
+            "Frames": [
+              {
+                "X": 0.0001,
+                "Y": 0.0001,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.0,
+                "Y": 1.0,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.0,
+                "Y": 1.0,
+                "FrameIndex": 120,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -605409819,
+            "Property": "RotationSkew",
+            "Frames": [
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 120,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          }
+        ],
+        "ctype": "TimelineActionData"
+      },
+      "AnimationList": [
+        {
+          "StartIndex": 0,
+          "EndIndex": 15,
+          "Name": "open",
+          "ctype": "AnimationInfoData"
+        }
+      ],
+      "ObjectData": {
+        "Tag": 82,
+        "Children": [
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/dialogues/coinshop-1-13.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "Scale": {
+              "ScaleX": 0.0001,
+              "ScaleY": 0.0001
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -269.5,
+            "RightMargin": -269.5,
+            "TopMargin": -310.0,
+            "BottomMargin": -310.0,
+            "Tag": 83,
+            "Children": [
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/purchase button1.3-17.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/purchase button1.2-17.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/purchase button1.1-17.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 362,
+                "Scale9Height": 81,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 278.0,
+                  "Y": 410.5867
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5158,
+                  "Y": 0.6622
+                },
+                "PreSize": {
+                  "X": 0.7273,
+                  "Y": 0.1661
+                },
+                "LeftMargin": 82.0,
+                "RightMargin": 65.0,
+                "TopMargin": 157.9133,
+                "BottomMargin": 359.0867,
+                "UserData": "coin_package1",
+                "Tag": 83,
+                "Children": [
+                  {
+                    "FontSize": 24,
+                    "LabelText": "10",
+                    "FontResource": {
+                      "Type": "Normal",
+                      "Path": "fonts/Vanilla.ttf",
+                      "Plist": ""
+                    },
+                    "HorizontalAlignmentType": "HT_Right",
+                    "VerticalAlignmentType": "VT_Center",
+                    "OutlineColor": {
+                      "R": 0,
+                      "G": 0,
+                      "B": 0
+                    },
+                    "OutlineEnabled": true,
+                    "ShadowColor": {
+                      "R": 110,
+                      "G": 110,
+                      "B": 110
+                    },
+                    "ShadowOffsetX": 2.0,
+                    "ShadowOffsetY": -2.0,
+                    "ShadowEnabled": true,
+                    "AnchorPoint": {
+                      "ScaleX": 0.5,
+                      "ScaleY": 0.5
+                    },
+                    "Position": {
+                      "X": 319.0293,
+                      "Y": 58.6296
+                    },
+                    "Scale": {
+                      "ScaleX": 1.0,
+                      "ScaleY": 1.0
+                    },
+                    "CColor": {
+                      "G": 199,
+                      "B": 79
+                    },
+                    "IconVisible": false,
+                    "PrePosition": {
+                      "X": 0.8139,
+                      "Y": 0.5692
+                    },
+                    "PreSize": {
+                      "X": 0.0,
+                      "Y": 0.0
+                    },
+                    "LeftMargin": 303.5293,
+                    "RightMargin": 57.4707,
+                    "TopMargin": 30.8704,
+                    "BottomMargin": 45.1296,
+                    "Tag": 94,
+                    "ActionTag": -1559220076,
+                    "Size": {
+                      "X": 31.0,
+                      "Y": 27.0
+                    },
+                    "Name": "title",
+                    "ctype": "TextObjectData"
+                  },
+                  {
+                    "FontSize": 14,
+                    "LabelText": "HKD$ 8.00",
+                    "FontResource": {
+                      "Type": "Normal",
+                      "Path": "fonts/Vanilla.ttf",
+                      "Plist": ""
+                    },
+                    "HorizontalAlignmentType": "HT_Right",
+                    "VerticalAlignmentType": "VT_Center",
+                    "OutlineColor": {
+                      "R": 0,
+                      "G": 0,
+                      "B": 0
+                    },
+                    "OutlineEnabled": true,
+                    "ShadowColor": {
+                      "R": 110,
+                      "G": 110,
+                      "B": 110
+                    },
+                    "ShadowOffsetX": 2.0,
+                    "ShadowOffsetY": -2.0,
+                    "ShadowEnabled": true,
+                    "AnchorPoint": {
+                      "ScaleX": 0.5,
+                      "ScaleY": 0.5
+                    },
+                    "Position": {
+                      "X": 291.5304,
+                      "Y": 31.0402
+                    },
+                    "Scale": {
+                      "ScaleX": 1.0,
+                      "ScaleY": 1.0
+                    },
+                    "CColor": {},
+                    "IconVisible": false,
+                    "PrePosition": {
+                      "X": 0.7437,
+                      "Y": 0.3014
+                    },
+                    "PreSize": {
+                      "X": 0.0,
+                      "Y": 0.0
+                    },
+                    "LeftMargin": 248.5304,
+                    "RightMargin": 57.4696,
+                    "TopMargin": 63.4598,
+                    "BottomMargin": 22.5402,
+                    "Tag": 95,
+                    "ActionTag": 768873341,
+                    "Size": {
+                      "X": 86.0,
+                      "Y": 17.0
+                    },
+                    "Name": "price",
+                    "ctype": "TextObjectData"
+                  }
+                ],
+                "ActionTag": 30019285,
+                "Size": {
+                  "X": 392.0,
+                  "Y": 103.0
+                },
+                "Name": "coin_package1",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/purchase button2.3-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/purchase button2.2-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/purchase button2.1-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 382,
+                "Scale9Height": 78,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 278.0,
+                  "Y": 292.5867
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5158,
+                  "Y": 0.4719
+                },
+                "PreSize": {
+                  "X": 0.7644,
+                  "Y": 0.1613
+                },
+                "LeftMargin": 72.0,
+                "RightMargin": 55.0,
+                "TopMargin": 277.4133,
+                "BottomMargin": 242.5867,
+                "UserData": "coin_package2",
+                "Tag": 84,
+                "Children": [
+                  {
+                    "FontSize": 24,
+                    "LabelText": "100",
+                    "FontResource": {
+                      "Type": "Normal",
+                      "Path": "fonts/Vanilla.ttf",
+                      "Plist": ""
+                    },
+                    "HorizontalAlignmentType": "HT_Right",
+                    "VerticalAlignmentType": "VT_Center",
+                    "OutlineColor": {
+                      "R": 0,
+                      "G": 0,
+                      "B": 0
+                    },
+                    "OutlineEnabled": true,
+                    "ShadowColor": {
+                      "R": 110,
+                      "G": 110,
+                      "B": 110
+                    },
+                    "ShadowOffsetX": 2.0,
+                    "ShadowOffsetY": -2.0,
+                    "ShadowEnabled": true,
+                    "AnchorPoint": {
+                      "ScaleX": 0.5,
+                      "ScaleY": 0.5
+                    },
+                    "Position": {
+                      "X": 321.0309,
+                      "Y": 62.8184
+                    },
+                    "Scale": {
+                      "ScaleX": 1.0,
+                      "ScaleY": 1.0
+                    },
+                    "CColor": {
+                      "G": 199,
+                      "B": 79
+                    },
+                    "IconVisible": false,
+                    "PrePosition": {
+                      "X": 0.7792,
+                      "Y": 0.6282
+                    },
+                    "PreSize": {
+                      "X": 0.0,
+                      "Y": 0.0
+                    },
+                    "LeftMargin": 297.5309,
+                    "RightMargin": 67.4691,
+                    "TopMargin": 23.6816,
+                    "BottomMargin": 49.3184,
+                    "Tag": 83,
+                    "ActionTag": 856366616,
+                    "Size": {
+                      "X": 47.0,
+                      "Y": 27.0
+                    },
+                    "Name": "title",
+                    "ctype": "TextObjectData"
+                  },
+                  {
+                    "FontSize": 14,
+                    "LabelText": "HKD$ 38.00\n",
+                    "FontResource": {
+                      "Type": "Normal",
+                      "Path": "fonts/Vanilla.ttf",
+                      "Plist": ""
+                    },
+                    "HorizontalAlignmentType": "HT_Right",
+                    "VerticalAlignmentType": "VT_Center",
+                    "OutlineColor": {
+                      "R": 0,
+                      "G": 0,
+                      "B": 0
+                    },
+                    "OutlineEnabled": true,
+                    "ShadowColor": {
+                      "R": 110,
+                      "G": 110,
+                      "B": 110
+                    },
+                    "ShadowOffsetX": 2.0,
+                    "ShadowOffsetY": -2.0,
+                    "ShadowEnabled": true,
+                    "AnchorPoint": {
+                      "ScaleX": 0.5,
+                      "ScaleY": 0.5
+                    },
+                    "Position": {
+                      "X": 297.03,
+                      "Y": 32.9411
+                    },
+                    "Scale": {
+                      "ScaleX": 1.0,
+                      "ScaleY": 1.0
+                    },
+                    "CColor": {},
+                    "IconVisible": false,
+                    "PrePosition": {
+                      "X": 0.7209,
+                      "Y": 0.3294
+                    },
+                    "PreSize": {
+                      "X": 0.0,
+                      "Y": 0.0
+                    },
+                    "LeftMargin": 249.53,
+                    "RightMargin": 67.47,
+                    "TopMargin": 58.5589,
+                    "BottomMargin": 24.4411,
+                    "Tag": 96,
+                    "ActionTag": 1654430801,
+                    "Size": {
+                      "X": 95.0,
+                      "Y": 17.0
+                    },
+                    "Name": "price",
+                    "ctype": "TextObjectData"
+                  }
+                ],
+                "ActionTag": -1069532468,
+                "Size": {
+                  "X": 412.0,
+                  "Y": 100.0
+                },
+                "Name": "coin_package2",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/purchase button3.3-19.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/purchase button3.2-19.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/purchase button3.1-19.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 386,
+                "Scale9Height": 86,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 278.0,
+                  "Y": 179.5867
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5158,
+                  "Y": 0.2897
+                },
+                "PreSize": {
+                  "X": 0.7718,
+                  "Y": 0.1742
+                },
+                "LeftMargin": 70.0,
+                "RightMargin": 53.0,
+                "TopMargin": 386.4133,
+                "BottomMargin": 125.5867,
+                "UserData": "coin_package3",
+                "Tag": 85,
+                "Children": [
+                  {
+                    "FontSize": 14,
+                    "LabelText": "HKD$ 168.00",
+                    "FontResource": {
+                      "Type": "Normal",
+                      "Path": "fonts/Vanilla.ttf",
+                      "Plist": ""
+                    },
+                    "HorizontalAlignmentType": "HT_Right",
+                    "VerticalAlignmentType": "VT_Center",
+                    "OutlineColor": {
+                      "R": 0,
+                      "G": 0,
+                      "B": 0
+                    },
+                    "OutlineEnabled": true,
+                    "ShadowColor": {
+                      "R": 110,
+                      "G": 110,
+                      "B": 110
+                    },
+                    "ShadowOffsetX": 2.0,
+                    "ShadowOffsetY": -2.0,
+                    "ShadowEnabled": true,
+                    "AnchorPoint": {
+                      "ScaleX": 0.5,
+                      "ScaleY": 0.5
+                    },
+                    "Position": {
+                      "X": 291.5292,
+                      "Y": 39.0002
+                    },
+                    "Scale": {
+                      "ScaleX": 1.0,
+                      "ScaleY": 1.0
+                    },
+                    "CColor": {},
+                    "IconVisible": false,
+                    "PrePosition": {
+                      "X": 0.7008,
+                      "Y": 0.3611
+                    },
+                    "PreSize": {
+                      "X": 0.0,
+                      "Y": 0.0
+                    },
+                    "LeftMargin": 236.5292,
+                    "RightMargin": 69.4708,
+                    "TopMargin": 60.4998,
+                    "BottomMargin": 30.5002,
+                    "Tag": 91,
+                    "ActionTag": -770902859,
+                    "Size": {
+                      "X": 105.0,
+                      "Y": 17.0
+                    },
+                    "Name": "title",
+                    "ctype": "TextObjectData"
+                  },
+                  {
+                    "FontSize": 24,
+                    "LabelText": "1,000",
+                    "FontResource": {
+                      "Type": "Normal",
+                      "Path": "fonts/Vanilla.ttf",
+                      "Plist": ""
+                    },
+                    "HorizontalAlignmentType": "HT_Right",
+                    "VerticalAlignmentType": "VT_Center",
+                    "OutlineColor": {
+                      "R": 0,
+                      "G": 0,
+                      "B": 0
+                    },
+                    "OutlineEnabled": true,
+                    "ShadowColor": {
+                      "R": 110,
+                      "G": 110,
+                      "B": 110
+                    },
+                    "ShadowOffsetX": 2.0,
+                    "ShadowOffsetY": -2.0,
+                    "ShadowEnabled": true,
+                    "AnchorPoint": {
+                      "ScaleX": 0.4048,
+                      "ScaleY": 0.8124
+                    },
+                    "Position": {
+                      "X": 305.4594,
+                      "Y": 75.8496
+                    },
+                    "Scale": {
+                      "ScaleX": 1.0,
+                      "ScaleY": 1.0
+                    },
+                    "CColor": {
+                      "G": 199,
+                      "B": 79
+                    },
+                    "IconVisible": false,
+                    "PrePosition": {
+                      "X": 0.7343,
+                      "Y": 0.7023
+                    },
+                    "PreSize": {
+                      "X": 0.0,
+                      "Y": 0.0
+                    },
+                    "LeftMargin": 277.5282,
+                    "RightMargin": 69.4718,
+                    "TopMargin": 27.0852,
+                    "BottomMargin": 53.9148,
+                    "Tag": 92,
+                    "ActionTag": -1052867386,
+                    "Size": {
+                      "X": 69.0,
+                      "Y": 27.0
+                    },
+                    "Name": "price",
+                    "ctype": "TextObjectData"
+                  }
+                ],
+                "ActionTag": -46490223,
+                "Size": {
+                  "X": 416.0,
+                  "Y": 108.0
+                },
+                "Name": "coin_package3",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 16,
+                "LabelText": "*20% will be donated to WWF \nHONG KONG to help with Black-Faced \nSpoonbill conservation.",
+                "FontResource": {
+                  "Type": "Normal",
+                  "Path": "fonts/Vanilla.ttf",
+                  "Plist": ""
+                },
+                "HorizontalAlignmentType": "HT_Center",
+                "OutlineColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0
+                },
+                "OutlineEnabled": true,
+                "ShadowColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowOffsetX": 1.0,
+                "ShadowOffsetY": -1.0,
+                "ShadowEnabled": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 270.0,
+                  "Y": 87.6472
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5019,
+                  "Y": 0.1414
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 83.0,
+                "RightMargin": 81.0,
+                "TopMargin": 503.8528,
+                "BottomMargin": 59.1472,
+                "Tag": 85,
+                "ActionTag": 475927547,
+                "Size": {
+                  "X": 374.0,
+                  "Y": 57.0
+                },
+                "Name": "20%",
+                "ctype": "TextObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/close-button1-14.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/close-button2-14.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/close-button1-14.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 37,
+                "Scale9Height": 46,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5447
+                },
+                "Position": {
+                  "X": 487.0,
+                  "Y": 494.3922
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.9052,
+                  "Y": 0.7974
+                },
+                "PreSize": {
+                  "X": 0.1264,
+                  "Y": 0.1113
+                },
+                "LeftMargin": 453.0,
+                "RightMargin": 17.0,
+                "TopMargin": 94.1921,
+                "BottomMargin": 456.8079,
+                "Tag": 84,
+                "ActionTag": 2082935512,
+                "Size": {
+                  "X": 68.0,
+                  "Y": 69.0
+                },
+                "Name": "close",
+                "ctype": "ButtonObjectData"
+              }
+            ],
+            "ActionTag": -605409819,
+            "Size": {
+              "X": 539.0,
+              "Y": 620.0
+            },
+            "Name": "coin-shop",
+            "ctype": "SpriteObjectData"
+          }
+        ],
+        "Size": {
+          "X": 0.0,
+          "Y": 0.0
+        },
+        "Name": "Node",
+        "ctype": "SingleNodeObjectData"
+      },
+      "UsedResources": [
+        "../fonts/Vanilla.ttf",
+        "../spritesheets/inGameUi/inGameUi.plist",
+        "../spritesheets/inGameUi/inGameUi.png",
+        "../spritesheets/nonGameUi/nonGameUi.plist",
+        "../spritesheets/nonGameUi/nonGameUi.png"
+      ],
+      "ctype": "GameProjectData"
+    }
+  },
+  "Type": "Node"
+}

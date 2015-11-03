@@ -61,8 +61,10 @@ var GameScene = cc.Scene.extend({
 	},
 	
 	loadUiLayer: function (next) {
-		this.uiLayer = new UILayer(this.gameLayer);
+		cc.log("Loading Ui...");
+    this.uiLayer = new UILayer(this.gameLayer);
 		this.addChild(this.uiLayer, 2000);
+    cc.log("Ui Loaded");
 		this.loadingPercent += 15;
 		next();
 	},
@@ -74,16 +76,15 @@ var GameScene = cc.Scene.extend({
 	},
 	
 	loadGameLayer: function (next) {
+    cc.log("Loading GameLayer...");
 		cc.spriteFrameCache.addSpriteFrames(res.Nest_plist);
 		cc.spriteFrameCache.addSpriteFrames(res.Collectible_plist);
-		cc.textureCache.addImage(res.Nest_png);
-		cc.textureCache.addImage(res.Collectible_png);
 		
 		this.gameLayer = new WorldMapLayer();
 		this.gameLayer.pause();
 		this.addChild(this.gameLayer,1000);
 		this.loadingPercent += 20;
-		
+    cc.log("GameLayer Loaded");
 		next();
 	},
 	

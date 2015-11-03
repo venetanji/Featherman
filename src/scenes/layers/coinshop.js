@@ -30,6 +30,50 @@ var CoinShop = cc.Layer.extend({
 		}
 
 	},
+  
+	onSuccess : function (product) {
+    switch (product.name) {
+    case "coin_package1":
+      FM.COINS += 10;
+      break;
+    case "coin_package2":
+      FM.COINS += 100;
+      break;
+    case "coin_package3": 
+      FM.COINS += 1000;
+      break;
+    }
+    cc.eventManager.dispatchCustomEvent("coin_update");
+	},
+  
+	onFailure : function (product, msg) {
+		//Purchase failed
+		//msg is the error message
+		cc.log("Purchase failed: " + product.name + " error: " + msg);
+	},
+  
+	onCanceled : function (product) {
+		//Purchase was canceled by user
+		cc.log("Purchase canceled: " + product.name);
+	},
+	onRestored : function (product) {
+		//Purchase restored
+		cc.log("Restored: " + product.name);
+	},
+	onProductRequestSuccess : function (products) {
+		//Returns you the data for all the iap products
+		//You can get each item using following method
+		for (var i = 0; i < products.length; i++) {
+			cc.log("================");
+			cc.log("name: " + products[i].name);
+			cc.log("price: " + products[i].price);
+			cc.log("================");
+		}
+	},
+	onProductRequestFailure : function (msg) {
+		//When product refresh request fails.
+		cc.log("Failed to get products");
+	},
 
 	show: function () {
 		this.world.pause();

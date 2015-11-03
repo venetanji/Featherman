@@ -117,8 +117,8 @@
               "Y": 0.0
             },
             "Scale": {
-              "ScaleX": 1.0,
-              "ScaleY": 1.0
+              "ScaleX": 0.01,
+              "ScaleY": 0.01
             },
             "CColor": {},
             "IconVisible": false,
@@ -130,10 +130,10 @@
               "X": 0.0,
               "Y": 0.0
             },
-            "LeftMargin": -257.0,
-            "RightMargin": -257.0,
-            "TopMargin": -199.0,
-            "BottomMargin": -199.0,
+            "LeftMargin": -263.0,
+            "RightMargin": -263.0,
+            "TopMargin": -204.5,
+            "BottomMargin": -204.5,
             "Tag": 55,
             "Children": [
               {
@@ -289,8 +289,8 @@
             ],
             "ActionTag": 160157976,
             "Size": {
-              "X": 514.0,
-              "Y": 398.0
+              "X": 526.0,
+              "Y": 409.0
             },
             "Name": "revive",
             "ctype": "SpriteObjectData"

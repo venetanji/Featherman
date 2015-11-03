@@ -1,0 +1,401 @@
+{
+  "ID": "24c645b5-9e64-47fb-94cb-83b49f154e5b",
+  "Version": "2.3.2.3",
+  "Name": "featherman",
+  "Content": {
+    "Content": {
+      "Animation": {
+        "Duration": 100,
+        "Speed": 1.0,
+        "Timelines": [
+          {
+            "ActionTag": -1539082776,
+            "Property": "RotationSkew",
+            "Frames": [
+              {
+                "X": -8.3348,
+                "Y": -8.3485,
+                "FrameIndex": 40,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": -2.6198,
+                "Y": -2.6354,
+                "FrameIndex": 55,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": -8.3348,
+                "Y": -8.3485,
+                "FrameIndex": 70,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": -2.6198,
+                "Y": -2.6354,
+                "FrameIndex": 85,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": -8.3348,
+                "Y": -8.3485,
+                "FrameIndex": 100,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": 703047519,
+            "Property": "Scale",
+            "Frames": [
+              {
+                "X": 0.12,
+                "Y": 0.1146,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.0,
+                "Y": 0.3,
+                "FrameIndex": 7,
+                "EasingData": {
+                  "Type": 1
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.0475,
+                "Y": 1.0,
+                "FrameIndex": 12,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.0475,
+                "Y": 1.0,
+                "FrameIndex": 75,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": 703047519,
+            "Property": "RotationSkew",
+            "Frames": [
+              {
+                "X": -6.0,
+                "Y": -6.0,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": 703047519,
+            "Property": "FileData",
+            "Frames": [
+              {
+                "TextureFile": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/quest/eye.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "FrameIndex": 0,
+                "Tween": false,
+                "ctype": "TextureFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": 2008842401,
+            "Property": "Position",
+            "Frames": [
+              {
+                "X": -3.0,
+                "Y": 6.0,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": 2008842401,
+            "Property": "Scale",
+            "Frames": [
+              {
+                "X": 1.0,
+                "Y": 1.0,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": 2008842401,
+            "Property": "RotationSkew",
+            "Frames": [
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          }
+        ],
+        "ctype": "TimelineActionData"
+      },
+      "AnimationList": [
+        {
+          "StartIndex": 0,
+          "EndIndex": 100,
+          "Name": "wave",
+          "ctype": "AnimationInfoData"
+        }
+      ],
+      "ObjectData": {
+        "Tag": 7,
+        "Children": [
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/quest/hand2.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.2555,
+              "ScaleY": 0.3112
+            },
+            "Position": {
+              "X": 6.2107,
+              "Y": 78.9273
+            },
+            "Scale": {
+              "ScaleX": 0.12,
+              "ScaleY": 0.12
+            },
+            "RotationSkewX": -8.3348,
+            "RotationSkewY": -8.3485,
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -81.1703,
+            "RightMargin": -260.8297,
+            "TopMargin": -437.7921,
+            "BottomMargin": -83.2079,
+            "Tag": 14,
+            "ActionTag": -1539082776,
+            "Size": {
+              "X": 342.0,
+              "Y": 521.0
+            },
+            "Name": "hand",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/quest/feathmanbody.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 0.4194,
+              "Y": 76.188
+            },
+            "Scale": {
+              "ScaleX": 0.12,
+              "ScaleY": 0.12
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -318.5806,
+            "RightMargin": -319.4194,
+            "TopMargin": -805.188,
+            "BottomMargin": -652.812,
+            "Tag": 15,
+            "Children": [
+              {
+                "FileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/quest/eye.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "BlendFunc": {
+                  "Src": 1,
+                  "Dst": 771
+                },
+                "AnchorPoint": {
+                  "ScaleX": 0.4939,
+                  "ScaleY": 0.2744
+                },
+                "Position": {
+                  "X": 288.1278,
+                  "Y": 893.7173
+                },
+                "Scale": {
+                  "ScaleX": 0.12,
+                  "ScaleY": 0.1146
+                },
+                "RotationSkewX": -6.0,
+                "RotationSkewY": -6.0,
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.4516,
+                  "Y": 0.613
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 162.1833,
+                "RightMargin": 220.8167,
+                "TopMargin": 483.7411,
+                "BottomMargin": 863.2589,
+                "Tag": 16,
+                "ActionTag": 703047519,
+                "Size": {
+                  "X": 255.0,
+                  "Y": 111.0
+                },
+                "Name": "eye",
+                "ctype": "SpriteObjectData"
+              }
+            ],
+            "ActionTag": 1422225661,
+            "Size": {
+              "X": 638.0,
+              "Y": 1458.0
+            },
+            "Name": "feathermanbody",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "Normal",
+              "Path": "particles/particle_wetlandeffect1.plist",
+              "Plist": ""
+            },
+            "BlendFunc": {
+              "Src": 770,
+              "Dst": 1
+            },
+            "AnchorPoint": {},
+            "Position": {
+              "X": -3.0,
+              "Y": 6.0
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": true,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -3.0,
+            "RightMargin": 3.0,
+            "TopMargin": -6.0,
+            "BottomMargin": 6.0,
+            "Tag": 45,
+            "ActionTag": 2008842401,
+            "Size": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "Name": "sprinkle",
+            "ctype": "ParticleObjectData"
+          }
+        ],
+        "Size": {
+          "X": 0.0,
+          "Y": 0.0
+        },
+        "Name": "Node",
+        "ctype": "SingleNodeObjectData"
+      },
+      "UsedResources": [
+        "../particles/particle_wetlandeffect1.plist",
+        "../spritesheets/inGameUi/inGameUi.plist",
+        "../spritesheets/inGameUi/inGameUi.png"
+      ],
+      "ctype": "GameProjectData"
+    }
+  },
+  "Type": "Node"
+}

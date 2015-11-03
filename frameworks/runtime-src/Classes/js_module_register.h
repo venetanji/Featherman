@@ -26,8 +26,11 @@
 #include "physics3d/jsb_cocos2dx_physics3d_manual.h"
 #include "jsb_cocos2dx_navmesh_auto.hpp"
 #include "navmesh/jsb_cocos2dx_navmesh_manual.h"
+
+#if (CC_TARGET_PLATFORM != CC_PLATFORM_MAC)
 #include "PluginIAPJS.hpp"
 #include "PluginIAPJSHelper.h"
+#endif
 
 #if (CC_TARGET_PLATFORM == CC_PLATFORM_ANDROID || CC_TARGET_PLATFORM == CC_PLATFORM_IOS)
 #include "jsb_cocos2dx_experimental_video_auto.hpp"
@@ -85,9 +88,11 @@ int js_module_register()
     //sc->addRegisterCallback(register_jsb_websocket);
     // sokcet io can be commented out to reduce the package
     //sc->addRegisterCallback(register_jsb_socketio);
-    
+#if (CC_TARGET_PLATFORM != CC_PLATFORM_MAC)    
     sc->addRegisterCallback(register_all_PluginIAPJS);
     sc->addRegisterCallback(register_all_PluginIAPJS_helper);
+#endif
+
 
     // 3d can be commented out to reduce the package
     //sc->addRegisterCallback(register_all_cocos2dx_3d);

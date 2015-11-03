@@ -77,13 +77,13 @@
       <ObjectData Name="Node" Tag="41" ctype="GameNodeObjectData">
         <Size X="0.0000" Y="0.0000" />
         <Children>
-          <AbstractNodeData Name="store" ActionTag="-1315813219" Tag="42" IconVisible="False" LeftMargin="-244.4668" RightMargin="-342.5332" TopMargin="-206.2665" BottomMargin="-207.7335" ctype="SpriteObjectData">
+          <AbstractNodeData Name="store" ActionTag="-1315813219" Tag="42" IconVisible="False" LeftMargin="-293.5000" RightMargin="-293.5000" TopMargin="-207.0000" BottomMargin="-207.0000" ctype="SpriteObjectData">
             <Size X="587.0000" Y="414.0000" />
             <Children>
               <AbstractNodeData Name="feathermanbody" ActionTag="1333271152" Tag="44" IconVisible="False" LeftMargin="-306.8575" RightMargin="255.8575" TopMargin="-508.8667" BottomMargin="-535.1333" ctype="SpriteObjectData">
                 <Size X="638.0000" Y="1458.0000" />
                 <Children>
-                  <AbstractNodeData Name="eye" ActionTag="-986823028" Tag="45" RotationSkewX="-6.0000" RotationSkewY="-6.0000" IconVisible="False" LeftMargin="162.1833" RightMargin="220.8167" TopMargin="483.7411" BottomMargin="863.2589" Rotation="-6.0000" ctype="SpriteObjectData">
+                  <AbstractNodeData Name="eye" ActionTag="-986823028" Tag="45" RotationSkewX="-6.0000" RotationSkewY="-6.0000" IconVisible="False" LeftMargin="162.1833" RightMargin="220.8167" TopMargin="483.7411" BottomMargin="863.2589" ctype="SpriteObjectData">
                     <Size X="255.0000" Y="111.0000" />
                     <AnchorPoint ScaleX="0.4939" ScaleY="0.2744" />
                     <Position X="288.1278" Y="893.7173" />
@@ -100,11 +100,11 @@
                 <Scale ScaleX="0.3500" ScaleY="0.3500" />
                 <CColor A="255" R="255" G="255" B="255" />
                 <PrePosition X="0.0207" Y="0.4683" />
-                <PreSize X="0.0000" Y="0.0000" />
+                <PreSize X="1.0869" Y="3.5217" />
                 <FileData Type="MarkedSubImage" Path="spritesheets/inGameUi/quest/feathmanbody.png" Plist="spritesheets/inGameUi/inGameUi.plist" />
                 <BlendFunc Src="1" Dst="771" />
               </AbstractNodeData>
-              <AbstractNodeData Name="hand" ActionTag="1329954470" Tag="43" RotationSkewX="-8.3348" RotationSkewY="-8.3485" IconVisible="False" LeftMargin="-69.4468" RightMargin="314.4468" TopMargin="-144.4719" BottomMargin="37.4719" Rotation="-8.3348" ctype="SpriteObjectData">
+              <AbstractNodeData Name="hand" ActionTag="1329954470" Tag="43" RotationSkewX="-8.3348" RotationSkewY="-8.3485" IconVisible="False" LeftMargin="-69.4468" RightMargin="314.4468" TopMargin="-144.4719" BottomMargin="37.4719" ctype="SpriteObjectData">
                 <Size X="342.0000" Y="521.0000" />
                 <AnchorPoint ScaleX="0.2555" ScaleY="0.3112" />
                 <Position X="17.9342" Y="199.6071" />
@@ -213,8 +213,8 @@
               </AbstractNodeData>
             </Children>
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-            <Position X="49.0332" Y="-0.7335" />
-            <Scale ScaleX="1.0000" ScaleY="1.0000" />
+            <Position />
+            <Scale ScaleX="0.0100" ScaleY="0.0100" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />

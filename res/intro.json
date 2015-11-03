@@ -717,8 +717,6 @@
             },
             "CColor": {},
             "IconVisible": true,
-            "PositionPercentXEnabled": true,
-            "PositionPercentYEnabled": true,
             "PrePosition": {
               "X": 0.5,
               "Y": 0.5
@@ -773,7 +771,7 @@
                     },
                     "Position": {
                       "X": 0.0,
-                      "Y": -186.44
+                      "Y": -200.0
                     },
                     "Scale": {
                       "ScaleX": 1.0,
@@ -791,8 +789,8 @@
                     },
                     "LeftMargin": -210.0,
                     "RightMargin": -210.0,
-                    "TopMargin": 133.94,
-                    "BottomMargin": -238.94,
+                    "TopMargin": 147.5,
+                    "BottomMargin": -252.5,
                     "Tag": 16,
                     "ActionTag": 490389438,
                     "Size": {
@@ -808,6 +806,8 @@
                       "Path": "Default/ImageFile.png",
                       "Plist": ""
                     },
+                    "Scale9Width": 46,
+                    "Scale9Height": 46,
                     "AnchorPoint": {
                       "ScaleX": 0.4931,
                       "ScaleY": 0.5301
@@ -875,8 +875,8 @@
                   "Y": 100.0
                 },
                 "Scale": {
-                  "ScaleX": 0.2508,
-                  "ScaleY": 0.2508
+                  "ScaleX": 0.001,
+                  "ScaleY": 0.001
                 },
                 "CColor": {},
                 "IconVisible": false,
@@ -942,7 +942,7 @@
                       "ScaleY": 0.5
                     },
                     "Position": {
-                      "X": 1693.0769,
+                      "X": 2000.0,
                       "Y": 323.9062
                     },
                     "Scale": {
@@ -959,8 +959,8 @@
                       "X": 0.0,
                       "Y": 0.0
                     },
-                    "LeftMargin": 1671.0769,
-                    "RightMargin": -1715.0769,
+                    "LeftMargin": 1978.0,
+                    "RightMargin": -2022.0,
                     "TopMargin": -352.4062,
                     "BottomMargin": 295.4062,
                     "Tag": 15,
@@ -987,7 +987,7 @@
                       "ScaleY": 0.5
                     },
                     "Position": {
-                      "X": 1734.0,
+                      "X": 2000.0,
                       "Y": 323.9062
                     },
                     "Scale": {
@@ -1004,8 +1004,8 @@
                       "X": 0.0,
                       "Y": 0.0
                     },
-                    "LeftMargin": 1710.5,
-                    "RightMargin": -1757.5,
+                    "LeftMargin": 1976.5,
+                    "RightMargin": -2023.5,
                     "TopMargin": -352.4062,
                     "BottomMargin": 295.4062,
                     "Tag": 16,
@@ -1032,7 +1032,7 @@
                       "ScaleY": 0.5
                     },
                     "Position": {
-                      "X": 1765.2941,
+                      "X": 2000.0,
                       "Y": 323.9062
                     },
                     "Scale": {
@@ -1049,8 +1049,8 @@
                       "X": 0.0,
                       "Y": 0.0
                     },
-                    "LeftMargin": 1741.7941,
-                    "RightMargin": -1788.7941,
+                    "LeftMargin": 1976.5,
+                    "RightMargin": -2023.5,
                     "TopMargin": -352.4062,
                     "BottomMargin": 295.4062,
                     "Tag": 17,
@@ -1077,7 +1077,7 @@
                       "ScaleY": 0.5
                     },
                     "Position": {
-                      "X": 1790.0,
+                      "X": 2000.0,
                       "Y": 323.9062
                     },
                     "Scale": {
@@ -1094,8 +1094,8 @@
                       "X": 0.0,
                       "Y": 0.0
                     },
-                    "LeftMargin": 1766.5,
-                    "RightMargin": -1813.5,
+                    "LeftMargin": 1976.5,
+                    "RightMargin": -2023.5,
                     "TopMargin": -352.4062,
                     "BottomMargin": 295.4062,
                     "Tag": 18,
@@ -1122,7 +1122,7 @@
                       "ScaleY": 0.5
                     },
                     "Position": {
-                      "X": 1810.0,
+                      "X": 2000.0,
                       "Y": 323.9062
                     },
                     "Scale": {
@@ -1139,8 +1139,8 @@
                       "X": 0.0,
                       "Y": 0.0
                     },
-                    "LeftMargin": 1786.5,
-                    "RightMargin": -1833.5,
+                    "LeftMargin": 1976.5,
+                    "RightMargin": -2023.5,
                     "TopMargin": -352.4062,
                     "BottomMargin": 295.4062,
                     "Tag": 19,
@@ -1167,7 +1167,7 @@
                       "ScaleY": 0.5
                     },
                     "Position": {
-                      "X": 1826.5217,
+                      "X": 2000.0,
                       "Y": 323.9062
                     },
                     "Scale": {
@@ -1184,8 +1184,8 @@
                       "X": 0.0,
                       "Y": 0.0
                     },
-                    "LeftMargin": 1803.0217,
-                    "RightMargin": -1850.0217,
+                    "LeftMargin": 1976.5,
+                    "RightMargin": -2023.5,
                     "TopMargin": -352.4062,
                     "BottomMargin": 295.4062,
                     "Tag": 20,

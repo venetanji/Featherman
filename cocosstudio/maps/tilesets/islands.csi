@@ -1,6 +1,58 @@
 <PlistInfoProjectFile>
   <PropertyGroup Type="Plist" Name="islands" ID="5470e0fd-8dcf-4644-8200-986b2e6b38b1" Version="2.3.2.3" />
   <Content ExportType="Png" SortAlgorithm="MaxRects" PicturePadding="2" AllowRotation="True" AllowAnySize="False" AllowTrim="True" ctype="PlistInfoData">
+    <ImageFiles>
+      <FilePathData Path="maps/tilesets/ocean.png" />
+      <FilePathData Path="maps/tilesets/STORE.png" />
+      <FilePathData Path="maps/tilesets/summer512.png" />
+      <FilePathData Path="maps/tilesets/winter512.png" />
+      <FilePathData Path="maps/tilesets/island/set1/set1c.png" />
+      <FilePathData Path="maps/tilesets/island/set1/set1f.png" />
+      <FilePathData Path="maps/tilesets/island/set1/set1island1.png" />
+      <FilePathData Path="maps/tilesets/island/set1/set1island2.png" />
+      <FilePathData Path="maps/tilesets/island/set1/set1m.png" />
+      <FilePathData Path="maps/tilesets/island/set1/set1w.png" />
+      <FilePathData Path="maps/tilesets/island/set2/set2c.png" />
+      <FilePathData Path="maps/tilesets/island/set2/set2f.png" />
+      <FilePathData Path="maps/tilesets/island/set2/set2island1.png" />
+      <FilePathData Path="maps/tilesets/island/set2/set2island2.png" />
+      <FilePathData Path="maps/tilesets/island/set2/set2island3.png" />
+      <FilePathData Path="maps/tilesets/island/set2/set2island4.png" />
+      <FilePathData Path="maps/tilesets/island/set2/set2island5.png" />
+      <FilePathData Path="maps/tilesets/island/set2/set2island6.png" />
+      <FilePathData Path="maps/tilesets/island/set2/set2m.png" />
+      <FilePathData Path="maps/tilesets/island/set2/set2w.png" />
+      <FilePathData Path="maps/tilesets/island/set3/set3c.png" />
+      <FilePathData Path="maps/tilesets/island/set3/set3f.png" />
+      <FilePathData Path="maps/tilesets/island/set3/set3island1.png" />
+      <FilePathData Path="maps/tilesets/island/set3/set3island2.png" />
+      <FilePathData Path="maps/tilesets/island/set3/set3m.png" />
+      <FilePathData Path="maps/tilesets/island/set3/set3w.png" />
+      <FilePathData Path="maps/tilesets/island/set4/set4c.png" />
+      <FilePathData Path="maps/tilesets/island/set4/set4f.png" />
+      <FilePathData Path="maps/tilesets/island/set4/set4island1.png" />
+      <FilePathData Path="maps/tilesets/island/set4/set4island2.png" />
+      <FilePathData Path="maps/tilesets/island/set4/set4island3.png" />
+      <FilePathData Path="maps/tilesets/island/set4/set4m.png" />
+      <FilePathData Path="maps/tilesets/island/set4/set4w.png" />
+      <FilePathData Path="maps/tilesets/island/set5/set5c.png" />
+      <FilePathData Path="maps/tilesets/island/set5/set5f.png" />
+      <FilePathData Path="maps/tilesets/island/set5/set5island1.png" />
+      <FilePathData Path="maps/tilesets/island/set5/set5island2.png" />
+      <FilePathData Path="maps/tilesets/island/set6/set6island1.png" />
+      <FilePathData Path="maps/tilesets/island/set6/set6island2.png" />
+      <FilePathData Path="maps/tilesets/island/set6/set6m.png" />
+      <FilePathData Path="maps/tilesets/island/set6/set6w.png" />
+      <FilePathData Path="maps/tilesets/island/waterwave.png" />
+      <FilePathData Path="maps/tilesets/cliffs/cliff1.png" />
+      <FilePathData Path="maps/tilesets/cliffs/cliff2.png" />
+      <FilePathData Path="maps/tilesets/cliffs/cliff3.png" />
+      <FilePathData Path="maps/tilesets/cliffs/cliff4.png" />
+      <FilePathData Path="maps/tilesets/cliffs/cliff5.png" />
+      <FilePathData Path="maps/tilesets/cliffs/cliff6.png" />
+      <FilePathData Path="maps/tilesets/cliffs/cliff7.png" />
+      <FilePathData Path="maps/tilesets/cliffs/cliff8.png" />
+    </ImageFiles>
     <MaxSize Width="2048" Height="2048" />
   </Content>
 </PlistInfoProjectFile>

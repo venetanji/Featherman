@@ -12,10 +12,10 @@
           </PointFrame>
         </Timeline>
         <Timeline ActionTag="1061872062" Property="Scale">
-          <ScaleFrame FrameIndex="0" X="0.0000" Y="0.0000">
+          <ScaleFrame FrameIndex="0" X="1.0000" Y="1.0000">
             <EasingData Type="0" />
           </ScaleFrame>
-          <ScaleFrame FrameIndex="15" X="1.5000" Y="1.5000">
+          <ScaleFrame FrameIndex="15" X="0.3000" Y="0.3000">
             <EasingData Type="0" />
           </ScaleFrame>
         </Timeline>
@@ -117,7 +117,7 @@
             </Children>
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position />
-            <Scale ScaleX="1.3000" ScaleY="1.3000" />
+            <Scale ScaleX="1.0000" ScaleY="1.0000" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />

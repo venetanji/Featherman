@@ -162,7 +162,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00199.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 65,
                 "Tween": false,
@@ -172,7 +172,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00200.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 66,
                 "Tween": false,
@@ -182,7 +182,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00201.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 67,
                 "Tween": false,
@@ -192,7 +192,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00202.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 68,
                 "Tween": false,
@@ -202,7 +202,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00203.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 69,
                 "Tween": false,
@@ -212,7 +212,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00204.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 70,
                 "Tween": false,
@@ -222,7 +222,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00205.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 71,
                 "Tween": false,
@@ -232,7 +232,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00206.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 72,
                 "Tween": false,
@@ -242,7 +242,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00207.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 73,
                 "Tween": false,
@@ -252,7 +252,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00208.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 74,
                 "Tween": false,
@@ -262,7 +262,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00209.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 75,
                 "Tween": false,
@@ -272,7 +272,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00210.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 76,
                 "Tween": false,
@@ -282,7 +282,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00211.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 77,
                 "Tween": false,
@@ -292,7 +292,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00212.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 78,
                 "Tween": false,
@@ -302,7 +302,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00213.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 79,
                 "Tween": false,
@@ -312,7 +312,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00214.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 80,
                 "Tween": false,
@@ -322,7 +322,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00215.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 81,
                 "Tween": false,
@@ -332,7 +332,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00216.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 82,
                 "Tween": false,
@@ -342,7 +342,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00217.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 83,
                 "Tween": false,
@@ -352,7 +352,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00218.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 84,
                 "Tween": false,
@@ -362,7 +362,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00219.png",
-                  "Plist": "maps/tilesets/islands.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 85,
                 "Tween": false,
@@ -596,7 +596,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00183.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 65,
                 "Tween": false,
@@ -606,7 +606,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00184.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 66,
                 "Tween": false,
@@ -616,7 +616,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00185.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 67,
                 "Tween": false,
@@ -626,7 +626,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00186.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 68,
                 "Tween": false,
@@ -636,7 +636,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00187.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 69,
                 "Tween": false,
@@ -646,7 +646,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00188.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 70,
                 "Tween": false,
@@ -656,7 +656,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00189.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 71,
                 "Tween": false,
@@ -666,7 +666,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00190.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 72,
                 "Tween": false,
@@ -676,7 +676,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00191.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 73,
                 "Tween": false,
@@ -686,7 +686,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00192.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 74,
                 "Tween": false,
@@ -696,7 +696,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00193.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 75,
                 "Tween": false,
@@ -706,7 +706,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00194.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 76,
                 "Tween": false,
@@ -716,7 +716,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00195.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 77,
                 "Tween": false,
@@ -726,7 +726,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00196.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 78,
                 "Tween": false,
@@ -736,7 +736,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00197.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 79,
                 "Tween": false,
@@ -746,7 +746,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00198.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 80,
                 "Tween": false,
@@ -756,7 +756,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00199.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 81,
                 "Tween": false,
@@ -766,7 +766,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00200.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 82,
                 "Tween": false,
@@ -776,7 +776,7 @@
                 "TextureFile": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00201.png",
-                  "Plist": "spritesheets/collectibles/collectibles.plist"
+                  "Plist": "spritesheets/nest/nest.plist"
                 },
                 "FrameIndex": 83,
                 "Tween": false,
@@ -950,7 +950,7 @@
             "FileData": {
               "Type": "MarkedSubImage",
               "Path": "spritesheets/nest/circle_00000.png",
-              "Plist": "spritesheets/collectibles/collectibles.plist"
+              "Plist": "spritesheets/nest/nest.plist"
             },
             "BlendFunc": {
               "Src": 1,
@@ -998,7 +998,7 @@
             "FileData": {
               "Type": "MarkedSubImage",
               "Path": "spritesheets/nest/rockcircle.png",
-              "Plist": "spritesheets/collectibles/collectibles.plist"
+              "Plist": "spritesheets/nest/nest.plist"
             },
             "BlendFunc": {
               "Src": 1,
@@ -1043,7 +1043,7 @@
             "FileData": {
               "Type": "MarkedSubImage",
               "Path": "spritesheets/nest/nestback.png",
-              "Plist": "spritesheets/collectibles/collectibles.plist"
+              "Plist": "spritesheets/nest/nest.plist"
             },
             "BlendFunc": {
               "Src": 1,
@@ -1088,7 +1088,7 @@
             "FileData": {
               "Type": "MarkedSubImage",
               "Path": "spritesheets/nest/hatchanimation/egg3born/egg3born_00199.png",
-              "Plist": "maps/tilesets/islands.plist"
+              "Plist": "spritesheets/nest/nest.plist"
             },
             "BlendFunc": {
               "Src": 1,
@@ -1181,7 +1181,7 @@
             "FileData": {
               "Type": "MarkedSubImage",
               "Path": "spritesheets/nest/hatchanimation/egg1born/egg1born_00183.png",
-              "Plist": "spritesheets/collectibles/collectibles.plist"
+              "Plist": "spritesheets/nest/nest.plist"
             },
             "BlendFunc": {
               "Src": 1,
@@ -1229,7 +1229,7 @@
             "FileData": {
               "Type": "MarkedSubImage",
               "Path": "spritesheets/nest/nestfront.png",
-              "Plist": "spritesheets/collectibles/collectibles.plist"
+              "Plist": "spritesheets/nest/nest.plist"
             },
             "BlendFunc": {
               "Src": 1,
@@ -1321,7 +1321,7 @@
             "FileData": {
               "Type": "MarkedSubImage",
               "Path": "spritesheets/nest/thermomete.png",
-              "Plist": "spritesheets/collectibles/collectibles.plist"
+              "Plist": "spritesheets/nest/nest.plist"
             },
             "BlendFunc": {
               "Src": 1,
@@ -1366,7 +1366,7 @@
             "FileData": {
               "Type": "MarkedSubImage",
               "Path": "spritesheets/nest/gear.png",
-              "Plist": "spritesheets/collectibles/collectibles.plist"
+              "Plist": "spritesheets/nest/nest.plist"
             },
             "BlendFunc": {
               "Src": 1,
@@ -1417,12 +1417,10 @@
       },
       "UsedResources": [
         "Default/LoadingBarFile.png",
-        "maps/tilesets/islands.plist",
-        "maps/tilesets/islands.png",
         "spritesheets/bird/bird.plist",
         "spritesheets/bird/bird.png",
-        "spritesheets/collectibles/collectibles.plist",
-        "spritesheets/collectibles/collectibles.png"
+        "spritesheets/nest/nest.plist",
+        "spritesheets/nest/nest.png"
       ],
       "ctype": "GameProjectData"
     }

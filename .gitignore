@@ -3,3 +3,6 @@ simulator/
 package/
 .DS_Store
 *.udf
+frameworks/
+
+res/maps/tilesets/island/breeding.png

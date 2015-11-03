@@ -1,6 +1,63 @@
 <PlistInfoProjectFile>
   <PropertyGroup Type="Plist" Name="nonGameUi" ID="d0a50f97-5dcb-45bd-a8ee-23ef5dc352e0" Version="2.3.2.3" />
   <Content ExportType="Png" SortAlgorithm="MaxRects" PicturePadding="2" AllowRotation="True" AllowAnySize="False" AllowTrim="True" ctype="PlistInfoData">
+    <ImageFiles>
+      <FilePathData Path="spritesheets/nonGameUi/intro/D.png" />
+      <FilePathData Path="spritesheets/nonGameUi/intro/HHH.png" />
+      <FilePathData Path="spritesheets/nonGameUi/intro/I.png" />
+      <FilePathData Path="spritesheets/nonGameUi/intro/logo_hagao.png" />
+      <FilePathData Path="spritesheets/nonGameUi/intro/O.png" />
+      <FilePathData Path="spritesheets/nonGameUi/intro/S.png" />
+      <FilePathData Path="spritesheets/nonGameUi/intro/T.png" />
+      <FilePathData Path="spritesheets/nonGameUi/intro/U.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/arcadebutton1-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/arcadebutton2-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/arcadebutton3-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/aviatorbutton1-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/aviatorbutton2-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/aviatorbutton3-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/bird.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/birds.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/featherman.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/feathermanbg.jpg" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/juvenilebutton1-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/juvenilebutton2-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/juvenilebutton3-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/modeselection-17.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/settingbutton1-18.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/settingbutton2-18.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/settingbutton3-18.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/text.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/tutorialbutton1-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/tutorialbutton2-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/tutorialbutton3-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/hatchingbutton1-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/hatchingbutton2-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/hatchingbutton3-16.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/pause-1-12.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/close-button1-14.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/close-button2-14.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/i-button1-19.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/i-button2-19.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/i-button3-19.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/close-button3-14.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/lobby-setting-22.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/lobbysetting-close1-22.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/lobbysetting-close2-22.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/lobbysetting-close3-22.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/supportbutton1-21.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/supportbutton2-21.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/supportbutton3-21.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/off-button-12.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/off-button1-12.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/off-button2-12.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/on-button-12.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/on-button1-12.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/on-button2-12.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/retry-button-12.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/retry-button2-12.png" />
+      <FilePathData Path="spritesheets/nonGameUi/lobby/retry-button3-12.png" />
+    </ImageFiles>
     <MaxSize Width="2048" Height="2048" />
   </Content>
 </PlistInfoProjectFile>

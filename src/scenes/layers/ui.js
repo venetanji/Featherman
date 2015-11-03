@@ -40,17 +40,31 @@ var UILayer = cc.Layer.extend({
 				this.coinShop.show();
 			}
 		}, this);
+    
+    
+    sdkbox.IAP.init();
+    sdkbox.IAP.setDebug(true);
+    sdkbox.IAP.setListener(this.coinShop);
 		
-		
+		cc.log("Loading Game UI...");
 		this.addChild(this.gameUi, 6000);
+    cc.log("Loading Pause Button...");
 		this.addChild(this.pauseButton, 7001);
+    cc.log("Loading Pause Layer...");
 		this.addChild(this.pauseLayer, 7000);
+    cc.log("Loading Quest Window...");
 		this.addChild(this.questWindow,6600);
+    cc.log("Loading Revive...");
 		this.addChild(this.revive,6500);
+    cc.log("Loading No Feathers...");
 		this.addChild(this.nofeathers,6500);
+    cc.log("Loading Hatching UI...");
 		this.addChild(this.hatchingUi,5400);
+    cc.log("Loading Victory...");
 		this.addChild(this.victory,6500);
+    cc.log("Loading Feather Store...");
 		this.addChild(this.featherStore, 6500);
+    cc.log("Loading Coin Shop...");
 		this.addChild(this.coinShop, 6500);
 		this.coinUpdate();
 		this.scheduleUpdate();

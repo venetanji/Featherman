@@ -196,6 +196,7 @@ var Bird = cc.Sprite.extend({
 		chargeEffect.setPosition(this.getParent().convertToWorldSpace(this.getPosition()));
 		chargeEffect.setPositionType(cc.ParticleSystem.TYPE_RELATIVE);
 		cc.director.getRunningScene().uiLayer.addChild(chargeEffect,9000);
+    cc.log(this.currentArea().terrain);
 		var charge = Math.abs(this.chargeCooldown) * FM.AREA_STAMINA_MOD[this.currentArea().terrain]*this.stamina
 		chargeEffect.runAction(cc.Sequence(cc.moveTo(0.6, dest), cc.CallFunc(function () {
 			FM.STAMINA += charge; 
@@ -221,6 +222,10 @@ var Bird = cc.Sprite.extend({
 	isLanded: function () {
 		return (this.state == SM.BIRD.LANDED) || (this.state == SM.BIRD.WATERFLOAT);
 	},
+  
+  isWaterLanded: function () {
+    return this.state == SM.BIRD.WATERFLOAT;
+  },
 	
 	currentArea: function (type) {
 		var type = type || "island";
@@ -240,17 +245,18 @@ var Bird = cc.Sprite.extend({
 				if (FM.FLOCK >= FM.CURRENT_CHAPTER.FLOCK_GOAL && this.currentArea().name == "store") {
 					cc.eventManager.dispatchCustomEvent("goal_reached");
 				}
-			}
+			} 
+			cc.log("land on: "+ this.currentArea().name)
+      
 		}
 		
 		if (this.currentArea("store")) {
-			cc.eventManager.dispatchCustomEvent("bird_area_land", {bird: this, area: this.currentArea("store")})			
+		  cc.eventManager.dispatchCustomEvent("bird_area_land", {bird: this, area: this.currentArea("store")})
 		}
 		
 		if (this.currentArea('cliff')) {
 			cc.eventManager.dispatchCustomEvent("bird_area_land", {bird: this, area: this.currentArea('cliff')});
 			cc.eventManager.dispatchCustomEvent("bird_cliff_land", {bird: this, area: this.currentArea('cliff')});
-			cc.log("land on: "+ this.currentArea('cliff').name)
 		}
 		switch (this.currentTerrain()) {
 			case FM.TERRAIN.SEA:

@@ -32,6 +32,7 @@
         "src/sprites/player.js",
         "src/sprites/featherman.js",
         "src/sprites/coin.js",
-        "src/sprites/island.js"
+        "src/sprites/island.js",
+        "src/sprites/shark.js"
     ]
 }

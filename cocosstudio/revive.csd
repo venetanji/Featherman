@@ -36,8 +36,8 @@
       <ObjectData Name="Node" Tag="54" ctype="GameNodeObjectData">
         <Size X="0.0000" Y="0.0000" />
         <Children>
-          <AbstractNodeData Name="revive" ActionTag="160157976" Tag="55" IconVisible="False" LeftMargin="-257.0000" RightMargin="-257.0000" TopMargin="-199.0000" BottomMargin="-199.0000" ctype="SpriteObjectData">
-            <Size X="514.0000" Y="398.0000" />
+          <AbstractNodeData Name="revive" ActionTag="160157976" Tag="55" IconVisible="False" LeftMargin="-263.0000" RightMargin="-263.0000" TopMargin="-204.5000" BottomMargin="-204.5000" ctype="SpriteObjectData">
+            <Size X="526.0000" Y="409.0000" />
             <Children>
               <AbstractNodeData Name="pay feather" ActionTag="629349412" Tag="56" IconVisible="False" LeftMargin="247.6025" RightMargin="111.3975" TopMargin="219.5915" BottomMargin="74.4085" TouchEnable="True" FontSize="14" Scale9Enable="True" LeftEage="15" RightEage="15" TopEage="11" BottomEage="11" Scale9OriginX="15" Scale9OriginY="11" Scale9Width="125" Scale9Height="82" ShadowOffsetX="2.0000" ShadowOffsetY="-2.0000" ctype="ButtonObjectData">
                 <Size X="155.0000" Y="104.0000" />
@@ -72,7 +72,7 @@
             </Children>
             <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
             <Position />
-            <Scale ScaleX="1.0000" ScaleY="1.0000" />
+            <Scale ScaleX="0.0100" ScaleY="0.0100" />
             <CColor A="255" R="255" G="255" B="255" />
             <PrePosition />
             <PreSize X="0.0000" Y="0.0000" />

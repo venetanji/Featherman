@@ -226,16 +226,16 @@
       <ObjectData Name="Scene" Tag="13" ctype="GameNodeObjectData">
         <Size X="800.0000" Y="1280.0000" />
         <Children>
-          <AbstractNodeData Name="Intro animation" ActionTag="1825407974" Tag="21" IconVisible="True" PositionPercentXEnabled="True" PositionPercentYEnabled="True" HorizontalEdge="BothEdge" VerticalEdge="BothEdge" LeftMargin="400.0000" RightMargin="400.0000" TopMargin="640.0000" BottomMargin="640.0000" ctype="SingleNodeObjectData">
+          <AbstractNodeData Name="Intro animation" ActionTag="1825407974" Tag="21" IconVisible="True" HorizontalEdge="BothEdge" VerticalEdge="BothEdge" LeftMargin="400.0000" RightMargin="400.0000" TopMargin="640.0000" BottomMargin="640.0000" ctype="SingleNodeObjectData">
             <Size X="0.0000" Y="0.0000" />
             <Children>
               <AbstractNodeData Name="Hagao" ActionTag="-543778815" Tag="22" IconVisible="True" ctype="SingleNodeObjectData">
                 <Size X="0.0000" Y="0.0000" />
                 <Children>
-                  <AbstractNodeData Name="text" ActionTag="490389438" Tag="16" IconVisible="False" LeftMargin="-210.0000" RightMargin="-210.0000" TopMargin="133.9400" BottomMargin="-238.9400" ctype="SpriteObjectData">
+                  <AbstractNodeData Name="text" ActionTag="490389438" Tag="16" IconVisible="False" LeftMargin="-210.0000" RightMargin="-210.0000" TopMargin="147.5000" BottomMargin="-252.5000" ctype="SpriteObjectData">
                     <Size X="420.0000" Y="105.0000" />
                     <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-                    <Position Y="-186.4400" />
+                    <Position Y="-200.0000" />
                     <Scale ScaleX="1.0000" ScaleY="1.0000" />
                     <CColor A="255" R="255" G="255" B="255" />
                     <PrePosition />
@@ -243,7 +243,7 @@
                     <FileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/intro/HHH.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
                     <BlendFunc Src="1" Dst="771" />
                   </AbstractNodeData>
-                  <AbstractNodeData Name="black" ActionTag="1656432738" Tag="53" IconVisible="False" LeftMargin="-322.1912" RightMargin="-229.8088" TopMargin="143.6120" BottomMargin="-263.6120" ctype="ImageViewObjectData">
+                  <AbstractNodeData Name="black" ActionTag="1656432738" Tag="53" IconVisible="False" LeftMargin="-322.1912" RightMargin="-229.8088" TopMargin="143.6120" BottomMargin="-263.6120" Scale9Width="46" Scale9Height="46" ctype="ImageViewObjectData">
                     <Size X="552.0000" Y="120.0000" />
                     <AnchorPoint ScaleX="0.4931" ScaleY="0.5301" />
                     <Position X="-50.0000" Y="-200.0000" />
@@ -265,7 +265,7 @@
                 <Size X="348.0000" Y="348.0000" />
                 <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
                 <Position Y="100.0000" />
-                <Scale ScaleX="0.2508" ScaleY="0.2508" />
+                <Scale ScaleX="0.0010" ScaleY="0.0010" />
                 <CColor A="255" R="255" G="255" B="255" />
                 <PrePosition />
                 <PreSize X="0.0000" Y="0.0000" />
@@ -275,10 +275,10 @@
               <AbstractNodeData Name="Studio" ActionTag="-2141799289" Tag="24" IconVisible="True" LeftMargin="-440.0000" RightMargin="440.0000" TopMargin="501.0000" BottomMargin="-501.0000" ctype="SingleNodeObjectData">
                 <Size X="0.0000" Y="0.0000" />
                 <Children>
-                  <AbstractNodeData Name="S_1" ActionTag="-563722429" Tag="15" IconVisible="False" LeftMargin="1671.0769" RightMargin="-1715.0769" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
+                  <AbstractNodeData Name="S_1" ActionTag="-563722429" Tag="15" IconVisible="False" LeftMargin="1978.0000" RightMargin="-2022.0000" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
                     <Size X="44.0000" Y="57.0000" />
                     <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-                    <Position X="1693.0769" Y="323.9062" />
+                    <Position X="2000.0000" Y="323.9062" />
                     <Scale ScaleX="1.0000" ScaleY="1.0000" />
                     <CColor A="255" R="255" G="255" B="255" />
                     <PrePosition />
@@ -286,10 +286,10 @@
                     <FileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/intro/S.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
                     <BlendFunc Src="1" Dst="771" />
                   </AbstractNodeData>
-                  <AbstractNodeData Name="T_2" ActionTag="1035476348" Tag="16" IconVisible="False" LeftMargin="1710.5000" RightMargin="-1757.5000" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
+                  <AbstractNodeData Name="T_2" ActionTag="1035476348" Tag="16" IconVisible="False" LeftMargin="1976.5000" RightMargin="-2023.5000" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
                     <Size X="47.0000" Y="57.0000" />
                     <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-                    <Position X="1734.0000" Y="323.9062" />
+                    <Position X="2000.0000" Y="323.9062" />
                     <Scale ScaleX="1.0000" ScaleY="1.0000" />
                     <CColor A="255" R="255" G="255" B="255" />
                     <PrePosition />
@@ -297,10 +297,10 @@
                     <FileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/intro/T.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
                     <BlendFunc Src="1" Dst="771" />
                   </AbstractNodeData>
-                  <AbstractNodeData Name="U_3" ActionTag="1087629181" Tag="17" IconVisible="False" LeftMargin="1741.7941" RightMargin="-1788.7941" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
+                  <AbstractNodeData Name="U_3" ActionTag="1087629181" Tag="17" IconVisible="False" LeftMargin="1976.5000" RightMargin="-2023.5000" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
                     <Size X="47.0000" Y="57.0000" />
                     <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-                    <Position X="1765.2941" Y="323.9062" />
+                    <Position X="2000.0000" Y="323.9062" />
                     <Scale ScaleX="1.0000" ScaleY="1.0000" />
                     <CColor A="255" R="255" G="255" B="255" />
                     <PrePosition />
@@ -308,10 +308,10 @@
                     <FileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/intro/U.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
                     <BlendFunc Src="1" Dst="771" />
                   </AbstractNodeData>
-                  <AbstractNodeData Name="D_1" ActionTag="-1231539600" Tag="18" IconVisible="False" LeftMargin="1766.5000" RightMargin="-1813.5000" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
+                  <AbstractNodeData Name="D_1" ActionTag="-1231539600" Tag="18" IconVisible="False" LeftMargin="1976.5000" RightMargin="-2023.5000" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
                     <Size X="47.0000" Y="57.0000" />
                     <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-                    <Position X="1790.0000" Y="323.9062" />
+                    <Position X="2000.0000" Y="323.9062" />
                     <Scale ScaleX="1.0000" ScaleY="1.0000" />
                     <CColor A="255" R="255" G="255" B="255" />
                     <PrePosition />
@@ -319,10 +319,10 @@
                     <FileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/intro/D.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
                     <BlendFunc Src="1" Dst="771" />
                   </AbstractNodeData>
-                  <AbstractNodeData Name="I_2" ActionTag="1756325489" Tag="19" IconVisible="False" LeftMargin="1786.5000" RightMargin="-1833.5000" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
+                  <AbstractNodeData Name="I_2" ActionTag="1756325489" Tag="19" IconVisible="False" LeftMargin="1976.5000" RightMargin="-2023.5000" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
                     <Size X="47.0000" Y="57.0000" />
                     <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-                    <Position X="1810.0000" Y="323.9062" />
+                    <Position X="2000.0000" Y="323.9062" />
                     <Scale ScaleX="1.0000" ScaleY="1.0000" />
                     <CColor A="255" R="255" G="255" B="255" />
                     <PrePosition />
@@ -330,10 +330,10 @@
                     <FileData Type="MarkedSubImage" Path="spritesheets/nonGameUi/intro/I.png" Plist="spritesheets/nonGameUi/nonGameUi.plist" />
                     <BlendFunc Src="1" Dst="771" />
                   </AbstractNodeData>
-                  <AbstractNodeData Name="O_3" ActionTag="994719447" Tag="20" IconVisible="False" LeftMargin="1803.0217" RightMargin="-1850.0217" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
+                  <AbstractNodeData Name="O_3" ActionTag="994719447" Tag="20" IconVisible="False" LeftMargin="1976.5000" RightMargin="-2023.5000" TopMargin="-352.4062" BottomMargin="295.4062" ctype="SpriteObjectData">
                     <Size X="47.0000" Y="57.0000" />
                     <AnchorPoint ScaleX="0.5000" ScaleY="0.5000" />
-                    <Position X="1826.5217" Y="323.9062" />
+                    <Position X="2000.0000" Y="323.9062" />
                     <Scale ScaleX="1.0000" ScaleY="1.0000" />
                     <CColor A="255" R="255" G="255" B="255" />
                     <PrePosition />

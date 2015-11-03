@@ -339,7 +339,6 @@
                 },
                 "CColor": {},
                 "IconVisible": false,
-                "PositionPercentXEnabled": true,
                 "PrePosition": {
                   "X": 0.8609,
                   "Y": 0.1521
@@ -373,17 +372,17 @@
                 "DisabledFileData": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nonGameUi/lobby/retry-button3-12.png",
-                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
                 },
                 "PressedFileData": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nonGameUi/lobby/retry-button2-12.png",
-                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
                 },
                 "NormalFileData": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nonGameUi/lobby/retry-button-12.png",
-                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
                 },
                 "Scale9Enable": true,
                 "Scale9OriginX": 15,
