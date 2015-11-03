@@ -562,6 +562,7 @@
             <Image Name="sticks3.png" />
             <Image Name="gear.png" />
             <Image Name="thermomete.png" />
+            <PlistInfo Name="nest.csi" Type="Plist" />
           </Folder>
           <Folder Name="collectibles">
             <Folder Name="circle">
@@ -1067,6 +1068,7 @@
           <Image Name="feather.png" />
           <PlistParticleFile Name="particle_wetlandeffect1.plist" />
           <PlistParticleFile Name="particle_splash.plist" />
+          <PlistParticleFile Name="featherman_move.plist" />
         </Folder>
         <Folder Name="maps">
           <Folder Name="maptiles">
@@ -1149,42 +1151,32 @@
           </Folder>
           <TmxFile Name="chapter1.tmx" />
         </Folder>
-        <Folder Name="sprites">
-          <Project Name="bird.csd" Type="Node" />
-          <Project Name="coin_rotating.csd" Type="Node" />
-          <Project Name="featherman.csd" Type="Node" />
-          <Project Name="featherman_quest.csd" Type="Node" />
-        </Folder>
-        <Folder Name="popup">
-          <Project Name="pause.csd" Type="Node" />
-          <Project Name="revive.csd" Type="Node" />
-          <Project Name="victory.csd" Type="Node" />
-          <Project Name="setting-pop.csd" Type="Node" />
-          <Project Name="feather_store.csd" Type="Node" />
-          <Project Name="coinshop.csd" Type="Node" />
-          <Project Name="no_feather.csd" Type="Node" />
-          <Project Name="level_select.csd" Type="Node" />
-        </Folder>
-        <Folder Name="ui">
-          <Project Name="hand.csd" Type="Node" />
-          <Project Name="nest.csd" Type="Node" />
-          <Project Name="ui.csd" Type="Node" />
-        </Folder>
-        <Folder Name="scenes">
-          <Project Name="intro.csd" Type="Scene" />
-          <Project Name="introduction_page.csd" Type="Node" />
-          <Project Name="loading.csd" Type="Node" />
-          <Project Name="lobby.csd" Type="Scene" />
-        </Folder>
-        <Folder Name="obstacles">
-          <Project Name="airplane.csd" Type="Node" />
-          <Project Name="rain.csd" Type="Node" />
-          <Project Name="Shark.csd" Type="Skeleton" />
-          <Project Name="spaceship.csd" Type="Node" />
-          <Project Name="squid.csd" Type="Node" />
-          <Project Name="storm.csd" Type="Node" />
-          <Project Name="typhoon.csd" Type="Node" />
-        </Folder>
+        <Project Name="intro.csd" Type="Scene" />
+        <Project Name="introduction_page.csd" Type="Node" />
+        <Project Name="loading.csd" Type="Node" />
+        <Project Name="lobby.csd" Type="Scene" />
+        <Project Name="hand.csd" Type="Node" />
+        <Project Name="nest.csd" Type="Node" />
+        <Project Name="ui.csd" Type="Node" />
+        <Project Name="bird.csd" Type="Node" />
+        <Project Name="coin_rotating.csd" Type="Node" />
+        <Project Name="featherman.csd" Type="Node" />
+        <Project Name="featherman_quest.csd" Type="Node" />
+        <Project Name="coinshop.csd" Type="Node" />
+        <Project Name="feather_store.csd" Type="Node" />
+        <Project Name="level_select.csd" Type="Node" />
+        <Project Name="no_feather.csd" Type="Node" />
+        <Project Name="pause.csd" Type="Node" />
+        <Project Name="revive.csd" Type="Node" />
+        <Project Name="setting-pop.csd" Type="Node" />
+        <Project Name="victory.csd" Type="Node" />
+        <Project Name="airplane.csd" Type="Node" />
+        <Project Name="rain.csd" Type="Node" />
+        <Project Name="Shark.csd" Type="Skeleton" />
+        <Project Name="spaceship.csd" Type="Node" />
+        <Project Name="squid.csd" Type="Node" />
+        <Project Name="storm.csd" Type="Node" />
+        <Project Name="typhoon.csd" Type="Node" />
       </RootFolder>
     </Group>
   </SolutionFolder>

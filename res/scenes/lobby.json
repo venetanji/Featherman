@@ -1,0 +1,1109 @@
+{
+  "ID": "72c98d49-bfa5-44c0-8e53-d09cf68a63d2",
+  "Version": "2.3.2.3",
+  "Name": "lobby",
+  "Content": {
+    "Content": {
+      "Animation": {
+        "Duration": 35,
+        "Speed": 0.3333,
+        "Timelines": [
+          {
+            "ActionTag": -36248502,
+            "Property": "Position",
+            "Frames": [
+              {
+                "X": 18.2499,
+                "Y": 926.2831,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 18.2499,
+                "Y": 926.2831,
+                "FrameIndex": 2,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 18.2499,
+                "Y": 926.2831,
+                "FrameIndex": 5,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 18.2499,
+                "Y": 926.2831,
+                "FrameIndex": 7,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 18.2499,
+                "Y": 926.2831,
+                "FrameIndex": 10,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 18.2499,
+                "Y": 926.2831,
+                "FrameIndex": 12,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 18.2499,
+                "Y": 926.2831,
+                "FrameIndex": 13,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 18.2499,
+                "Y": 926.2831,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 18.2499,
+                "Y": 926.2831,
+                "FrameIndex": 18,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -36248502,
+            "Property": "Scale",
+            "Frames": [
+              {
+                "X": 1.4745,
+                "Y": 1.3668,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.4745,
+                "Y": 1.3668,
+                "FrameIndex": 2,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.4745,
+                "Y": 1.3668,
+                "FrameIndex": 5,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.4745,
+                "Y": 1.3668,
+                "FrameIndex": 7,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.4745,
+                "Y": 1.3668,
+                "FrameIndex": 10,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.4745,
+                "Y": 1.3668,
+                "FrameIndex": 12,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.4745,
+                "Y": 1.3668,
+                "FrameIndex": 13,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.4745,
+                "Y": 1.3668,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.4745,
+                "Y": 1.3668,
+                "FrameIndex": 18,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -36248502,
+            "Property": "RotationSkew",
+            "Frames": [
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 8.0,
+                "Y": 8.0,
+                "FrameIndex": 2,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 5,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": -8.0,
+                "Y": -8.0,
+                "FrameIndex": 7,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 10,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 4.34,
+                "Y": 4.34,
+                "FrameIndex": 12,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 8.0,
+                "Y": 8.0,
+                "FrameIndex": 13,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 3.43,
+                "Y": 3.43,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 18,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -707355474,
+            "Property": "Position",
+            "Frames": [
+              {
+                "X": 400.0,
+                "Y": -300.0,
+                "FrameIndex": 25,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -707355474,
+            "Property": "Scale",
+            "Frames": [
+              {
+                "X": 1.0,
+                "Y": 1.0,
+                "FrameIndex": 25,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -707355474,
+            "Property": "RotationSkew",
+            "Frames": [
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 25,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": 207265799,
+            "Property": "Position",
+            "Frames": [
+              {
+                "X": 396.4312,
+                "Y": 252.9993,
+                "FrameIndex": 22,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 396.4312,
+                "Y": 252.9993,
+                "FrameIndex": 35,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": 207265799,
+            "Property": "Scale",
+            "Frames": [
+              {
+                "X": 1.0,
+                "Y": 1.0,
+                "FrameIndex": 22,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.0,
+                "Y": 1.0,
+                "FrameIndex": 35,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": 207265799,
+            "Property": "RotationSkew",
+            "Frames": [
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 22,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 35,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": 207265799,
+            "Property": "Alpha",
+            "Frames": [
+              {
+                "Value": 255,
+                "FrameIndex": 22,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "IntFrameData"
+              },
+              {
+                "Value": 255,
+                "FrameIndex": 35,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "IntFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          }
+        ],
+        "ctype": "TimelineActionData"
+      },
+      "AnimationList": [],
+      "ObjectData": {
+        "Tag": 53,
+        "Children": [
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/feathermanbg.jpg",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "Scale9Width": 907,
+            "Scale9Height": 1280,
+            "AnchorPoint": {
+              "ScaleX": 0.5
+            },
+            "Position": {
+              "X": 400.0,
+              "Y": 0.0
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PositionPercentXEnabled": true,
+            "PrePosition": {
+              "X": 0.5,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 1.1337,
+              "Y": 1.0
+            },
+            "HorizontalEdge": "BothEdge",
+            "LeftMargin": -53.5,
+            "RightMargin": -53.5,
+            "Tag": 59,
+            "ActionTag": -544528470,
+            "Size": {
+              "X": 907.0,
+              "Y": 1280.0
+            },
+            "Name": "Image_1",
+            "ctype": "ImageViewObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/birds.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 684.8168,
+              "Y": 714.6553
+            },
+            "Scale": {
+              "ScaleX": 0.1894,
+              "ScaleY": 0.1894
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.856,
+              "Y": 0.5583
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 460.8168,
+            "RightMargin": -108.8168,
+            "TopMargin": 320.8447,
+            "BottomMargin": 470.1553,
+            "Tag": 65,
+            "ActionTag": 1041010718,
+            "Size": {
+              "X": 448.0,
+              "Y": 489.0
+            },
+            "Name": "birds_9",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/birds.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 633.6376,
+              "Y": 683.061
+            },
+            "Scale": {
+              "ScaleX": 0.1894,
+              "ScaleY": 0.1894
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.792,
+              "Y": 0.5336
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 409.6376,
+            "RightMargin": -57.6376,
+            "TopMargin": 352.439,
+            "BottomMargin": 438.561,
+            "Tag": 66,
+            "ActionTag": 602612306,
+            "Size": {
+              "X": 448.0,
+              "Y": 489.0
+            },
+            "Name": "birds_9_0",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "AnchorPoint": {},
+            "Position": {
+              "X": 400.0,
+              "Y": -300.0
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": true,
+            "PositionPercentXEnabled": true,
+            "PrePosition": {
+              "X": 0.5,
+              "Y": -0.2344
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "HorizontalEdge": "BothEdge",
+            "LeftMargin": 400.0,
+            "RightMargin": 400.0,
+            "TopMargin": 1580.0,
+            "BottomMargin": -300.0,
+            "Tag": 70,
+            "Children": [
+              {
+                "FileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/bird.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "BlendFunc": {
+                  "Src": 1,
+                  "Dst": 771
+                },
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 0.0,
+                  "Y": 1149.0009
+                },
+                "Scale": {
+                  "ScaleX": 0.9922,
+                  "ScaleY": 1.0293
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PositionPercentXEnabled": true,
+                "PrePosition": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "HorizontalEdge": "BothEdge",
+                "LeftMargin": -311.0,
+                "RightMargin": -311.0,
+                "TopMargin": -1460.0009,
+                "BottomMargin": 838.0009,
+                "Tag": 69,
+                "ActionTag": 2017653083,
+                "Size": {
+                  "X": 622.0,
+                  "Y": 622.0
+                },
+                "Name": "bird_13",
+                "ctype": "SpriteObjectData"
+              },
+              {
+                "FileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/featherman.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "BlendFunc": {
+                  "Src": 1,
+                  "Dst": 771
+                },
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 5.0
+                },
+                "Position": {
+                  "X": 0.0,
+                  "Y": 4090.9146
+                },
+                "Scale": {
+                  "ScaleX": 1.0919,
+                  "ScaleY": 1.0548
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PositionPercentXEnabled": true,
+                "PrePosition": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "HorizontalEdge": "BothEdge",
+                "LeftMargin": -311.0,
+                "RightMargin": -311.0,
+                "TopMargin": -1602.9146,
+                "BottomMargin": 980.9146,
+                "Tag": 67,
+                "ActionTag": -1980548091,
+                "Size": {
+                  "X": 622.0,
+                  "Y": 622.0
+                },
+                "Name": "featherman_11",
+                "ctype": "SpriteObjectData"
+              },
+              {
+                "FileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/text.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "BlendFunc": {
+                  "Src": 1,
+                  "Dst": 771
+                },
+                "AnchorPoint": {
+                  "ScaleX": 0.474,
+                  "ScaleY": 0.4283
+                },
+                "Position": {
+                  "X": 18.2499,
+                  "Y": 926.2831
+                },
+                "Scale": {
+                  "ScaleX": 1.4745,
+                  "ScaleY": 1.3668
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": -276.5781,
+                "RightMargin": -345.4219,
+                "TopMargin": -1026.3306,
+                "BottomMargin": 851.3306,
+                "Tag": 103,
+                "ActionTag": -36248502,
+                "Size": {
+                  "X": 622.0,
+                  "Y": 175.0
+                },
+                "Name": "text_3",
+                "ctype": "SpriteObjectData"
+              }
+            ],
+            "ActionTag": -707355474,
+            "Size": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "Name": "Node_1",
+            "ctype": "SingleNodeObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "Normal",
+              "Path": "particles/particle_loading_page.plist",
+              "Plist": ""
+            },
+            "BlendFunc": {
+              "Src": 770,
+              "Dst": 1
+            },
+            "AnchorPoint": {},
+            "Position": {
+              "X": 409.0879,
+              "Y": 423.5604
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.2818
+            },
+            "CColor": {},
+            "IconVisible": true,
+            "PrePosition": {
+              "X": 0.5114,
+              "Y": 0.3309
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 409.0879,
+            "RightMargin": 390.9121,
+            "TopMargin": 856.4396,
+            "BottomMargin": 423.5604,
+            "Tag": 29,
+            "ActionTag": 2006944737,
+            "Size": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "Name": "Particle_1",
+            "ctype": "ParticleObjectData"
+          },
+          {
+            "FontSize": 36,
+            "ButtonText": "",
+            "FontResource": {
+              "Type": "Normal",
+              "Path": "fonts/Vanilla.ttf",
+              "Plist": ""
+            },
+            "TextColor": {
+              "R": 65,
+              "G": 65,
+              "B": 70
+            },
+            "DisabledFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/arcadebutton3-16.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "PressedFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/arcadebutton2-16.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "NormalFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/arcadebutton1-16.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "Scale9OriginX": 15,
+            "Scale9OriginY": 11,
+            "Scale9Width": 235,
+            "Scale9Height": 79,
+            "OutlineSize": 0,
+            "OutlineColor": {
+              "G": 0,
+              "B": 0
+            },
+            "ShadowColor": {
+              "G": 127,
+              "B": 80
+            },
+            "ShadowOffsetX": 0.0,
+            "ShadowOffsetY": 0.0,
+            "TouchEnable": true,
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 396.4312,
+              "Y": 252.9993
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PositionPercentXEnabled": true,
+            "PositionPercentYEnabled": true,
+            "PrePosition": {
+              "X": 0.4955,
+              "Y": 0.1977
+            },
+            "PreSize": {
+              "X": 0.3313,
+              "Y": 0.0789
+            },
+            "HorizontalEdge": "BothEdge",
+            "VerticalEdge": "BothEdge",
+            "LeftMargin": 263.9312,
+            "RightMargin": 271.0688,
+            "TopMargin": 976.5007,
+            "BottomMargin": 202.4993,
+            "Tag": 57,
+            "ActionTag": 207265799,
+            "Size": {
+              "X": 265.0,
+              "Y": 101.0
+            },
+            "Name": "arcade",
+            "ctype": "ButtonObjectData"
+          },
+          {
+            "FontSize": 14,
+            "ButtonText": "",
+            "TextColor": {
+              "R": 65,
+              "G": 65,
+              "B": 70
+            },
+            "DisabledFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/tutorialbutton3-16.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "PressedFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/tutorialbutton2-16.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "NormalFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/tutorialbutton1-16.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "Scale9Enable": true,
+            "Scale9OriginX": 15,
+            "Scale9OriginY": 11,
+            "Scale9Width": 235,
+            "Scale9Height": 79,
+            "OutlineColor": {
+              "G": 0,
+              "B": 0
+            },
+            "ShadowColor": {
+              "R": 110,
+              "G": 110,
+              "B": 110
+            },
+            "ShadowOffsetX": 2.0,
+            "ShadowOffsetY": -2.0,
+            "TouchEnable": true,
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 399.8229,
+              "Y": 370.7043
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.4998,
+              "Y": 0.2896
+            },
+            "PreSize": {
+              "X": 0.3313,
+              "Y": 0.0789
+            },
+            "LeftMargin": 267.3229,
+            "RightMargin": 267.6771,
+            "TopMargin": 858.7957,
+            "BottomMargin": 320.2043,
+            "Tag": 41,
+            "ActionTag": 1435390785,
+            "Size": {
+              "X": 265.0,
+              "Y": 101.0
+            },
+            "Name": "tutorial",
+            "ctype": "ButtonObjectData"
+          },
+          {
+            "FontSize": 14,
+            "ButtonText": "",
+            "TextColor": {
+              "R": 65,
+              "G": 65,
+              "B": 70
+            },
+            "DisabledFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/settingbutton3-18.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "PressedFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/settingbutton2-18.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "NormalFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/settingbutton1-18.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "Scale9Enable": true,
+            "Scale9OriginX": 15,
+            "Scale9OriginY": 11,
+            "Scale9Width": 56,
+            "Scale9Height": 64,
+            "OutlineColor": {
+              "G": 0,
+              "B": 0
+            },
+            "ShadowColor": {
+              "R": 110,
+              "G": 110,
+              "B": 110
+            },
+            "ShadowOffsetX": 2.0,
+            "ShadowOffsetY": -2.0,
+            "TouchEnable": true,
+            "AnchorPoint": {
+              "ScaleX": -0.25,
+              "ScaleY": -0.25
+            },
+            "Position": {
+              "X": -33.5137,
+              "Y": 4.8671
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": -0.0419,
+              "Y": 0.0038
+            },
+            "PreSize": {
+              "X": 0.1075,
+              "Y": 0.0672
+            },
+            "HorizontalEdge": "LeftEdge",
+            "VerticalEdge": "BottomEdge",
+            "LeftMargin": -12.0137,
+            "RightMargin": 726.0137,
+            "TopMargin": 1167.6329,
+            "BottomMargin": 26.3671,
+            "Tag": 42,
+            "ActionTag": 1654248888,
+            "Size": {
+              "X": 86.0,
+              "Y": 86.0
+            },
+            "Name": "setting",
+            "ctype": "ButtonObjectData"
+          },
+          {
+            "FontSize": 14,
+            "ButtonText": "",
+            "TextColor": {
+              "R": 65,
+              "G": 65,
+              "B": 70
+            },
+            "DisabledFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/i-button3-19.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "PressedFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/i-button2-19.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "NormalFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/i-button1-19.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "Scale9Enable": true,
+            "Scale9OriginX": 6,
+            "Scale9OriginY": 11,
+            "Scale9Width": 9,
+            "Scale9Height": 27,
+            "OutlineColor": {
+              "G": 0,
+              "B": 0
+            },
+            "ShadowColor": {
+              "R": 110,
+              "G": 110,
+              "B": 110
+            },
+            "ShadowOffsetX": 2.0,
+            "ShadowOffsetY": -2.0,
+            "TouchEnable": true,
+            "AnchorPoint": {
+              "ScaleX": 2.2,
+              "ScaleY": -0.5
+            },
+            "Position": {
+              "X": 842.4862,
+              "Y": 4.688
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 1.0531,
+              "Y": 0.0037
+            },
+            "PreSize": {
+              "X": 0.0262,
+              "Y": 0.0383
+            },
+            "HorizontalEdge": "RightEdge",
+            "VerticalEdge": "BottomEdge",
+            "LeftMargin": 796.2862,
+            "RightMargin": -17.2862,
+            "TopMargin": 1201.812,
+            "BottomMargin": 29.188,
+            "Tag": 43,
+            "ActionTag": 546251919,
+            "Size": {
+              "X": 21.0,
+              "Y": 49.0
+            },
+            "Name": "info",
+            "ctype": "ButtonObjectData"
+          }
+        ],
+        "Size": {
+          "X": 800.0,
+          "Y": 1280.0
+        },
+        "Name": "Scene",
+        "ctype": "SingleNodeObjectData"
+      },
+      "UsedResources": [
+        "../fonts/Vanilla.ttf",
+        "../particles/particle_loading_page.plist",
+        "../particles/star.png",
+        "../spritesheets/nonGameUi/nonGameUi.plist",
+        "../spritesheets/nonGameUi/nonGameUi.png"
+      ],
+      "ctype": "GameProjectData"
+    }
+  },
+  "Type": "Scene"
+}

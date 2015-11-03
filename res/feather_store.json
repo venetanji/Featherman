@@ -240,12 +240,12 @@
               "ScaleY": 0.5
             },
             "Position": {
-              "X": 49.0332,
-              "Y": -0.7335
+              "X": 0.0,
+              "Y": 0.0
             },
             "Scale": {
-              "ScaleX": 1.0,
-              "ScaleY": 1.0
+              "ScaleX": 0.01,
+              "ScaleY": 0.01
             },
             "CColor": {},
             "IconVisible": false,
@@ -257,10 +257,10 @@
               "X": 0.0,
               "Y": 0.0
             },
-            "LeftMargin": -244.4668,
-            "RightMargin": -342.5332,
-            "TopMargin": -206.2665,
-            "BottomMargin": -207.7335,
+            "LeftMargin": -293.5,
+            "RightMargin": -293.5,
+            "TopMargin": -207.0,
+            "BottomMargin": -207.0,
             "Tag": 42,
             "Children": [
               {
@@ -292,8 +292,8 @@
                   "Y": 0.4683
                 },
                 "PreSize": {
-                  "X": 0.0,
-                  "Y": 0.0
+                  "X": 1.0869,
+                  "Y": 3.5217
                 },
                 "LeftMargin": -306.8575,
                 "RightMargin": 255.8575,

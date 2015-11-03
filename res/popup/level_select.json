@@ -1,0 +1,383 @@
+{
+  "ID": "1cd7b216-b653-456e-9713-a720ac28fbc5",
+  "Version": "2.3.2.3",
+  "Name": "level_select",
+  "Content": {
+    "Content": {
+      "Animation": {
+        "Duration": 0,
+        "Speed": 1.0,
+        "Timelines": [],
+        "ctype": "TimelineActionData"
+      },
+      "AnimationList": [],
+      "ObjectData": {
+        "Tag": 44,
+        "Children": [
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/modeselection-17.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -218.0,
+            "RightMargin": -218.0,
+            "TopMargin": -287.0,
+            "BottomMargin": -287.0,
+            "Tag": 45,
+            "Children": [
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/aviatorbutton3-16.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/aviatorbutton2-16.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/aviatorbutton1-16.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 258,
+                "Scale9Height": 87,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 226.5132,
+                  "Y": 157.0724
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5195,
+                  "Y": 0.2736
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 82.5132,
+                "RightMargin": 65.4868,
+                "TopMargin": 362.4276,
+                "BottomMargin": 102.5724,
+                "UserData": "4",
+                "Tag": 46,
+                "ActionTag": 887337850,
+                "Size": {
+                  "X": 288.0,
+                  "Y": 109.0
+                },
+                "Name": "aviator",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/juvenilebutton3-16.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/juvenilebutton2-16.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/juvenilebutton1-16.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 258,
+                "Scale9Height": 87,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 226.5132,
+                  "Y": 284.512
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5195,
+                  "Y": 0.4957
+                },
+                "PreSize": {
+                  "X": 0.6606,
+                  "Y": 0.1899
+                },
+                "LeftMargin": 82.5132,
+                "RightMargin": 65.4868,
+                "TopMargin": 234.988,
+                "BottomMargin": 230.012,
+                "UserData": "3",
+                "Tag": 47,
+                "ActionTag": -2057218579,
+                "Size": {
+                  "X": 288.0,
+                  "Y": 109.0
+                },
+                "Name": "juvenile",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/hatchingbutton3-16.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/hatchingbutton2-16.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/hatchingbutton1-16.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 258,
+                "Scale9Height": 87,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 226.5132,
+                  "Y": 419.0908
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5195,
+                  "Y": 0.7301
+                },
+                "PreSize": {
+                  "X": 0.6606,
+                  "Y": 0.1899
+                },
+                "LeftMargin": 82.5132,
+                "RightMargin": 65.4868,
+                "TopMargin": 100.4092,
+                "BottomMargin": 364.5908,
+                "UserData": "2",
+                "Tag": 48,
+                "ActionTag": -514619143,
+                "Size": {
+                  "X": 288.0,
+                  "Y": 109.0
+                },
+                "Name": "hatching",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/close-button1-14.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/close-button2-14.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/close-button1-14.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 37,
+                "Scale9Height": 46,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 370.3818,
+                  "Y": 517.9703
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.8495,
+                  "Y": 0.9024
+                },
+                "PreSize": {
+                  "X": 0.156,
+                  "Y": 0.1202
+                },
+                "LeftMargin": 336.3818,
+                "RightMargin": 31.6182,
+                "TopMargin": 21.5297,
+                "BottomMargin": 483.4703,
+                "Tag": 49,
+                "ActionTag": 2074447219,
+                "Size": {
+                  "X": 68.0,
+                  "Y": 69.0
+                },
+                "Name": "close",
+                "ctype": "ButtonObjectData"
+              }
+            ],
+            "ActionTag": 1734465922,
+            "Size": {
+              "X": 436.0,
+              "Y": 574.0
+            },
+            "Name": "Sprite_1",
+            "ctype": "SpriteObjectData"
+          }
+        ],
+        "Size": {
+          "X": 0.0,
+          "Y": 0.0
+        },
+        "Name": "Node",
+        "ctype": "SingleNodeObjectData"
+      },
+      "UsedResources": [
+        "../spritesheets/nonGameUi/nonGameUi.plist",
+        "../spritesheets/nonGameUi/nonGameUi.png"
+      ],
+      "ctype": "GameProjectData"
+    }
+  },
+  "Type": "Node"
+}

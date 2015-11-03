@@ -1,0 +1,60 @@
+<PlistInfoProjectFile>
+  <PropertyGroup Type="Plist" Name="nest" ID="4fd203c6-b349-4497-9488-abb2dde0c185" Version="2.3.2.3" />
+  <Content ExportType="Png" SortAlgorithm="MaxRects" PicturePadding="0" AllowRotation="True" AllowAnySize="False" AllowTrim="True" ctype="PlistInfoData">
+    <ImageFiles>
+      <FilePathData Path="spritesheets/nest/nestback.png" />
+      <FilePathData Path="spritesheets/nest/nestfront.png" />
+      <FilePathData Path="spritesheets/nest/rockcircle.png" />
+      <FilePathData Path="spritesheets/nest/sticks1.png" />
+      <FilePathData Path="spritesheets/nest/sticks2.png" />
+      <FilePathData Path="spritesheets/nest/sticks3.png" />
+      <FilePathData Path="spritesheets/nest/thermomete.png" />
+      <FilePathData Path="spritesheets/nest/circle_00000.png" />
+      <FilePathData Path="spritesheets/nest/egg1.png" />
+      <FilePathData Path="spritesheets/nest/egg2.png" />
+      <FilePathData Path="spritesheets/nest/egg3.png" />
+      <FilePathData Path="spritesheets/nest/gear.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00183.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00184.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00185.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00186.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00187.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00188.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00189.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00190.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00191.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00192.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00193.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00194.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00195.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00196.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00197.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00198.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00199.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00200.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg1born/egg1born_00201.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00199.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00200.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00201.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00202.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00203.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00204.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00205.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00206.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00207.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00208.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00209.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00210.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00211.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00212.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00213.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00214.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00215.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00216.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00217.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00218.png" />
+      <FilePathData Path="spritesheets/nest/hatchanimation/egg3born/egg3born_00219.png" />
+    </ImageFiles>
+    <MaxSize Width="2048" Height="2048" />
+  </Content>
+</PlistInfoProjectFile>

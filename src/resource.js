@@ -16,7 +16,7 @@ var res = {
   Wintering_png     : "res/maps/tilesets/wintering.png",
 
 
-  //Dialogues
+  //Popups
   SettingPop_json   : "res/setting-pop.json",
   LevelSelect_json  : "res/level_select.json",
   PauseMenu_json    : "res/pause.json",
@@ -24,11 +24,9 @@ var res = {
   NoFeathers_json   : "res/no_feather.json",
   Store_json        : "res/feather_store.json",
   Coinshop_json     : "res/coinshop.json",
-  Quest_json        : "res/featherman_quest.json",
-
-  //Sprites
-  Bird_json         : "res/bird.json",
-  Featherman_json   : "res/featherman.json",
+  Victory_json      : "res/victory.json",
+  
+  //Obstacles
   Rain_json         : "res/rain.json",
   Airplane_json     : "res/airplane.json",
   Typhoon_json      : "res/typhoon.json",
@@ -36,23 +34,24 @@ var res = {
   Storm_json        : "res/storm.json",
   Shark_json        : "res/Shark.json",
   Squid_json        : "res/squid.json",
+
+  //Sprites
+  Bird_json         : "res/bird.json",
+  Featherman_json   : "res/featherman.json",
+  Quest_json        : "res/featherman_quest.json",
+  
   
   //UI
   TutHand_json      : "res/hand.json",
   Mask1_png         : "#maps/maptiles/chapter1/mask1.png",
   Mask2_png         : "maps/maptiles/chapter1/mask2.png",
-  Victory_json      : "res/victory.json",
+
   Ui_json           : "res/ui.json",
-  Nest_plist        : "res/spritesheets/nest/nest.plist",
-  Nest_png          : "res/spritesheets/nest/nest.png",
   Nest_json         : "res/nest.json",
   Vanilla_ttf       : "res/fonts/Vanilla.ttf",
 
   //Collectibles
   Coin_json         : "res/coin_rotating.json",
-  Collectible_json  : "res/collectible.json",
-  Collectible_plist : "res/spritesheets/collectibles/collectibles.plist",
-  Collectible_png   : "res/spritesheets/collectibles/collectibles.png",
 
   //Spritesheets
   InGameUi_plist    : "res/spritesheets/inGameUi/inGameUi.plist",
@@ -60,6 +59,11 @@ var res = {
   InGameUi_png      : "res/spritesheets/inGameUi/inGameUi.png",
   Islands_png       : "res/maps/tilesets/islands.png",
   IslandSP_plist    : "res/maps/tilesets/islands.plist",
+  Nest_plist        : "res/spritesheets/nest/nest.plist",
+  Nest_png          : "res/spritesheets/nest/nest.png",
+  Collectible_plist : "res/spritesheets/collectibles/collectibles.plist",
+  Collectible_png   : "res/spritesheets/collectibles/collectibles.png",
+  Loading_png       : "res/spritesheets/loading/loading.png",
   
   //Particle effects
   Wetland_plist     : "res/particles/particle_wetlandeffect.plist",

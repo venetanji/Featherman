@@ -7,7 +7,7 @@
       "Animation": {
         "Duration": 75,
         "Speed": 1.0,
-        "ActivedAnimationName": "spin",
+        "ActivedAnimationName": "open",
         "Timelines": [
           {
             "ActionTag": -817748030,
@@ -248,15 +248,13 @@
               "ScaleY": 0.4991
             },
             "Position": {
-              "X": 0.0009,
-              "Y": 222.0
+              "X": 0.0006,
+              "Y": 0.0
             },
             "Scale": {
-              "ScaleX": 1.0,
-              "ScaleY": 1.0
+              "ScaleX": 0.01,
+              "ScaleY": 0.01
             },
-            "RotationSkewX": 77.9955,
-            "RotationSkewY": 77.9975,
             "CColor": {},
             "IconVisible": false,
             "PrePosition": {
@@ -267,10 +265,10 @@
               "X": 0.0,
               "Y": 0.0
             },
-            "LeftMargin": -246.3284,
-            "RightMargin": -246.6716,
-            "TopMargin": -468.9214,
-            "BottomMargin": -24.0785,
+            "LeftMargin": -246.3515,
+            "RightMargin": -246.6485,
+            "TopMargin": -246.9437,
+            "BottomMargin": -246.0563,
             "Tag": 35,
             "ActionTag": -817748030,
             "Size": {
@@ -299,8 +297,8 @@
               "Y": 0.0
             },
             "Scale": {
-              "ScaleX": 1.0,
-              "ScaleY": 1.0
+              "ScaleX": 0.01,
+              "ScaleY": 0.01
             },
             "CColor": {},
             "IconVisible": false,

@@ -1,0 +1,691 @@
+{
+  "ID": "560a8f2d-f429-47c4-b226-c9125dff00b7",
+  "Version": "2.3.2.3",
+  "Name": "pause",
+  "Content": {
+    "Content": {
+      "Animation": {
+        "Duration": 15,
+        "Speed": 1.0,
+        "ActivedAnimationName": "open",
+        "Timelines": [
+          {
+            "ActionTag": -628211323,
+            "Property": "Position",
+            "Frames": [
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -628211323,
+            "Property": "Scale",
+            "Frames": [
+              {
+                "X": 0.01,
+                "Y": 0.01,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.0,
+                "Y": 1.0,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -628211323,
+            "Property": "RotationSkew",
+            "Frames": [
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          }
+        ],
+        "ctype": "TimelineActionData"
+      },
+      "AnimationList": [
+        {
+          "StartIndex": 0,
+          "EndIndex": 15,
+          "Name": "open",
+          "ctype": "AnimationInfoData"
+        }
+      ],
+      "ObjectData": {
+        "Tag": 58,
+        "Children": [
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/nonGameUi/lobby/pause-1-12.png",
+              "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "Scale": {
+              "ScaleX": 0.01,
+              "ScaleY": 0.01
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -270.0,
+            "RightMargin": -270.0,
+            "TopMargin": -299.0,
+            "BottomMargin": -299.0,
+            "Tag": 70,
+            "Children": [
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/on-button2-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/on-button1-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/on-button-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 22,
+                "Scale9Height": 28,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 292.522,
+                  "Y": 376.9567
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5417,
+                  "Y": 0.6304
+                },
+                "PreSize": {
+                  "X": 0.0963,
+                  "Y": 0.0836
+                },
+                "LeftMargin": 266.522,
+                "RightMargin": 221.478,
+                "TopMargin": 196.0433,
+                "BottomMargin": 351.9567,
+                "Tag": 21,
+                "ActionTag": 1079522468,
+                "Size": {
+                  "X": 52.0,
+                  "Y": 50.0
+                },
+                "Name": "m-on",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/off-button2-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/off-button1-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/off-button-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 22,
+                "Scale9Height": 28,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 390.3908,
+                  "Y": 376.9567
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.7229,
+                  "Y": 0.6304
+                },
+                "PreSize": {
+                  "X": 0.0963,
+                  "Y": 0.0836
+                },
+                "LeftMargin": 364.3908,
+                "RightMargin": 123.6092,
+                "TopMargin": 196.0433,
+                "BottomMargin": 351.9567,
+                "Tag": 20,
+                "ActionTag": 267245490,
+                "Size": {
+                  "X": 52.0,
+                  "Y": 50.0
+                },
+                "Name": "m-off",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/play-button3-12.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/play-button2-12.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/play-button-12.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 15,
+                "Scale9Width": 76,
+                "Scale9Height": 74,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 1.0
+                },
+                "Position": {
+                  "X": 464.886,
+                  "Y": 90.9646
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.8609,
+                  "Y": 0.1521
+                },
+                "PreSize": {
+                  "X": 0.1963,
+                  "Y": 0.1739
+                },
+                "HorizontalEdge": "BothEdge",
+                "LeftMargin": 358.886,
+                "RightMargin": 75.114,
+                "TopMargin": 403.0354,
+                "BottomMargin": 90.9646,
+                "Tag": 71,
+                "ActionTag": -1285232717,
+                "Size": {
+                  "X": 106.0,
+                  "Y": 104.0
+                },
+                "Name": "play",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/retry-button3-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/retry-button2-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/retry-button-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 76,
+                "Scale9Height": 82,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 272.3047,
+                  "Y": 142.9645
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5043,
+                  "Y": 0.2391
+                },
+                "PreSize": {
+                  "X": 0.1963,
+                  "Y": 0.1739
+                },
+                "LeftMargin": 219.3047,
+                "RightMargin": 214.6953,
+                "TopMargin": 403.0355,
+                "BottomMargin": 90.9645,
+                "Tag": 72,
+                "ActionTag": 2106802547,
+                "Size": {
+                  "X": 106.0,
+                  "Y": 104.0
+                },
+                "Name": "retry",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/home-button3.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/home-button2-12.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/home-button-12.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 76,
+                "Scale9Height": 82,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 129.3461,
+                  "Y": 142.9645
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.2395,
+                  "Y": 0.2391
+                },
+                "PreSize": {
+                  "X": 0.1963,
+                  "Y": 0.1739
+                },
+                "LeftMargin": 76.3461,
+                "RightMargin": 357.6539,
+                "TopMargin": 403.0355,
+                "BottomMargin": 90.9645,
+                "Tag": 73,
+                "ActionTag": 582010500,
+                "Size": {
+                  "X": 106.0,
+                  "Y": 104.0
+                },
+                "Name": "home",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/on-button2-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/on-button1-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/on-button-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 22,
+                "Scale9Height": 28,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 293.3914,
+                  "Y": 304.5653
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5433,
+                  "Y": 0.5093
+                },
+                "PreSize": {
+                  "X": 0.0963,
+                  "Y": 0.0836
+                },
+                "LeftMargin": 267.3914,
+                "RightMargin": 220.6086,
+                "TopMargin": 268.4347,
+                "BottomMargin": 279.5653,
+                "Tag": 24,
+                "ActionTag": -732869979,
+                "Size": {
+                  "X": 52.0,
+                  "Y": 50.0
+                },
+                "Name": "s-on",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/off-button2-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/off-button1-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/off-button-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 22,
+                "Scale9Height": 28,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 391.2602,
+                  "Y": 304.5653
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.7246,
+                  "Y": 0.5093
+                },
+                "PreSize": {
+                  "X": 0.0963,
+                  "Y": 0.0836
+                },
+                "LeftMargin": 365.2602,
+                "RightMargin": 122.7398,
+                "TopMargin": 268.4347,
+                "BottomMargin": 279.5653,
+                "Tag": 25,
+                "ActionTag": 497416979,
+                "Size": {
+                  "X": 52.0,
+                  "Y": 50.0
+                },
+                "Name": "s-off",
+                "ctype": "ButtonObjectData"
+              }
+            ],
+            "ActionTag": -628211323,
+            "Size": {
+              "X": 540.0,
+              "Y": 598.0
+            },
+            "Name": "pause",
+            "ctype": "SpriteObjectData"
+          }
+        ],
+        "Size": {
+          "X": 0.0,
+          "Y": 0.0
+        },
+        "Name": "Node",
+        "ctype": "SingleNodeObjectData"
+      },
+      "UsedResources": [
+        "../spritesheets/inGameUi/inGameUi.plist",
+        "../spritesheets/inGameUi/inGameUi.png",
+        "../spritesheets/nonGameUi/nonGameUi.plist",
+        "../spritesheets/nonGameUi/nonGameUi.png"
+      ],
+      "ctype": "GameProjectData"
+    }
+  },
+  "Type": "Node"
+}

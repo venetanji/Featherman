@@ -1,0 +1,559 @@
+{
+  "ID": "6679630e-bbc1-4cdf-bde6-ba9f01fc0f2d",
+  "Version": "2.3.2.3",
+  "Name": "introduction_page",
+  "Content": {
+    "Content": {
+      "Animation": {
+        "Duration": 0,
+        "Speed": 1.0,
+        "Timelines": [],
+        "ctype": "TimelineActionData"
+      },
+      "AnimationList": [],
+      "ObjectData": {
+        "Tag": 26,
+        "Children": [
+          {
+            "FontSize": 24,
+            "LabelText": "OUR FAMILIES AND FRIENDS\n\rALL OUR TESTERS\n\rTHE HONG KONG POLYTECHNIC UNIVERSITY\n\rSCHOOL OF DESIGN\n\rMSC IN MULTIMEDIA & ENTERTAINMENT TECHNOLOGY \n\rSUPERVISOR: DR. WILLIAM LIANG\n\rCO-SUPERVISOR: DR. HANNA WIRMAN\n\rINDIEGOGO CONTRIBUTORS",
+            "FontResource": {
+              "Type": "Normal",
+              "Path": "fonts/Helvetica LT.ttf",
+              "Plist": ""
+            },
+            "HorizontalAlignmentType": "HT_Center",
+            "OutlineColor": {
+              "G": 0,
+              "B": 0
+            },
+            "ShadowColor": {
+              "R": 110,
+              "G": 110,
+              "B": 110
+            },
+            "ShadowOffsetX": 2.0,
+            "ShadowOffsetY": -2.0,
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -323.5,
+            "RightMargin": -323.5,
+            "TopMargin": -112.0,
+            "BottomMargin": -112.0,
+            "Tag": 7,
+            "Children": [
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/supportbutton3-21.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/supportbutton2-21.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/supportbutton1-21.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 277,
+                "Scale9Height": 71,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 319.9959,
+                  "Y": -89.2567
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.4946,
+                  "Y": -0.3985
+                },
+                "PreSize": {
+                  "X": 0.4745,
+                  "Y": 0.4152
+                },
+                "LeftMargin": 166.4959,
+                "RightMargin": 173.5041,
+                "TopMargin": 266.7567,
+                "BottomMargin": -135.7567,
+                "Tag": 12,
+                "ActionTag": 928946548,
+                "Size": {
+                  "X": 307.0,
+                  "Y": 93.0
+                },
+                "Name": "support",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/intro/logo_hagao.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "BlendFunc": {
+                  "Src": 1,
+                  "Dst": 771
+                },
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 320.0,
+                  "Y": 338.1612
+                },
+                "Scale": {
+                  "ScaleX": 0.3,
+                  "ScaleY": 0.3
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.4946,
+                  "Y": 1.5096
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 146.0,
+                "RightMargin": 153.0,
+                "TopMargin": -288.1612,
+                "BottomMargin": 164.1612,
+                "Tag": 11,
+                "ActionTag": -2104989794,
+                "Size": {
+                  "X": 348.0,
+                  "Y": 348.0
+                },
+                "Name": "logo_hagao_1",
+                "ctype": "SpriteObjectData"
+              },
+              {
+                "FontSize": 30,
+                "LabelText": "Thanks to\n",
+                "FontResource": {
+                  "Type": "Normal",
+                  "Path": "fonts/Helvetica Textbook LT Bold.ttf",
+                  "Plist": ""
+                },
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 319.9998,
+                  "Y": 242.0092
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.4946,
+                  "Y": 1.0804
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 248.9998,
+                "RightMargin": 256.0002,
+                "TopMargin": -36.0092,
+                "BottomMargin": 224.0092,
+                "Tag": 6,
+                "ActionTag": 271444334,
+                "Size": {
+                  "X": 142.0,
+                  "Y": 36.0
+                },
+                "Name": "Thanks to",
+                "ctype": "TextObjectData"
+              },
+              {
+                "FontSize": 24,
+                "LabelText": "TEAM:\n\rGIOVANNI LION\nLYNN XIE \n\rRACHEL LO \n\rRAE REN\n\rRHYS JONES\n\r",
+                "FontResource": {
+                  "Type": "Normal",
+                  "Path": "fonts/Helvetica LT.ttf",
+                  "Plist": ""
+                },
+                "HorizontalAlignmentType": "HT_Center",
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 319.9956,
+                  "Y": -284.7562
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.4946,
+                  "Y": -1.2712
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 230.9956,
+                "RightMargin": 238.0044,
+                "TopMargin": 410.7562,
+                "BottomMargin": -382.7562,
+                "Tag": 8,
+                "ActionTag": -1489603398,
+                "Size": {
+                  "X": 178.0,
+                  "Y": 196.0
+                },
+                "Name": "team",
+                "ctype": "TextObjectData"
+              },
+              {
+                "FontSize": 24,
+                "LabelText": "Made in Cocos2d-X\n\r@2015 Hagao Studio",
+                "FontResource": {
+                  "Type": "Normal",
+                  "Path": "fonts/Helvetica LT.ttf",
+                  "Plist": ""
+                },
+                "HorizontalAlignmentType": "HT_Center",
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 319.9937,
+                  "Y": -444.0081
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.4946,
+                  "Y": -1.9822
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 206.4937,
+                "RightMargin": 213.5063,
+                "TopMargin": 640.0081,
+                "BottomMargin": -472.0081,
+                "Tag": 9,
+                "ActionTag": -132705207,
+                "Size": {
+                  "X": 227.0,
+                  "Y": 56.0
+                },
+                "Name": "coco",
+                "ctype": "TextObjectData"
+              },
+              {
+                "FontSize": 36,
+                "LabelText": "Hagao Studio",
+                "FontResource": {
+                  "Type": "Normal",
+                  "Path": "fonts/Helvetica Textbook LT Bold.ttf",
+                  "Plist": ""
+                },
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 319.9981,
+                  "Y": 452.9287
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.4946,
+                  "Y": 2.022
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 201.9981,
+                "RightMargin": 209.0019,
+                "TopMargin": -250.4287,
+                "BottomMargin": 431.4287,
+                "Tag": 5,
+                "ActionTag": 842851713,
+                "Size": {
+                  "X": 236.0,
+                  "Y": 43.0
+                },
+                "Name": "hagao",
+                "ctype": "TextObjectData"
+              },
+              {
+                "FontSize": 36,
+                "LabelText": "Featherman Game by",
+                "FontResource": {
+                  "Type": "Normal",
+                  "Path": "fonts/Helvetica LT.ttf",
+                  "Plist": ""
+                },
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 319.9984,
+                  "Y": 491.7025
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.4946,
+                  "Y": 2.1951
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 145.4984,
+                "RightMargin": 152.5016,
+                "TopMargin": -288.7025,
+                "BottomMargin": 470.7025,
+                "Tag": 29,
+                "ActionTag": -2438298,
+                "Size": {
+                  "X": 349.0,
+                  "Y": 42.0
+                },
+                "Name": "feathermangame",
+                "ctype": "TextObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/retry-button3-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/retry-button2-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/retry-button-12.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 76,
+                "Scale9Height": 82,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": -0.2166,
+                  "ScaleY": 1.1944
+                },
+                "Position": {
+                  "X": -82.2783,
+                  "Y": 680.4395
+                },
+                "Scale": {
+                  "ScaleX": 0.8,
+                  "ScaleY": 0.8
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": -0.1272,
+                  "Y": 3.0377
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": -59.3213,
+                "RightMargin": 600.3213,
+                "TopMargin": -436.217,
+                "BottomMargin": 556.217,
+                "Tag": 28,
+                "ActionTag": 319132817,
+                "Size": {
+                  "X": 106.0,
+                  "Y": 104.0
+                },
+                "Name": "back",
+                "ctype": "ButtonObjectData"
+              }
+            ],
+            "ActionTag": 1758671766,
+            "Size": {
+              "X": 647.0,
+              "Y": 224.0
+            },
+            "Name": "people",
+            "ctype": "TextObjectData"
+          }
+        ],
+        "Size": {
+          "X": 0.0,
+          "Y": 0.0
+        },
+        "Name": "Node",
+        "ctype": "SingleNodeObjectData"
+      },
+      "UsedResources": [
+        "../fonts/Helvetica LT.ttf",
+        "../fonts/Helvetica Textbook LT Bold.ttf",
+        "../spritesheets/nonGameUi/nonGameUi.plist",
+        "../spritesheets/nonGameUi/nonGameUi.png"
+      ],
+      "ctype": "GameProjectData"
+    }
+  },
+  "Type": "Node"
+}

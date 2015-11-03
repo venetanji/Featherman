@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.0" orientation="orthogonal" renderorder="right-down" width="64" height="128" tilewidth="32" tileheight="32" nextobjectid="253">
- <tileset firstgid="1" name="map" tilewidth="32" tileheight="32">
-  <image source="maptiles/chapter1/chapter1_0.png" width="2048" height="2048"/>
+<map version="1.0" orientation="orthogonal" renderorder="right-down" width="64" height="128" tilewidth="32" tileheight="32" nextobjectid="262">
+ <tileset firstgid="1" name="twe" tilewidth="2048" tileheight="2048">
+  <tile id="0">
+   <image width="2048" height="2048" source="maptiles/chapter1/chapter1_0.png"/>
+  </tile>
  </tileset>
+ <layer name="map" width="64" height="128">
+  <data encoding="base64" compression="zlib">
+   eJztzjEBAAAMAiDXv/RieAgJSAAAAAAAAAAAAAAAAAAAAKDv2gEAAAAAAAAAAAAAAAAAAABg3gPBAAAC
+  </data>
+ </layer>
  <objectgroup name="areas">
   <object id="155" name="tut1" type="wetland" x="775.148" y="2905.33">
    <polygon points="0,0 87.7712,-32.5444 177.515,-24.6548 296.844,40.4339 303.748,75.9369 286.982,107.495 216.963,131.164 143.984,121.302 20.7101,64.1026 1.97239,44.3787"/>
@@ -40,9 +47,6 @@
   <object id="200" name="tut5" type="cliff" x="822.654" y="540.046">
    <polygon points="0,0 96.1098,-22.8833 171.625,-5.72082 181.922,50.3432 6.86499,51.4874"/>
   </object>
-  <object id="212" name="tut4" type="breeding" x="513.378" y="611.331">
-   <polygon points="0,0 -70.3025,-236.472 200.256,-351.513 564.55,-87.3455 534.725,23.4342"/>
-  </object>
   <object id="214" name="tut5" type="cliff" x="1668.09" y="532.595">
    <polygon points="0,0 55.3899,-19.1734 121.432,-14.9127 119.301,21.3038 106.519,46.8683 12.7823,44.738"/>
   </object>
@@ -55,8 +59,14 @@
   <object id="220" name="tut5" type="cliff" x="93.7367" y="240.733">
    <polygon points="0,0 51.1291,-23.4342 95.8671,-21.3038 127.823,-4.26076 115.04,46.8683 31.9557,48.9987 4.26076,29.8253"/>
   </object>
-  <object id="249" name="store" type="wintering" x="828.718" y="3864.51">
+  <object id="249" name="store" type="island" x="828.718" y="3864.51">
    <polygon points="0,0 19.1734,-287.601 438.858,-289.732 451.64,10.6519"/>
+  </object>
+  <object id="253" name="tut5" type="cliff" x="926.097" y="92.2145">
+   <polygon points="0,0 75.0889,-28.9817 251.614,21.0776 241.075,92.2145 32.9337,82.993"/>
+  </object>
+  <object id="261" name="tut4" type="breeding" x="420.732" y="369.919">
+   <polygon points="0,0 128.049,-178.862 599.593,-172.764 658.537,182.927 556.911,355.691 85.3659,294.715"/>
   </object>
  </objectgroup>
  <objectgroup name="stickSpawning">
@@ -95,9 +105,4 @@
   <object id="247" x="722.199" y="1207.93" width="140.605" height="115.04"/>
   <object id="248" x="176.821" y="913.933" width="164.039" height="108.649"/>
  </objectgroup>
- <layer name="map" width="64" height="128" visible="0">
-  <data encoding="base64" compression="zlib">
-   eJztwQEBAAAAgJD+r+4ICgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYgAAAAQ==
-  </data>
- </layer>
 </map>

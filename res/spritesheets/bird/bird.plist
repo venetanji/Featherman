@@ -62,7 +62,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00006.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{154,2039},{19,9}}</string>
+				<string>{{229,726},{19,9}}</string>
 				<key>offset</key>
 				<string>{-6,0}</string>
 				<key>rotated</key>
@@ -73,7 +73,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00007.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{630,2036},{22,10}}</string>
+				<string>{{207,726},{22,10}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -84,7 +84,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00008.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{606,2036},{24,11}}</string>
+				<string>{{183,726},{24,11}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -95,7 +95,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00009.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{578,2036},{28,12}}</string>
+				<string>{{155,726},{28,12}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -106,18 +106,18 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00010.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{545,1860},{30,13}}</string>
+				<string>{{324,704},{30,13}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,57}</string>
 			</dict>
 			<key>spritesheets/bird/waterframes/1landingwater_00011.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{396,1603},{34,15}}</string>
+				<string>{{323,689},{34,15}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -128,7 +128,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00012.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{317,720},{36,16}}</string>
+				<string>{{287,689},{36,16}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -139,7 +139,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00013.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{239,720},{39,17}}</string>
+				<string>{{243,709},{39,17}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -150,7 +150,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00014.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{155,720},{42,18}}</string>
+				<string>{{282,709},{42,18}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -161,7 +161,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00015.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{504,1729},{44,20}}</string>
+				<string>{{243,689},{44,20}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -172,7 +172,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00016.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{156,350},{48,20}}</string>
+				<string>{{408,119},{48,20}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -183,7 +183,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00017.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{866,1723},{50,22}}</string>
+				<string>{{358,121},{50,22}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -194,7 +194,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00018.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{760,1725},{53,22}}</string>
+				<string>{{305,122},{53,22}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -205,7 +205,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00019.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{482,344},{56,24}}</string>
+				<string>{{249,122},{56,24}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -216,7 +216,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00020.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{883,1585},{59,26}}</string>
+				<string>{{88,1449},{59,26}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -227,7 +227,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00021.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{538,342},{61,26}}</string>
+				<string>{{88,1423},{61,26}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -238,7 +238,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00022.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{782,340},{65,28}}</string>
+				<string>{{393,91},{65,28}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -249,18 +249,18 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00023.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{912,339},{67,29}}</string>
+				<string>{{317,296},{67,29}}</string>
 				<key>offset</key>
 				<string>{-5,1}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,57}</string>
 			</dict>
 			<key>spritesheets/bird/waterframes/1landingwater_00024.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{828,596},{71,30}}</string>
+				<string>{{322,91},{71,30}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -271,7 +271,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00025.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{479,1915},{73,31}}</string>
+				<string>{{249,91},{73,31}}</string>
 				<key>offset</key>
 				<string>{-5,1}</string>
 				<key>rotated</key>
@@ -282,7 +282,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00026.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{327,1915},{76,33}}</string>
+				<string>{{241,298},{76,33}}</string>
 				<key>offset</key>
 				<string>{-4,1}</string>
 				<key>rotated</key>
@@ -293,7 +293,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00027.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{90,1916},{79,33}}</string>
+				<string>{{238,334},{79,33}}</string>
 				<key>offset</key>
 				<string>{-5,1}</string>
 				<key>rotated</key>
@@ -304,7 +304,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00028.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{774,479},{82,35}}</string>
+				<string>{{156,334},{82,35}}</string>
 				<key>offset</key>
 				<string>{-4,1}</string>
 				<key>rotated</key>
@@ -315,7 +315,7 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00029.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{501,1879},{85,36}}</string>
+				<string>{{156,298},{85,36}}</string>
 				<key>offset</key>
 				<string>{-5,0}</string>
 				<key>rotated</key>
@@ -326,2009 +326,18 @@
 			<key>spritesheets/bird/waterframes/1landingwater_00030.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{428,480},{88,37}}</string>
+				<string>{{155,689},{88,37}}</string>
 				<key>offset</key>
 				<string>{-4,1}</string>
 				<key>rotated</key>
 				<false />
 				<key>sourceSize</key>
 				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00031.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{615,628},{90,39}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00032.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{427,628},{94,39}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00033.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{705,626},{96,41}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00034.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{796,250},{100,42}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00035.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1183,80},{102,43}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00036.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1004,244},{105,44}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00037.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{896,246},{108,45}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00038.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{633,667},{111,47}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00039.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{939,1858},{114,48}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00040.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{736,86},{117,49}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00041.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{586,1860},{119,50}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00042.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{495,91},{122,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00043.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{155,668},{123,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00044.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{422,823},{114,48}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00045.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{454,1407},{117,49}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00046.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{303,828},{119,50}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00047.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{88,1423},{122,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00048.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{156,298},{123,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00049.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{204,350},{48,20}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00050.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{916,1723},{50,22}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00051.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{813,1725},{53,22}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00052.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{592,1725},{56,24}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00053.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{942,1585},{59,26}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00054.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{599,342},{61,26}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00055.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{847,340},{65,28}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00056.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{979,339},{67,29}}</string>
-				<key>offset</key>
-				<string>{-5,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00057.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{899,596},{71,30}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00058.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{552,1915},{73,31}}</string>
-				<key>offset</key>
-				<string>{-5,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00059.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{349,1882},{76,33}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00060.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{169,1916},{79,33}}</string>
-				<key>offset</key>
-				<string>{-5,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00061.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{856,479},{82,35}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00062.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{625,1910},{85,36}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00063.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{516,480},{88,37}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00064.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{882,1393},{90,39}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00065.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{608,253},{94,39}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00066.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{801,626},{96,41}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00067.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{682,1400},{100,42}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00068.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1285,80},{102,43}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00069.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1096,288},{105,44}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00070.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{650,813},{108,45}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00071.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{877,292},{111,47}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00072.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{519,667},{114,48}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00073.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{543,1565},{117,49}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00074.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{400,667},{119,50}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00075.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{181,828},{122,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00076.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{249,91},{123,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00077.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{430,1603},{34,15}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00078.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{360,1603},{36,16}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00079.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{278,720},{39,17}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00080.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{197,720},{42,18}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00081.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{548,1729},{44,20}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00082.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{252,350},{48,20}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00083.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1251,1881},{50,22}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00084.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{777,1591},{53,22}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00085.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{648,1725},{56,24}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00086.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{966,1718},{59,26}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00087.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{660,342},{61,26}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00088.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{835,451},{65,28}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00089.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1084,1715},{67,29}}</string>
-				<key>offset</key>
-				<string>{-5,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00090.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1001,1578},{71,30}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00091.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1046,336},{73,31}}</string>
-				<key>offset</key>
-				<string>{-5,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00092.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{403,1915},{76,33}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00093.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{248,1916},{79,33}}</string>
-				<key>offset</key>
-				<string>{-5,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00094.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{938,479},{82,35}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00095.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{886,1909},{85,36}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00096.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{455,1565},{88,37}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00097.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{977,1539},{90,39}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00098.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{702,253},{94,39}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00099.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{897,626},{96,41}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00100.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{782,1394},{100,42}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00101.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{758,811},{102,43}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00102.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1078,84},{105,44}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00103.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{744,667},{108,45}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00104.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{967,84},{111,47}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00105.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{763,292},{114,48}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00106.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{660,1565},{117,49}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00107.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{525,292},{119,50}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00108.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{278,668},{122,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00109.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{279,296},{123,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00110.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{853,86},{114,48}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00111.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{705,1860},{117,49}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00112.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{644,292},{119,50}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00113.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{210,1423},{122,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00114.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{372,91},{123,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00115.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{456,1729},{48,20}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00116.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1251,1903},{50,22}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00117.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{830,1591},{53,22}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00118.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{704,1725},{56,24}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00119.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1025,1718},{59,26}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00120.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{721,342},{61,26}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00121.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{900,451},{65,28}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00122.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1151,1715},{67,29}}</string>
-				<key>offset</key>
-				<string>{-5,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00123.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1239,1851},{71,30}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00124.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{970,592},{73,31}}</string>
-				<key>offset</key>
-				<string>{-5,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00125.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{425,1882},{76,33}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00126.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{270,1882},{79,33}}</string>
-				<key>offset</key>
-				<string>{-5,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00127.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1020,479},{82,35}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00128.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{604,479},{85,36}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00129.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{710,1909},{88,37}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00130.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1149,1851},{90,39}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00131.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{971,1906},{94,39}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00132.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1053,1851},{96,41}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00133.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{777,1549},{100,42}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00134.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{852,667},{102,43}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00135.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1109,238},{105,44}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00136.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{988,291},{108,45}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00137.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{571,1400},{111,47}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00138.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{536,817},{114,48}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00139.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{822,1860},{117,49}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00140.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{617,90},{119,50}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00141.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{332,1421},{122,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00142.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{402,292},{123,52}}</string>
-				<key>offset</key>
-				<string>{-3,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00143.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1119,332},{82,35}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00144.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{689,479},{85,36}}</string>
-				<key>offset</key>
-				<string>{-5,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00145.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{798,1909},{88,37}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00146.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1161,1890},{90,39}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00147.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{521,628},{94,39}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00148.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1065,1892},{96,41}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/waterframes/1landingwater_00149.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{877,1543},{100,42}}</string>
-				<key>offset</key>
-				<string>{-4,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{128,57}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00000.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{270,1622},{95,130}}</string>
-				<key>offset</key>
-				<string>{0,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00001.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{455,1749},{90,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00002.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{384,1323},{84,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00003.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1086,0},{80,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00004.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{972,1343},{75,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00005.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{958,514},{78,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00006.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1216,0},{80,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00007.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{514,1318},{82,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00008.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{696,0},{86,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00009.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{708,1946},{88,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00010.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{364,1752},{91,130}}</string>
-				<key>offset</key>
-				<string>{0,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00011.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{270,1752},{94,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00012.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{448,1948},{92,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00013.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{578,1946},{90,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00014.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{826,0},{86,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00015.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{956,0},{84,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00016.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{828,514},{82,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00017.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1346,0},{80,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00018.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1201,282},{77,130}}</string>
-				<key>offset</key>
-				<string>{0,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00019.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1072,1525},{74,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00020.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{993,623},{78,130}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00021.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{835,368},{83,130}}</string>
-				<key>offset</key>
-				<string>{0,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00022.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{330,736},{87,130}}</string>
-				<key>offset</key>
-				<string>{0,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00023.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{365,1619},{91,130}}</string>
-				<key>offset</key>
-				<string>{0,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/birdflying__00024.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{360,1473},{95,130}}</string>
-				<key>offset</key>
-				<string>{0,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{97,130}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00000.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{456,1618},{104,111}}</string>
-				<key>offset</key>
-				<string>{-8,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00001.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{545,1749},{104,111}}</string>
-				<key>offset</key>
-				<string>{-8,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00002.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{268,880},{104,111}}</string>
-				<key>offset</key>
-				<string>{-8,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00003.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{427,517},{104,111}}</string>
-				<key>offset</key>
-				<string>{-8,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00004.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{268,1101},{103,111}}</string>
-				<key>offset</key>
-				<string>{-8,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00005.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{268,1212},{103,111}}</string>
-				<key>offset</key>
-				<string>{-8,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00006.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{371,1101},{103,111}}</string>
-				<key>offset</key>
-				<string>{-8,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00007.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{371,1212},{103,111}}</string>
-				<key>offset</key>
-				<string>{-8,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00008.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{560,1614},{102,111}}</string>
-				<key>offset</key>
-				<string>{-7,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00009.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{662,1614},{102,111}}</string>
-				<key>offset</key>
-				<string>{-7,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00010.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{649,1749},{102,111}}</string>
-				<key>offset</key>
-				<string>{-7,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00011.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{838,1946},{102,111}}</string>
-				<key>offset</key>
-				<string>{-7,-1}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00012.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{949,1945},{101,111}}</string>
-				<key>offset</key>
-				<string>{-7,-1}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00013.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{764,1614},{101,111}}</string>
-				<key>offset</key>
-				<string>{-7,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00014.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{853,1747},{101,111}}</string>
-				<key>offset</key>
-				<string>{-7,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00015.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1060,1945},{101,111}}</string>
-				<key>offset</key>
-				<string>{-7,-1}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00016.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{372,878},{100,111}}</string>
-				<key>offset</key>
-				<string>{-6,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00017.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{460,717},{100,111}}</string>
-				<key>offset</key>
-				<string>{-6,-1}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00018.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{531,517},{100,111}}</string>
-				<key>offset</key>
-				<string>{-6,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00019.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{636,368},{100,111}}</string>
-				<key>offset</key>
-				<string>{-6,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00020.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{816,135},{99,111}}</string>
-				<key>offset</key>
-				<string>{-6,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00021.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{631,515},{99,111}}</string>
-				<key>offset</key>
-				<string>{-6,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00022.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{736,368},{99,111}}</string>
-				<key>offset</key>
-				<string>{-6,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00023.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{372,989},{99,111}}</string>
-				<key>offset</key>
-				<string>{-6,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00024.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{472,871},{98,111}}</string>
-				<key>offset</key>
-				<string>{-5,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00025.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{571,715},{98,111}}</string>
-				<key>offset</key>
-				<string>{-5,-1}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00026.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{915,134},{98,110}}</string>
-				<key>offset</key>
-				<string>{-5,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00027.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{730,515},{98,111}}</string>
-				<key>offset</key>
-				<string>{-5,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00028.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{474,1100},{97,111}}</string>
-				<key>offset</key>
-				<string>{-5,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00029.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{663,1447},{97,110}}</string>
-				<key>offset</key>
-				<string>{-5,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00030.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{570,865},{97,110}}</string>
-				<key>offset</key>
-				<string>{-5,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00031.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{682,714},{97,110}}</string>
-				<key>offset</key>
-				<string>{-5,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00032.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{792,712},{96,110}}</string>
-				<key>offset</key>
-				<string>{-4,-2}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00033.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1061,367},{96,110}}</string>
-				<key>offset</key>
-				<string>{-4,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00034.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{571,1082},{96,110}}</string>
-				<key>offset</key>
-				<string>{-4,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00035.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{574,1192},{96,110}}</string>
-				<key>offset</key>
-				<string>{-4,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00036.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{865,1613},{95,110}}</string>
-				<key>offset</key>
-				<string>{-4,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00037.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1635,1357},{95,73}}</string>
+				<string>{{1074,1711},{95,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -2339,7 +348,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00038.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1639,1452},{95,73}}</string>
+				<string>{{1114,1806},{95,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -2350,7 +359,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00039.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1662,1547},{95,73}}</string>
+				<string>{{1062,1320},{95,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -2361,7 +370,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00040.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1553,953},{94,73}}</string>
+				<string>{{886,488},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2372,7 +381,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00041.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1481,751},{94,73}}</string>
+				<string>{{905,582},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2383,7 +392,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00042.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1487,508},{94,73}}</string>
+				<string>{{959,488},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2394,7 +403,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00043.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1543,396},{94,73}}</string>
+				<string>{{916,676},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2405,7 +414,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00044.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1701,661},{93,73}}</string>
+				<string>{{989,860},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2416,18 +425,18 @@
 			<key>spritesheets/bird/birdframes/landingbird_00045.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1731,567},{93,73}}</string>
+				<string>{{989,953},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00046.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1781,459},{93,73}}</string>
+				<string>{{1062,860},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2438,7 +447,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00047.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1837,365},{93,73}}</string>
+				<string>{{990,1026},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2449,7 +458,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00048.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1906,258},{93,73}}</string>
+				<string>{{1054,1119},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2460,18 +469,18 @@
 			<key>spritesheets/bird/birdframes/landingbird_00049.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1633,477},{92,74}}</string>
+				<string>{{975,0},{92,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00050.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1689,383},{92,74}}</string>
+				<string>{{1045,182},{92,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2482,7 +491,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00051.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1758,275},{92,74}}</string>
+				<string>{{1106,274},{92,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2493,7 +502,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00052.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1761,181},{92,74}}</string>
+				<string>{{1046,74},{92,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2504,7 +513,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00053.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1708,1253},{91,74}}</string>
+				<string>{{1260,1770},{91,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2515,7 +524,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00054.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1770,1160},{91,74}}</string>
+				<string>{{1284,1861},{91,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2526,7 +535,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00055.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1708,1344},{91,74}}</string>
+				<string>{{1284,1952},{91,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2537,18 +546,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00056.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1762,74},{92,74}}</string>
-				<key>offset</key>
-				<string>{-1,-14}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00057.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1765,0},{92,74}}</string>
+				<string>{{1067,0},{92,74}}</string>
 				<key>offset</key>
 				<string>{-1,-14}</string>
 				<key>rotated</key>
@@ -2556,10 +554,21 @@
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
+			<key>spritesheets/bird/birdframes/landingbird_00057.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{1119,166},{92,74}}</string>
+				<key>offset</key>
+				<string>{-1,-14}</string>
+				<key>rotated</key>
+				<true />
+				<key>sourceSize</key>
+				<string>{120,120}</string>
+			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00058.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1554,790},{92,74}}</string>
+				<string>{{1120,74},{92,74}}</string>
 				<key>offset</key>
 				<string>{-1,-14}</string>
 				<key>rotated</key>
@@ -2570,18 +579,18 @@
 			<key>spritesheets/bird/birdframes/landingbird_00059.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1627,678},{92,74}}</string>
+				<string>{{1159,0},{92,74}}</string>
 				<key>offset</key>
 				<string>{-1,-14}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00060.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1657,569},{92,74}}</string>
+				<string>{{989,676},{92,74}}</string>
 				<key>offset</key>
 				<string>{-1,-14}</string>
 				<key>rotated</key>
@@ -2592,7 +601,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00061.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1707,475},{92,74}}</string>
+				<string>{{1051,563},{92,74}}</string>
 				<key>offset</key>
 				<string>{-1,-14}</string>
 				<key>rotated</key>
@@ -2603,7 +612,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00062.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1763,367},{92,74}}</string>
+				<string>{{1105,456},{92,74}}</string>
 				<key>offset</key>
 				<string>{-1,-14}</string>
 				<key>rotated</key>
@@ -2614,18 +623,18 @@
 			<key>spritesheets/bird/birdframes/landingbird_00063.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1832,273},{92,74}}</string>
+				<string>{{1148,366},{92,74}}</string>
 				<key>offset</key>
 				<string>{-1,-14}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00064.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1407,767},{93,74}}</string>
+				<string>{{1210,1890},{93,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2636,7 +645,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00065.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1437,658},{93,74}}</string>
+				<string>{{886,302},{93,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2647,7 +656,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00066.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1480,860},{93,74}}</string>
+				<string>{{886,395},{93,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2658,7 +667,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00067.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1835,166},{92,74}}</string>
+				<string>{{1180,258},{92,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2669,7 +678,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00068.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1836,74},{92,74}}</string>
+				<string>{{1193,166},{92,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2680,18 +689,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00069.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1857,0},{92,74}}</string>
-				<key>offset</key>
-				<string>{-2,-14}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00070.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1626,882},{92,74}}</string>
+				<string>{{1194,74},{92,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2699,10 +697,21 @@
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
+			<key>spritesheets/bird/birdframes/landingbird_00070.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{1251,0},{92,74}}</string>
+				<key>offset</key>
+				<string>{-2,-14}</string>
+				<key>rotated</key>
+				<false />
+				<key>sourceSize</key>
+				<string>{120,120}</string>
+			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00071.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1628,770},{92,74}}</string>
+				<string>{{989,768},{92,74}}</string>
 				<key>offset</key>
 				<string>{-2,-14}</string>
 				<key>rotated</key>
@@ -2713,7 +722,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00072.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1712,1435},{92,73}}</string>
+				<string>{{1218,1398},{92,73}}</string>
 				<key>offset</key>
 				<string>{-2,-13}</string>
 				<key>rotated</key>
@@ -2724,7 +733,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00073.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1735,1527},{92,73}}</string>
+				<string>{{1281,1305},{92,73}}</string>
 				<key>offset</key>
 				<string>{-2,-13}</string>
 				<key>rotated</key>
@@ -2735,7 +744,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00074.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1738,1619},{92,73}}</string>
+				<string>{{1218,1490},{92,73}}</string>
 				<key>offset</key>
 				<string>{-2,-13}</string>
 				<key>rotated</key>
@@ -2746,7 +755,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00075.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1804,1711},{92,73}}</string>
+				<string>{{1259,1582},{92,73}}</string>
 				<key>offset</key>
 				<string>{-2,-13}</string>
 				<key>rotated</key>
@@ -2757,29 +766,29 @@
 			<key>spritesheets/bird/birdframes/landingbird_00076.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1854,1803},{92,73}}</string>
+				<string>{{1293,1674},{92,73}}</string>
 				<key>offset</key>
 				<string>{-2,-13}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00077.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1909,166},{93,73}}</string>
+				<string>{{1063,1026},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00078.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1910,74},{93,73}}</string>
+				<string>{{1082,953},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2790,18 +799,18 @@
 			<key>spritesheets/bird/birdframes/landingbird_00079.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1949,0},{93,73}}</string>
+				<string>{{1121,1212},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00080.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1626,974},{93,73}}</string>
+				<string>{{1127,1119},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2812,7 +821,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00081.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1626,1067},{93,73}}</string>
+				<string>{{1136,1026},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2823,7 +832,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00082.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1697,1160},{93,73}}</string>
+				<string>{{1135,1305},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2834,7 +843,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00083.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1699,974},{93,73}}</string>
+				<string>{{1194,1212},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2845,7 +854,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00084.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1699,1067},{93,73}}</string>
+				<string>{{1200,1119},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2856,7 +865,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00085.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1700,862},{93,73}}</string>
+				<string>{{1145,1398},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2867,7 +876,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00086.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1702,754},{93,73}}</string>
+				<string>{{1208,1305},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2878,7 +887,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00087.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1774,660},{93,73}}</string>
+				<string>{{1267,1212},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2889,7 +898,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00088.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1804,552},{93,73}}</string>
+				<string>{{1145,1491},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2900,7 +909,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00089.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1854,458},{93,73}}</string>
+				<string>{{1186,1584},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2911,7 +920,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00090.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1910,351},{93,73}}</string>
+				<string>{{1220,1677},{93,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2922,7 +931,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00091.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1612,289},{94,73}}</string>
+				<string>{{978,582},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2933,7 +942,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00092.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1511,602},{94,73}}</string>
+				<string>{{960,302},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2944,18 +953,18 @@
 			<key>spritesheets/bird/birdframes/landingbird_00093.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1560,490},{94,73}}</string>
+				<string>{{960,396},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00094.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1616,383},{94,73}}</string>
+				<string>{{1032,469},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2966,7 +975,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00095.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1685,289},{94,73}}</string>
+				<string>{{972,195},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2977,7 +986,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00096.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1688,181},{94,73}}</string>
+				<string>{{1033,289},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -2988,18 +997,18 @@
 			<key>spritesheets/bird/birdframes/landingbird_00097.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1554,696},{94,73}}</string>
+				<string>{{1054,383},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00098.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1584,584},{94,73}}</string>
+				<string>{{973,88},{94,73}}</string>
 				<key>offset</key>
 				<string>{-3,-13}</string>
 				<key>rotated</key>
@@ -3010,7 +1019,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00099.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1657,1759},{94,74}}</string>
+				<string>{{1040,1811},{94,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3021,7 +1030,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00100.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1479,981},{94,74}}</string>
+				<string>{{1063,1905},{94,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3032,7 +1041,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00101.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1552,1075},{94,74}}</string>
+				<string>{{998,1449},{94,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3043,7 +1052,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00102.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1623,1169},{94,74}}</string>
+				<string>{{998,1543},{94,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3054,62 +1063,62 @@
 			<key>spritesheets/bird/birdframes/landingbird_00103.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1634,1263},{94,74}}</string>
+				<string>{{1019,1637},{94,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00104.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1560,1280},{95,74}}</string>
+				<string>{{924,1641},{95,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00105.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1401,1221},{96,74}}</string>
+				<string>{{365,1256},{96,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00106.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1412,1317},{96,74}}</string>
+				<string>{{461,1256},{96,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00107.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1404,1114},{96,74}}</string>
+				<string>{{557,1256},{96,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landingbird_00108.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1475,1210},{96,74}}</string>
+				<string>{{832,1161},{96,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3120,7 +1129,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00109.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1102,1340},{96,75}}</string>
+				<string>{{360,1783},{96,75}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3131,7 +1140,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00110.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1202,1522},{96,75}}</string>
+				<string>{{456,1783},{96,75}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3142,7 +1151,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00111.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1123,621},{96,75}}</string>
+				<string>{{391,1965},{96,75}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3153,7 +1162,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00112.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1476,0},{96,75}}</string>
+				<string>{{487,1965},{96,75}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3164,7 +1173,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00113.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1572,0},{96,75}}</string>
+				<string>{{583,1965},{96,75}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3175,7 +1184,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00114.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1414,1413},{96,74}}</string>
+				<string>{{899,1257},{96,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3186,7 +1195,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00115.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1486,1306},{96,74}}</string>
+				<string>{{906,1161},{96,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3197,7 +1206,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00116.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1488,1402},{96,74}}</string>
+				<string>{{914,1353},{96,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3208,7 +1217,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00117.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1492,1498},{96,74}}</string>
+				<string>{{973,1257},{96,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3219,7 +1228,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00118.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1515,1594},{96,74}}</string>
+				<string>{{915,840},{96,74}}</string>
 				<key>offset</key>
 				<string>{-3,-14}</string>
 				<key>rotated</key>
@@ -3230,7 +1239,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00119.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1668,0},{97,74}}</string>
+				<string>{{552,1783},{97,74}}</string>
 				<key>offset</key>
 				<string>{-4,-14}</string>
 				<key>rotated</key>
@@ -3241,7 +1250,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00120.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1298,1522},{97,74}}</string>
+				<string>{{679,1964},{97,74}}</string>
 				<key>offset</key>
 				<string>{-4,-14}</string>
 				<key>rotated</key>
@@ -3252,7 +1261,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00121.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1395,1522},{97,74}}</string>
+				<string>{{268,1256},{97,74}}</string>
 				<key>offset</key>
 				<string>{-4,-14}</string>
 				<key>rotated</key>
@@ -3263,7 +1272,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00122.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1518,1690},{96,74}}</string>
+				<string>{{915,936},{96,74}}</string>
 				<key>offset</key>
 				<string>{-4,-14}</string>
 				<key>rotated</key>
@@ -3274,7 +1283,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00123.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1583,1786},{96,74}}</string>
+				<string>{{916,1032},{96,74}}</string>
 				<key>offset</key>
 				<string>{-4,-14}</string>
 				<key>rotated</key>
@@ -3285,7 +1294,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00124.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1634,1882},{96,74}}</string>
+				<string>{{980,1128},{96,74}}</string>
 				<key>offset</key>
 				<string>{-4,-14}</string>
 				<key>rotated</key>
@@ -3296,7 +1305,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00125.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1405,992},{96,74}}</string>
+				<string>{{924,1449},{96,74}}</string>
 				<key>offset</key>
 				<string>{-4,-14}</string>
 				<key>rotated</key>
@@ -3307,7 +1316,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00126.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1406,885},{96,74}}</string>
+				<string>{{988,1353},{96,74}}</string>
 				<key>offset</key>
 				<string>{-4,-14}</string>
 				<key>rotated</key>
@@ -3318,7 +1327,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00127.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1478,1088},{96,74}}</string>
+				<string>{{1047,1224},{96,74}}</string>
 				<key>offset</key>
 				<string>{-4,-14}</string>
 				<key>rotated</key>
@@ -3329,7 +1338,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00128.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1549,1184},{96,74}}</string>
+				<string>{{924,1545},{96,74}}</string>
 				<key>offset</key>
 				<string>{-4,-14}</string>
 				<key>rotated</key>
@@ -3340,7 +1349,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00129.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1562,1375},{96,73}}</string>
+				<string>{{928,1715},{96,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -3351,7 +1360,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00130.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1566,1471},{96,73}}</string>
+				<string>{{967,1811},{96,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -3362,7 +1371,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00131.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1589,1567},{96,73}}</string>
+				<string>{{1001,1715},{96,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -3373,7 +1382,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00132.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1592,1663},{96,73}}</string>
+				<string>{{990,1907},{96,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -3384,7 +1393,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00133.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1665,1642},{95,73}}</string>
+				<string>{{1137,1901},{95,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -3395,7 +1404,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00134.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1708,1853},{95,73}}</string>
+				<string>{{1072,1415},{95,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -3406,7 +1415,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00135.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1708,1948},{95,73}}</string>
+				<string>{{1072,1510},{95,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -3417,7 +1426,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00136.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1731,1737},{95,73}}</string>
+				<string>{{1113,1605},{95,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -3428,7 +1437,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00137.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1781,1832},{95,73}}</string>
+				<string>{{1147,1700},{95,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -3439,7 +1448,7 @@
 			<key>spritesheets/bird/birdframes/landingbird_00138.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1781,1927},{95,73}}</string>
+				<string>{{1187,1795},{95,73}}</string>
 				<key>offset</key>
 				<string>{-4,-13}</string>
 				<key>rotated</key>
@@ -3447,131 +1456,10 @@
 				<key>sourceSize</key>
 				<string>{120,120}</string>
 			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00139.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1318,1221},{95,83}}</string>
-				<key>offset</key>
-				<string>{-4,-18}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00140.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{965,368},{96,111}}</string>
-				<key>offset</key>
-				<string>{-4,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00141.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{471,989},{99,111}}</string>
-				<key>offset</key>
-				<string>{-6,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00142.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{751,1749},{102,111}}</string>
-				<key>offset</key>
-				<string>{-7,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00143.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{608,143},{104,110}}</string>
-				<key>offset</key>
-				<string>{-8,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00144.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{455,1456},{104,109}}</string>
-				<key>offset</key>
-				<string>{-8,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00145.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{559,1456},{104,109}}</string>
-				<key>offset</key>
-				<string>{-8,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00146.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{712,140},{104,110}}</string>
-				<key>offset</key>
-				<string>{-8,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00147.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{268,991},{104,110}}</string>
-				<key>offset</key>
-				<string>{-8,-2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00148.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{428,369},{104,111}}</string>
-				<key>offset</key>
-				<string>{-8,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
-			<key>spritesheets/bird/birdframes/landingbird_00149.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{532,368},{104,111}}</string>
-				<key>offset</key>
-				<string>{-8,-1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{120,120}</string>
-			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00000.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1013,131},{99,107}}</string>
+				<string>{{360,1676},{99,107}}</string>
 				<key>offset</key>
 				<string>{-2,4}</string>
 				<key>rotated</key>
@@ -3582,7 +1470,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00001.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1112,128},{99,107}}</string>
+				<string>{{391,1858},{99,107}}</string>
 				<key>offset</key>
 				<string>{-2,4}</string>
 				<key>rotated</key>
@@ -3593,7 +1481,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00002.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1211,123},{99,107}}</string>
+				<string>{{490,1858},{99,107}}</string>
 				<key>offset</key>
 				<string>{-2,4}</string>
 				<key>rotated</key>
@@ -3604,18 +1492,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00003.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{644,1302},{98,107}}</string>
+				<string>{{268,828},{98,107}}</string>
 				<key>offset</key>
 				<string>{-1,4}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00004.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{667,1082},{98,107}}</string>
+				<string>{{427,512},{98,107}}</string>
 				<key>offset</key>
 				<string>{-1,4}</string>
 				<key>rotated</key>
@@ -3626,7 +1514,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00005.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{670,1189},{98,107}}</string>
+				<string>{{427,619},{98,107}}</string>
 				<key>offset</key>
 				<string>{-1,4}</string>
 				<key>rotated</key>
@@ -3637,7 +1525,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00006.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{954,1745},{97,107}}</string>
+				<string>{{428,353},{97,107}}</string>
 				<key>offset</key>
 				<string>{-1,4}</string>
 				<key>rotated</key>
@@ -3648,7 +1536,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00007.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{858,1436},{97,107}}</string>
+				<string>{{268,935},{97,107}}</string>
 				<key>offset</key>
 				<string>{-1,4}</string>
 				<key>rotated</key>
@@ -3659,7 +1547,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00008.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{960,1611},{97,107}}</string>
+				<string>{{268,1042},{97,107}}</string>
 				<key>offset</key>
 				<string>{-1,4}</string>
 				<key>rotated</key>
@@ -3670,18 +1558,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00009.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{768,1179},{96,107}}</string>
+				<string>{{437,726},{96,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00010.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{858,1286},{96,107}}</string>
+				<string>{{365,1042},{96,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -3692,7 +1580,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00011.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1267,1925},{95,107}}</string>
+				<string>{{462,935},{95,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -3703,7 +1591,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00012.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{766,854},{95,107}}</string>
+				<string>{{463,822},{95,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -3714,7 +1602,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00013.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{766,961},{95,107}}</string>
+				<string>{{461,1149},{95,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -3725,18 +1613,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00014.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{862,1022},{94,107}}</string>
+				<string>{{330,734},{94,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00015.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{864,1129},{94,107}}</string>
+				<string>{{649,1743},{94,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -3747,7 +1635,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00016.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1310,1813},{93,107}}</string>
+				<string>{{557,929},{93,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -3758,7 +1646,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00017.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1362,1920},{93,107}}</string>
+				<string>{{557,1036},{93,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -3769,7 +1657,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00018.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{956,805},{93,107}}</string>
+				<string>{{525,353},{93,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -3780,62 +1668,62 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00019.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1247,1597},{92,107}}</string>
+				<string>{{384,1330},{92,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00020.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1338,1704},{92,107}}</string>
+				<string>{{491,1330},{92,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00021.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1403,1811},{92,107}}</string>
+				<string>{{598,1330},{92,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00022.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1331,230},{91,107}}</string>
+				<string>{{776,1957},{91,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00023.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1405,80},{91,107}}</string>
+				<string>{{547,0},{91,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00024.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1219,581},{91,107}}</string>
+				<string>{{736,1408},{91,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
@@ -3846,7 +1734,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00025.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1049,1008},{90,107}}</string>
+				<string>{{618,305},{90,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -3857,7 +1745,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00026.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1051,1115},{90,107}}</string>
+				<string>{{619,91},{90,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -3868,18 +1756,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00027.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1139,1008},{90,107}}</string>
+				<string>{{654,0},{90,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00028.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1513,182},{89,107}}</string>
+				<string>{{708,412},{89,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -3890,7 +1778,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00029.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1587,75},{89,107}}</string>
+				<string>{{708,519},{89,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -3901,7 +1789,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00030.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1238,1415},{88,107}}</string>
+				<string>{{709,90},{88,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -3912,18 +1800,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00031.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1339,1596},{88,107}}</string>
+				<string>{{761,0},{88,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00032.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1230,1115},{88,107}}</string>
+				<string>{{709,197},{88,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -3934,7 +1822,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00033.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1547,1917},{87,107}}</string>
+				<string>{{885,195},{87,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -3945,7 +1833,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00034.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1318,1007},{87,107}}</string>
+				<string>{{742,840},{87,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -3956,7 +1844,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00035.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1319,885},{87,107}}</string>
+				<string>{{742,947},{87,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -3967,29 +1855,29 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00036.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1198,1329},{86,107}}</string>
+				<string>{{838,1589},{86,107}}</string>
 				<key>offset</key>
 				<string>{5,4}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00037.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1305,1329},{86,107}}</string>
+				<string>{{829,840},{86,107}}</string>
 				<key>offset</key>
 				<string>{5,4}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00038.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1602,182},{86,107}}</string>
+				<string>{{830,733},{86,107}}</string>
 				<key>offset</key>
 				<string>{5,4}</string>
 				<key>rotated</key>
@@ -4000,7 +1888,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00039.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1676,74},{86,107}}</string>
+				<string>{{829,947},{86,107}}</string>
 				<key>offset</key>
 				<string>{5,4}</string>
 				<key>rotated</key>
@@ -4011,7 +1899,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00040.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1318,1114},{86,107}}</string>
+				<string>{{830,1054},{86,107}}</string>
 				<key>offset</key>
 				<string>{5,4}</string>
 				<key>rotated</key>
@@ -4022,7 +1910,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00041.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1320,778},{87,107}}</string>
+				<string>{{743,1054},{87,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -4033,18 +1921,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00042.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1330,680},{87,107}}</string>
+				<string>{{745,1161},{87,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00043.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1400,551},{87,107}}</string>
+				<string>{{812,1268},{87,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -4055,7 +1943,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00044.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1456,401},{87,107}}</string>
+				<string>{{827,1375},{87,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -4066,7 +1954,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00045.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1525,289},{87,107}}</string>
+				<string>{{837,1482},{87,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -4077,7 +1965,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00046.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1230,1222},{88,107}}</string>
+				<string>{{797,88},{88,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -4088,18 +1976,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00047.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1326,1415},{88,107}}</string>
+				<string>{{868,0},{88,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00048.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1427,1596},{88,107}}</string>
+				<string>{{797,195},{88,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -4110,7 +1998,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00049.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1430,1703},{88,107}}</string>
+				<string>{{798,302},{88,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -4121,7 +2009,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00050.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1495,1810},{88,107}}</string>
+				<string>{{885,88},{88,107}}</string>
 				<key>offset</key>
 				<string>{4,4}</string>
 				<key>rotated</key>
@@ -4132,7 +2020,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00051.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1141,1115},{89,107}}</string>
+				<string>{{727,626},{89,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -4143,7 +2031,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00052.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1229,1008},{89,107}}</string>
+				<string>{{741,733},{89,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -4154,7 +2042,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00053.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1230,900},{89,107}}</string>
+				<string>{{797,412},{89,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -4165,7 +2053,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00054.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1231,778},{89,107}}</string>
+				<string>{{797,519},{89,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -4176,7 +2064,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00055.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1141,1222},{89,107}}</string>
+				<string>{{816,626},{89,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -4187,7 +2075,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00056.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1140,901},{90,107}}</string>
+				<string>{{619,198},{90,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -4198,7 +2086,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00057.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1141,793},{90,107}}</string>
+				<string>{{618,412},{90,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -4209,18 +2097,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00058.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1223,688},{90,107}}</string>
+				<string>{{618,519},{90,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00059.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1310,573},{90,107}}</string>
+				<string>{{637,626},{90,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -4231,7 +2119,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00060.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1366,444},{90,107}}</string>
+				<string>{{651,733},{90,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -4242,7 +2130,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00061.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1435,294},{90,107}}</string>
+				<string>{{708,305},{90,107}}</string>
 				<key>offset</key>
 				<string>{3,4}</string>
 				<key>rotated</key>
@@ -4253,7 +2141,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00062.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1275,466},{91,107}}</string>
+				<string>{{746,1515},{91,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
@@ -4264,7 +2152,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00063.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1344,337},{91,107}}</string>
+				<string>{{747,1622},{91,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
@@ -4275,7 +2163,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00064.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1422,187},{91,107}}</string>
+				<string>{{837,1729},{91,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
@@ -4286,7 +2174,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00065.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1496,75},{91,107}}</string>
+				<string>{{876,1836},{91,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
@@ -4297,18 +2185,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00066.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1049,901},{91,107}}</string>
+				<string>{{883,1943},{91,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00067.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1455,1918},{92,107}}</string>
+				<string>{{650,888},{92,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
@@ -4319,7 +2207,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00068.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1049,794},{92,107}}</string>
+				<string>{{650,995},{92,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
@@ -4330,18 +2218,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00069.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1116,701},{92,107}}</string>
+				<string>{{651,1102},{92,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00070.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1183,474},{92,107}}</string>
+				<string>{{653,1209},{92,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
@@ -4352,29 +2240,29 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00071.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1252,359},{92,107}}</string>
+				<string>{{705,1316},{92,107}}</string>
 				<key>offset</key>
 				<string>{2,4}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00072.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1009,701},{93,107}}</string>
+				<string>{{526,91},{93,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00073.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{956,912},{93,107}}</string>
+				<string>{{526,198},{93,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -4385,7 +2273,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00074.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{956,1019},{93,107}}</string>
+				<string>{{525,460},{93,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -4396,7 +2284,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00075.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{958,1126},{93,107}}</string>
+				<string>{{525,567},{93,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -4407,7 +2295,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00076.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1048,1233},{93,107}}</string>
+				<string>{{544,674},{93,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -4418,7 +2306,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00077.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1145,1415},{93,107}}</string>
+				<string>{{558,781},{93,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -4429,7 +2317,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00078.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{954,1236},{94,107}}</string>
+				<string>{{653,1636},{94,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -4440,7 +2328,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00079.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1051,1418},{94,107}}</string>
+				<string>{{688,1850},{94,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -4451,7 +2339,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00080.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1153,1599},{94,107}}</string>
+				<string>{{743,1743},{94,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -4462,7 +2350,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00081.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1244,1706},{94,107}}</string>
+				<string>{{782,1850},{94,107}}</string>
 				<key>offset</key>
 				<string>{1,4}</string>
 				<key>rotated</key>
@@ -4473,7 +2361,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00082.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{861,808},{95,107}}</string>
+				<string>{{556,1149},{95,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -4484,18 +2372,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00083.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{902,710},{95,107}}</string>
+				<string>{{546,1422},{95,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00084.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1088,514},{95,107}}</string>
+				<string>{{556,1529},{95,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -4506,7 +2394,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00085.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1157,367},{95,107}}</string>
+				<string>{{641,1422},{95,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -4517,7 +2405,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00086.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1310,123},{95,107}}</string>
+				<string>{{558,1636},{95,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -4528,7 +2416,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00087.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{861,915},{95,107}}</string>
+				<string>{{651,1529},{95,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -4539,7 +2427,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00088.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{955,1432},{96,107}}</string>
+				<string>{{365,1149},{96,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -4550,7 +2438,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00089.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1057,1608},{96,107}}</string>
+				<string>{{450,1422},{96,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -4561,7 +2449,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00090.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1148,1744},{96,107}}</string>
+				<string>{{460,1529},{96,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -4572,7 +2460,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00091.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1171,1929},{96,107}}</string>
+				<string>{{461,1042},{96,107}}</string>
 				<key>offset</key>
 				<string>{0,4}</string>
 				<key>rotated</key>
@@ -4583,7 +2471,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00092.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1051,1744},{97,107}}</string>
+				<string>{{268,1149},{97,107}}</string>
 				<key>offset</key>
 				<string>{-1,4}</string>
 				<key>rotated</key>
@@ -4594,7 +2482,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00093.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{669,965},{97,107}}</string>
+				<string>{{365,935},{97,107}}</string>
 				<key>offset</key>
 				<string>{-1,4}</string>
 				<key>rotated</key>
@@ -4605,7 +2493,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00094.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{765,1072},{97,107}}</string>
+				<string>{{366,828},{97,107}}</string>
 				<key>offset</key>
 				<string>{-1,4}</string>
 				<key>rotated</key>
@@ -4616,18 +2504,18 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00095.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{751,1296},{98,107}}</string>
+				<string>{{428,139},{98,107}}</string>
 				<key>offset</key>
 				<string>{-1,4}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/landinggeneral__00096.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{760,1442},{98,107}}</string>
+				<string>{{428,246},{98,107}}</string>
 				<key>offset</key>
 				<string>{-1,4}</string>
 				<key>rotated</key>
@@ -4638,7 +2526,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00097.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{570,975},{99,107}}</string>
+				<string>{{459,1676},{99,107}}</string>
 				<key>offset</key>
 				<string>{-2,4}</string>
 				<key>rotated</key>
@@ -4649,7 +2537,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00098.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{667,858},{99,107}}</string>
+				<string>{{589,1857},{99,107}}</string>
 				<key>offset</key>
 				<string>{-2,4}</string>
 				<key>rotated</key>
@@ -4660,7 +2548,7 @@
 			<key>spritesheets/bird/birdframes/landinggeneral__00099.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{474,1211},{100,107}}</string>
+				<string>{{360,1569},{100,107}}</string>
 				<key>offset</key>
 				<string>{-2,4}</string>
 				<key>rotated</key>
@@ -4671,7 +2559,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00083.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1854,1876},{87,74}}</string>
+				<string>{{1334,1766},{87,74}}</string>
 				<key>offset</key>
 				<string>{0,-11}</string>
 				<key>rotated</key>
@@ -4682,7 +2570,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00102.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1854,1963},{84,75}}</string>
+				<string>{{1358,1853},{84,75}}</string>
 				<key>offset</key>
 				<string>{1,-10}</string>
 				<key>rotated</key>
@@ -4693,7 +2581,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00117.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1877,1656},{82,75}}</string>
+				<string>{{1434,1883},{82,75}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4704,18 +2592,18 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00118.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1946,1738},{82,75}}</string>
+				<string>{{1434,1965},{82,75}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/birds hatch _00119.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1772,955},{82,75}}</string>
+				<string>{{1063,655},{82,75}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4726,7 +2614,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00120.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1773,847},{82,75}}</string>
+				<string>{{1125,548},{82,75}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4737,7 +2625,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00121.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1775,753},{82,75}}</string>
+				<string>{{1179,440},{82,75}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4748,7 +2636,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00122.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1847,645},{82,75}}</string>
+				<string>{{1240,350},{82,75}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4759,7 +2647,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00123.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1877,551},{82,75}}</string>
+				<string>{{1254,258},{82,75}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4770,7 +2658,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00125.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1928,1876},{81,76}}</string>
+				<string>{{1358,1937},{81,76}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4781,7 +2669,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00126.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1929,1957},{81,76}}</string>
+				<string>{{1291,1397},{81,76}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4792,7 +2680,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00127.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1782,1251},{81,76}}</string>
+				<string>{{1291,1478},{81,76}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4803,7 +2691,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00128.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1782,1332},{81,76}}</string>
+				<string>{{1332,1559},{81,76}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4814,7 +2702,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00129.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1785,1413},{81,76}}</string>
+				<string>{{1366,1640},{81,76}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4825,7 +2713,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00130.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1808,1494},{81,76}}</string>
+				<string>{{1408,1721},{81,76}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4836,7 +2724,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00131.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1811,1575},{81,76}}</string>
+				<string>{{1433,1802},{81,76}}</string>
 				<key>offset</key>
 				<string>{2,-10}</string>
 				<key>rotated</key>
@@ -4847,7 +2735,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00132.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1927,444},{80,76}}</string>
+				<string>{{1267,166},{80,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4858,7 +2746,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00133.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1772,1037},{80,76}}</string>
+				<string>{{1268,74},{80,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4869,7 +2757,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00134.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1847,929},{80,76}}</string>
+				<string>{{1063,737},{80,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4880,7 +2768,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00135.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1848,835},{80,76}}</string>
+				<string>{{1138,630},{80,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4891,7 +2779,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00136.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1850,727},{80,76}}</string>
+				<string>{{1200,522},{80,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4902,7 +2790,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00137.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1922,633},{80,76}}</string>
+				<string>{{1254,432},{80,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4913,18 +2801,18 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00138.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1952,524},{80,76}}</string>
+				<string>{{1315,340},{80,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{128,128}</string>
 			</dict>
 			<key>spritesheets/bird/birdframes/birds hatch _00139.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1858,1195},{79,76}}</string>
+				<string>{{1344,78},{79,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4935,7 +2823,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00140.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1921,1087},{79,76}}</string>
+				<string>{{1139,710},{79,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4946,7 +2834,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00141.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1925,993},{79,76}}</string>
+				<string>{{1214,602},{79,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4957,7 +2845,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00142.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1858,1271},{79,76}}</string>
+				<string>{{1276,512},{79,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4968,7 +2856,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00143.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1861,1350},{79,76}}</string>
+				<string>{{1330,420},{79,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4979,7 +2867,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00144.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1934,1271},{79,76}}</string>
+				<string>{{1391,324},{79,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -4990,7 +2878,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00145.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1937,1166},{79,76}}</string>
+				<string>{{1406,232},{79,76}}</string>
 				<key>offset</key>
 				<string>{3,-10}</string>
 				<key>rotated</key>
@@ -5001,7 +2889,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00146.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1844,1117},{78,77}}</string>
+				<string>{{1329,246},{78,77}}</string>
 				<key>offset</key>
 				<string>{4,-10}</string>
 				<key>rotated</key>
@@ -5012,7 +2900,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00147.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1848,1009},{78,77}}</string>
+				<string>{{1343,154},{78,77}}</string>
 				<key>offset</key>
 				<string>{4,-10}</string>
 				<key>rotated</key>
@@ -5023,7 +2911,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00148.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1923,915},{78,77}}</string>
+				<string>{{1344,0},{78,77}}</string>
 				<key>offset</key>
 				<string>{4,-10}</string>
 				<key>rotated</key>
@@ -5034,7 +2922,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00149.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1924,807},{78,77}}</string>
+				<string>{{1421,0},{78,77}}</string>
 				<key>offset</key>
 				<string>{4,-10}</string>
 				<key>rotated</key>
@@ -5045,7 +2933,7 @@
 			<key>spritesheets/bird/birdframes/birds hatch _00150.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1926,713},{78,77}}</string>
+				<string>{{1135,817},{78,77}}</string>
 				<key>offset</key>
 				<string>{4,-10}</string>
 				<key>rotated</key>
@@ -5056,7 +2944,7 @@
 			<key>spritesheets/collectibles/gold/gold.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{300,348},{21,182}}</string>
+				<string>{{155,668},{21,182}}</string>
 				<key>offset</key>
 				<string>{-1,0}</string>
 				<key>rotated</key>
@@ -5243,18 +3131,18 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00203.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{90,1475},{90,147}}</string>
+				<string>{{154,1919},{90,147}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
-				<false />
+				<true />
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00204.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{90,1622},{90,147}}</string>
+				<string>{{180,1423},{90,147}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
@@ -5265,18 +3153,7 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00205.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{90,1769},{90,147}}</string>
-				<key>offset</key>
-				<string>{-3,2}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00206.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{154,1949},{90,147}}</string>
+				<string>{{237,1332},{90,147}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
@@ -5284,10 +3161,21 @@
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
+			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00206.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{180,1570},{90,147}}</string>
+				<key>offset</key>
+				<string>{-3,2}</string>
+				<key>rotated</key>
+				<false />
+				<key>sourceSize</key>
+				<string>{200,200}</string>
+			</dict>
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00207.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{180,1475},{90,147}}</string>
+				<string>{{180,1717},{90,147}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
@@ -5298,18 +3186,18 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00208.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{237,1331},{90,147}}</string>
+				<string>{{270,1422},{90,147}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00209.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{180,1622},{90,147}}</string>
+				<string>{{270,1569},{90,147}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
@@ -5320,7 +3208,7 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00210.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{180,1769},{90,147}}</string>
+				<string>{{270,1716},{90,147}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
@@ -5331,18 +3219,18 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00211.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{301,1949},{90,147}}</string>
+				<string>{{301,1863},{90,147}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
-				<true />
+				<false />
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00212.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{270,1475},{90,147}}</string>
+				<string>{{360,1422},{90,147}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
@@ -5353,7 +3241,7 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00213.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{337,519},{90,148}}</string>
+				<string>{{178,1184},{90,148}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
@@ -5364,7 +3252,7 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00214.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{338,369},{90,148}}</string>
+				<string>{{90,1475},{90,148}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
@@ -5375,7 +3263,7 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00215.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{178,1035},{90,148}}</string>
+				<string>{{90,1623},{90,148}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
@@ -5386,7 +3274,7 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00216.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{178,1183},{90,148}}</string>
+				<string>{{90,1771},{90,148}}</string>
 				<key>offset</key>
 				<string>{-3,2}</string>
 				<key>rotated</key>
@@ -5397,7 +3285,7 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00217.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{428,143},{90,149}}</string>
+				<string>{{247,516},{90,149}}</string>
 				<key>offset</key>
 				<string>{-3,3}</string>
 				<key>rotated</key>
@@ -5408,39 +3296,6 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00218.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{547,0},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00219.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{518,143},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00220.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{247,519},{90,149}}</string>
-				<key>offset</key>
-				<string>{-3,3}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{200,200}</string>
-			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00221.png</key>
-			<dict>
-				<key>frame</key>
 				<string>{{88,886},{90,149}}</string>
 				<key>offset</key>
 				<string>{-3,3}</string>
@@ -5449,7 +3304,7 @@
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00222.png</key>
+			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00219.png</key>
 			<dict>
 				<key>frame</key>
 				<string>{{88,1035},{90,149}}</string>
@@ -5460,7 +3315,7 @@
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00223.png</key>
+			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00220.png</key>
 			<dict>
 				<key>frame</key>
 				<string>{{88,1184},{90,149}}</string>
@@ -5471,7 +3326,7 @@
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00224.png</key>
+			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00221.png</key>
 			<dict>
 				<key>frame</key>
 				<string>{{88,1333},{90,149}}</string>
@@ -5482,7 +3337,7 @@
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00225.png</key>
+			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00222.png</key>
 			<dict>
 				<key>frame</key>
 				<string>{{178,886},{90,149}}</string>
@@ -5493,7 +3348,7 @@
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
-			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00226.png</key>
+			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00223.png</key>
 			<dict>
 				<key>frame</key>
 				<string>{{181,738},{90,149}}</string>
@@ -5501,6 +3356,39 @@
 				<string>{-3,3}</string>
 				<key>rotated</key>
 				<true />
+				<key>sourceSize</key>
+				<string>{200,200}</string>
+			</dict>
+			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00224.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{337,516},{90,149}}</string>
+				<key>offset</key>
+				<string>{-3,3}</string>
+				<key>rotated</key>
+				<false />
+				<key>sourceSize</key>
+				<string>{200,200}</string>
+			</dict>
+			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00225.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{338,363},{90,149}}</string>
+				<key>offset</key>
+				<string>{-3,3}</string>
+				<key>rotated</key>
+				<false />
+				<key>sourceSize</key>
+				<string>{200,200}</string>
+			</dict>
+			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00226.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{178,1035},{90,149}}</string>
+				<key>offset</key>
+				<string>{-3,3}</string>
+				<key>rotated</key>
+				<false />
 				<key>sourceSize</key>
 				<string>{200,200}</string>
 			</dict>
@@ -5529,7 +3417,7 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00229.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{247,370},{91,149}}</string>
+				<string>{{247,367},{91,149}}</string>
 				<key>offset</key>
 				<string>{-3,3}</string>
 				<key>rotated</key>
@@ -5540,7 +3428,7 @@
 			<key>spritesheets/nest/hatchanimation/egg2born/egg2born_00230.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{337,143},{91,149}}</string>
+				<string>{{337,144},{91,149}}</string>
 				<key>offset</key>
 				<string>{-3,3}</string>
 				<key>rotated</key>

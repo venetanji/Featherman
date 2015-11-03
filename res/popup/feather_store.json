@@ -1,0 +1,915 @@
+{
+  "ID": "b0cb54fc-ac15-43dc-8fed-20787d504c7b",
+  "Version": "2.3.2.3",
+  "Name": "feather_store",
+  "Content": {
+    "Content": {
+      "Animation": {
+        "Duration": 112,
+        "Speed": 1.0,
+        "Timelines": [
+          {
+            "ActionTag": -986823028,
+            "Property": "Scale",
+            "Frames": [
+              {
+                "X": 1.0475,
+                "Y": 1.0,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.0,
+                "Y": 0.3,
+                "FrameIndex": 22,
+                "EasingData": {
+                  "Type": 1
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.0475,
+                "Y": 1.0,
+                "FrameIndex": 27,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.0475,
+                "Y": 1.0,
+                "FrameIndex": 75,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -986823028,
+            "Property": "RotationSkew",
+            "Frames": [
+              {
+                "X": -6.0,
+                "Y": -6.0,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -986823028,
+            "Property": "FileData",
+            "Frames": [
+              {
+                "TextureFile": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/quest/eye.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "FrameIndex": 15,
+                "Tween": false,
+                "ctype": "TextureFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": 1329954470,
+            "Property": "RotationSkew",
+            "Frames": [
+              {
+                "X": -8.3348,
+                "Y": -8.3485,
+                "FrameIndex": 52,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": -2.6198,
+                "Y": -2.6354,
+                "FrameIndex": 67,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": -8.3348,
+                "Y": -8.3485,
+                "FrameIndex": 82,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": -2.6198,
+                "Y": -2.6354,
+                "FrameIndex": 97,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": -8.3348,
+                "Y": -8.3485,
+                "FrameIndex": 112,
+                "EasingData": {
+                  "Type": 2
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -1315813219,
+            "Property": "Position",
+            "Frames": [
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              },
+              {
+                "X": 49.0332,
+                "Y": -0.7335,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "PointFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -1315813219,
+            "Property": "Scale",
+            "Frames": [
+              {
+                "X": 0.01,
+                "Y": 0.01,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 1.0,
+                "Y": 1.0,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          },
+          {
+            "ActionTag": -1315813219,
+            "Property": "RotationSkew",
+            "Frames": [
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 0,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              },
+              {
+                "X": 0.0,
+                "Y": 0.0,
+                "FrameIndex": 15,
+                "EasingData": {
+                  "Type": 0
+                },
+                "ctype": "ScaleValueFrameData"
+              }
+            ],
+            "ctype": "TimelineData"
+          }
+        ],
+        "ctype": "TimelineActionData"
+      },
+      "AnimationList": [
+        {
+          "StartIndex": 0,
+          "EndIndex": 15,
+          "Name": "open",
+          "ctype": "AnimationInfoData"
+        }
+      ],
+      "ObjectData": {
+        "Tag": 41,
+        "Children": [
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/dialogues/store-1-12.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "Scale": {
+              "ScaleX": 0.01,
+              "ScaleY": 0.01
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": -293.5,
+            "RightMargin": -293.5,
+            "TopMargin": -207.0,
+            "BottomMargin": -207.0,
+            "Tag": 42,
+            "Children": [
+              {
+                "FileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/quest/feathmanbody.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "BlendFunc": {
+                  "Src": 1,
+                  "Dst": 771
+                },
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 12.1425,
+                  "Y": 193.8667
+                },
+                "Scale": {
+                  "ScaleX": 0.35,
+                  "ScaleY": 0.35
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.0207,
+                  "Y": 0.4683
+                },
+                "PreSize": {
+                  "X": 1.0869,
+                  "Y": 3.5217
+                },
+                "LeftMargin": -306.8575,
+                "RightMargin": 255.8575,
+                "TopMargin": -508.8667,
+                "BottomMargin": -535.1333,
+                "Tag": 44,
+                "Children": [
+                  {
+                    "FileData": {
+                      "Type": "MarkedSubImage",
+                      "Path": "spritesheets/inGameUi/quest/eye.png",
+                      "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                    },
+                    "BlendFunc": {
+                      "Src": 1,
+                      "Dst": 771
+                    },
+                    "AnchorPoint": {
+                      "ScaleX": 0.4939,
+                      "ScaleY": 0.2744
+                    },
+                    "Position": {
+                      "X": 288.1278,
+                      "Y": 893.7173
+                    },
+                    "Scale": {
+                      "ScaleX": 1.0475,
+                      "ScaleY": 1.0
+                    },
+                    "RotationSkewX": -6.0,
+                    "RotationSkewY": -6.0,
+                    "CColor": {},
+                    "IconVisible": false,
+                    "PrePosition": {
+                      "X": 0.4516,
+                      "Y": 0.613
+                    },
+                    "PreSize": {
+                      "X": 0.0,
+                      "Y": 0.0
+                    },
+                    "LeftMargin": 162.1833,
+                    "RightMargin": 220.8167,
+                    "TopMargin": 483.7411,
+                    "BottomMargin": 863.2589,
+                    "Tag": 45,
+                    "ActionTag": -986823028,
+                    "Size": {
+                      "X": 255.0,
+                      "Y": 111.0
+                    },
+                    "Name": "eye",
+                    "ctype": "SpriteObjectData"
+                  }
+                ],
+                "ActionTag": 1333271152,
+                "Size": {
+                  "X": 638.0,
+                  "Y": 1458.0
+                },
+                "Name": "feathermanbody",
+                "ctype": "SpriteObjectData"
+              },
+              {
+                "FileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/quest/hand2.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "BlendFunc": {
+                  "Src": 1,
+                  "Dst": 771
+                },
+                "AnchorPoint": {
+                  "ScaleX": 0.2555,
+                  "ScaleY": 0.3112
+                },
+                "Position": {
+                  "X": 17.9342,
+                  "Y": 199.6071
+                },
+                "Scale": {
+                  "ScaleX": 0.3,
+                  "ScaleY": 0.3
+                },
+                "RotationSkewX": -8.3348,
+                "RotationSkewY": -8.3485,
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.0306,
+                  "Y": 0.4821
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": -69.4468,
+                "RightMargin": 314.4468,
+                "TopMargin": -144.4719,
+                "BottomMargin": 37.4719,
+                "Tag": 43,
+                "ActionTag": 1329954470,
+                "Size": {
+                  "X": 342.0,
+                  "Y": 521.0
+                },
+                "Name": "hand",
+                "ctype": "SpriteObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/featherbuy1.2-button-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/featherbuy1.1-button-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/featherbuy1.0-button-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 75,
+                "Scale9Height": 119,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 169.2657,
+                  "Y": 183.8021
+                },
+                "Scale": {
+                  "ScaleX": 1.0966,
+                  "ScaleY": 1.0966
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.2884,
+                  "Y": 0.444
+                },
+                "PreSize": {
+                  "X": 0.1789,
+                  "Y": 0.3406
+                },
+                "LeftMargin": 116.7657,
+                "RightMargin": 365.2343,
+                "TopMargin": 159.6979,
+                "BottomMargin": 113.3021,
+                "Tag": 48,
+                "ActionTag": 1384827690,
+                "Size": {
+                  "X": 105.0,
+                  "Y": 141.0
+                },
+                "Name": "feather1",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/featherbuy2.2-button-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/featherbuy2.1-button-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/featherbuy2.0-button-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 75,
+                "Scale9Height": 119,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 311.3618,
+                  "Y": 183.8027
+                },
+                "Scale": {
+                  "ScaleX": 1.0966,
+                  "ScaleY": 1.0966
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5304,
+                  "Y": 0.444
+                },
+                "PreSize": {
+                  "X": 0.1789,
+                  "Y": 0.3406
+                },
+                "LeftMargin": 258.8618,
+                "RightMargin": 223.1382,
+                "TopMargin": 159.6973,
+                "BottomMargin": 113.3027,
+                "Tag": 49,
+                "ActionTag": 563038695,
+                "Size": {
+                  "X": 105.0,
+                  "Y": 141.0
+                },
+                "Name": "feather2",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/featherbuy3.2-button-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/featherbuy3.1-button-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/inGameUi/buttons/featherbuy3.0-button-18.png",
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 75,
+                "Scale9Height": 119,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.4027,
+                  "ScaleY": 0.5194
+                },
+                "Position": {
+                  "X": 440.0825,
+                  "Y": 186.8024
+                },
+                "Scale": {
+                  "ScaleX": 1.0966,
+                  "ScaleY": 1.0966
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.7497,
+                  "Y": 0.4512
+                },
+                "PreSize": {
+                  "X": 0.1789,
+                  "Y": 0.3406
+                },
+                "LeftMargin": 397.799,
+                "RightMargin": 84.201,
+                "TopMargin": 159.433,
+                "BottomMargin": 113.567,
+                "Tag": 50,
+                "ActionTag": 1433960646,
+                "Size": {
+                  "X": 105.0,
+                  "Y": 141.0
+                },
+                "Name": "feather3",
+                "ctype": "ButtonObjectData"
+              },
+              {
+                "IsCustomSize": true,
+                "FontSize": 16,
+                "LabelText": "x99\n",
+                "FontResource": {
+                  "Type": "Normal",
+                  "Path": "fonts/Vanilla.ttf",
+                  "Plist": ""
+                },
+                "HorizontalAlignmentType": "HT_Center",
+                "VerticalAlignmentType": "VT_Center",
+                "OutlineColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0
+                },
+                "OutlineEnabled": true,
+                "ShadowColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "ShadowEnabled": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 188.6658,
+                  "Y": 143.8863
+                },
+                "Scale": {
+                  "ScaleX": 1.0966,
+                  "ScaleY": 1.0966
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.3214,
+                  "Y": 0.3476
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 163.6658,
+                "RightMargin": 373.3342,
+                "TopMargin": 250.1137,
+                "BottomMargin": 123.8863,
+                "Tag": 32,
+                "ActionTag": 1592920611,
+                "Size": {
+                  "X": 50.0,
+                  "Y": 40.0
+                },
+                "Name": "price1",
+                "ctype": "TextObjectData"
+              },
+              {
+                "IsCustomSize": true,
+                "FontSize": 16,
+                "LabelText": "x9\n",
+                "FontResource": {
+                  "Type": "Normal",
+                  "Path": "fonts/Vanilla.ttf",
+                  "Plist": ""
+                },
+                "HorizontalAlignmentType": "HT_Center",
+                "VerticalAlignmentType": "VT_Center",
+                "OutlineColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0
+                },
+                "OutlineEnabled": true,
+                "ShadowColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "ShadowEnabled": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 332.1614,
+                  "Y": 143.8863
+                },
+                "Scale": {
+                  "ScaleX": 1.0966,
+                  "ScaleY": 1.0966
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5659,
+                  "Y": 0.3476
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 307.1614,
+                "RightMargin": 229.8386,
+                "TopMargin": 250.1137,
+                "BottomMargin": 123.8863,
+                "Tag": 33,
+                "ActionTag": -173271736,
+                "Size": {
+                  "X": 50.0,
+                  "Y": 40.0
+                },
+                "Name": "price2",
+                "ctype": "TextObjectData"
+              },
+              {
+                "IsCustomSize": true,
+                "FontSize": 16,
+                "LabelText": "x9\n",
+                "FontResource": {
+                  "Type": "Normal",
+                  "Path": "fonts/Vanilla.ttf",
+                  "Plist": ""
+                },
+                "HorizontalAlignmentType": "HT_Center",
+                "VerticalAlignmentType": "VT_Center",
+                "OutlineColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0
+                },
+                "OutlineEnabled": true,
+                "ShadowColor": {
+                  "R": 0,
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "ShadowEnabled": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 473.4643,
+                  "Y": 143.8863
+                },
+                "Scale": {
+                  "ScaleX": 1.0966,
+                  "ScaleY": 1.0966
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.8066,
+                  "Y": 0.3476
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 448.4643,
+                "RightMargin": 88.5357,
+                "TopMargin": 250.1137,
+                "BottomMargin": 123.8863,
+                "Tag": 34,
+                "ActionTag": 132958034,
+                "Size": {
+                  "X": 50.0,
+                  "Y": 40.0
+                },
+                "Name": "price3",
+                "ctype": "TextObjectData"
+              },
+              {
+                "FontSize": 14,
+                "ButtonText": "",
+                "TextColor": {
+                  "R": 65,
+                  "G": 65,
+                  "B": 70
+                },
+                "DisabledFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/lobbysetting-close3-22.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "PressedFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/lobbysetting-close2-22.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "NormalFileData": {
+                  "Type": "MarkedSubImage",
+                  "Path": "spritesheets/nonGameUi/lobby/lobbysetting-close1-22.png",
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
+                },
+                "Scale9Enable": true,
+                "Scale9OriginX": 15,
+                "Scale9OriginY": 11,
+                "Scale9Width": 37,
+                "Scale9Height": 46,
+                "OutlineColor": {
+                  "G": 0,
+                  "B": 0
+                },
+                "ShadowColor": {
+                  "R": 110,
+                  "G": 110,
+                  "B": 110
+                },
+                "ShadowOffsetX": 2.0,
+                "ShadowOffsetY": -2.0,
+                "TouchEnable": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 515.5464,
+                  "Y": 364.0908
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.8783,
+                  "Y": 0.8794
+                },
+                "PreSize": {
+                  "X": 0.1141,
+                  "Y": 0.1643
+                },
+                "LeftMargin": 482.0464,
+                "RightMargin": 37.9536,
+                "TopMargin": 15.9092,
+                "BottomMargin": 330.0908,
+                "Tag": 156,
+                "ActionTag": -262317929,
+                "Size": {
+                  "X": 67.0,
+                  "Y": 68.0
+                },
+                "Name": "close",
+                "ctype": "ButtonObjectData"
+              }
+            ],
+            "ActionTag": -1315813219,
+            "Size": {
+              "X": 587.0,
+              "Y": 414.0
+            },
+            "Name": "store",
+            "ctype": "SpriteObjectData"
+          }
+        ],
+        "Size": {
+          "X": 0.0,
+          "Y": 0.0
+        },
+        "Name": "Node",
+        "ctype": "SingleNodeObjectData"
+      },
+      "UsedResources": [
+        "../fonts/Vanilla.ttf",
+        "../spritesheets/inGameUi/inGameUi.plist",
+        "../spritesheets/inGameUi/inGameUi.png",
+        "../spritesheets/nonGameUi/nonGameUi.plist",
+        "../spritesheets/nonGameUi/nonGameUi.png"
+      ],
+      "ctype": "GameProjectData"
+    }
+  },
+  "Type": "Node"
+}

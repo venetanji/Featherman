@@ -1,0 +1,681 @@
+{
+  "ID": "3ddbbcbf-b0ab-465a-b768-8981902be525",
+  "Version": "2.3.2.3",
+  "Name": "ui",
+  "Content": {
+    "Content": {
+      "Animation": {
+        "Duration": 0,
+        "Speed": 1.0,
+        "Timelines": [],
+        "ctype": "TimelineActionData"
+      },
+      "AnimationList": [],
+      "ObjectData": {
+        "Tag": 27,
+        "Children": [
+          {
+            "ProgressInfo": 100,
+            "ImageFileData": {
+              "Type": "Default",
+              "Path": "Default/LoadingBarFile.png",
+              "Plist": ""
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 420.0272,
+              "Y": -60.8489
+            },
+            "Scale": {
+              "ScaleX": 2.1911,
+              "ScaleY": 2.6
+            },
+            "CColor": {
+              "R": 252,
+              "G": 238,
+              "B": 33
+            },
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 320.0272,
+            "RightMargin": -520.0272,
+            "TopMargin": 53.8489,
+            "BottomMargin": -67.8489,
+            "Tag": 21,
+            "ActionTag": 554341850,
+            "Size": {
+              "X": 200.0,
+              "Y": 14.0
+            },
+            "Name": "staminaBar",
+            "ctype": "LoadingBarObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/hud/stamina-05.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 416.8918,
+              "Y": -52.8206
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 191.3918,
+            "RightMargin": -642.3918,
+            "TopMargin": 13.8206,
+            "BottomMargin": -91.8206,
+            "Tag": 31,
+            "ActionTag": 703658570,
+            "Size": {
+              "X": 451.0,
+              "Y": 78.0
+            },
+            "Name": "staminaUi",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/hud/feather-05.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 278.111,
+              "Y": -132.9107
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 183.611,
+            "RightMargin": -372.611,
+            "TopMargin": 100.4107,
+            "BottomMargin": -165.4107,
+            "Tag": 28,
+            "ActionTag": 2036269954,
+            "Size": {
+              "X": 189.0,
+              "Y": 65.0
+            },
+            "Name": "featherUi",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/hud/flocksize.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 93.9379,
+              "Y": -101.6582
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 10.9379,
+            "RightMargin": -176.9379,
+            "TopMargin": 24.1582,
+            "BottomMargin": -179.1582,
+            "Tag": 27,
+            "Children": [
+              {
+                "FontSize": 22,
+                "LabelText": "9999\n",
+                "FontResource": {
+                  "Type": "Normal",
+                  "Path": "fonts/Vanilla.ttf",
+                  "Plist": ""
+                },
+                "HorizontalAlignmentType": "HT_Center",
+                "VerticalAlignmentType": "VT_Center",
+                "OutlineSize": 2,
+                "OutlineColor": {
+                  "R": 51,
+                  "G": 51,
+                  "B": 51
+                },
+                "OutlineEnabled": true,
+                "ShadowColor": {
+                  "R": 51,
+                  "G": 51,
+                  "B": 51
+                },
+                "ShadowOffsetX": -1.0,
+                "ShadowOffsetY": -1.0,
+                "ShadowEnabled": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 82.964,
+                  "Y": 21.2388
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.4998,
+                  "Y": 0.137
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 52.964,
+                "RightMargin": 53.036,
+                "TopMargin": 120.2612,
+                "BottomMargin": 7.7388,
+                "Tag": 34,
+                "ActionTag": 116715904,
+                "Size": {
+                  "X": 60.0,
+                  "Y": 27.0
+                },
+                "Name": "flocksize",
+                "ctype": "TextObjectData"
+              },
+              {
+                "FontSize": 18,
+                "LabelText": "LEVEL 1",
+                "FontResource": {
+                  "Type": "Normal",
+                  "Path": "fonts/Vanilla.ttf",
+                  "Plist": ""
+                },
+                "HorizontalAlignmentType": "HT_Center",
+                "VerticalAlignmentType": "VT_Center",
+                "OutlineColor": {
+                  "R": 51,
+                  "G": 51,
+                  "B": 51
+                },
+                "OutlineEnabled": true,
+                "ShadowColor": {
+                  "R": 51,
+                  "G": 51,
+                  "B": 51
+                },
+                "ShadowOffsetX": -1.0,
+                "ShadowOffsetY": -1.0,
+                "ShadowEnabled": true,
+                "AnchorPoint": {
+                  "ScaleX": 0.5,
+                  "ScaleY": 0.5
+                },
+                "Position": {
+                  "X": 84.964,
+                  "Y": 78.2388
+                },
+                "Scale": {
+                  "ScaleX": 1.0,
+                  "ScaleY": 1.0
+                },
+                "CColor": {},
+                "IconVisible": false,
+                "PrePosition": {
+                  "X": 0.5118,
+                  "Y": 0.5048
+                },
+                "PreSize": {
+                  "X": 0.0,
+                  "Y": 0.0
+                },
+                "LeftMargin": 40.964,
+                "RightMargin": 37.036,
+                "TopMargin": 66.2612,
+                "BottomMargin": 67.7388,
+                "Tag": 13,
+                "ActionTag": 1332823643,
+                "Size": {
+                  "X": 88.0,
+                  "Y": 21.0
+                },
+                "Name": "level",
+                "ctype": "TextObjectData"
+              }
+            ],
+            "ActionTag": -321333028,
+            "Size": {
+              "X": 166.0,
+              "Y": 155.0
+            },
+            "Name": "flockUi",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/hud/coin-05.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 526.3939,
+              "Y": -129.3425
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 431.8939,
+            "RightMargin": -620.8939,
+            "TopMargin": 96.8425,
+            "BottomMargin": -161.8425,
+            "Tag": 32,
+            "ActionTag": -1751727390,
+            "Size": {
+              "X": 189.0,
+              "Y": 65.0
+            },
+            "Name": "coinUi",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "FileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/hud/plus-06.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "BlendFunc": {
+              "Src": 1,
+              "Dst": 771
+            },
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 573.0666,
+              "Y": -134.2062
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 548.0666,
+            "RightMargin": -598.0666,
+            "TopMargin": 109.2062,
+            "BottomMargin": -159.2062,
+            "Tag": 33,
+            "ActionTag": -1877824559,
+            "Size": {
+              "X": 50.0,
+              "Y": 50.0
+            },
+            "VisibleForFrame": false,
+            "Name": "addCoins",
+            "ctype": "SpriteObjectData"
+          },
+          {
+            "FontSize": 24,
+            "LabelText": "999",
+            "FontResource": {
+              "Type": "Normal",
+              "Path": "fonts/Vanilla.ttf",
+              "Plist": ""
+            },
+            "HorizontalAlignmentType": "HT_Right",
+            "VerticalAlignmentType": "VT_Center",
+            "OutlineColor": {
+              "R": 51,
+              "G": 51,
+              "B": 51
+            },
+            "OutlineEnabled": true,
+            "ShadowColor": {
+              "R": 51,
+              "G": 51,
+              "B": 51
+            },
+            "ShadowOffsetX": -1.0,
+            "ShadowOffsetY": -1.0,
+            "ShadowEnabled": true,
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 538.9963,
+              "Y": -135.0352
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 515.4963,
+            "RightMargin": -562.4963,
+            "TopMargin": 122.5352,
+            "BottomMargin": -147.5352,
+            "Tag": 23,
+            "ActionTag": -1554781627,
+            "Size": {
+              "X": 52.0,
+              "Y": 27.0
+            },
+            "Name": "coinCount",
+            "ctype": "TextObjectData"
+          },
+          {
+            "FontSize": 24,
+            "LabelText": "999",
+            "FontResource": {
+              "Type": "Normal",
+              "Path": "fonts/Vanilla.ttf",
+              "Plist": ""
+            },
+            "HorizontalAlignmentType": "HT_Right",
+            "VerticalAlignmentType": "VT_Center",
+            "OutlineColor": {
+              "R": 51,
+              "G": 51,
+              "B": 51
+            },
+            "OutlineEnabled": true,
+            "ShadowColor": {
+              "R": 51,
+              "G": 51,
+              "B": 51
+            },
+            "ShadowOffsetX": -1.0,
+            "ShadowOffsetY": -1.0,
+            "ShadowEnabled": true,
+            "AnchorPoint": {
+              "ScaleX": 0.5,
+              "ScaleY": 0.5
+            },
+            "Position": {
+              "X": 303.675,
+              "Y": -133.7059
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 280.175,
+            "RightMargin": -327.175,
+            "TopMargin": 121.2059,
+            "BottomMargin": -146.2059,
+            "Tag": 22,
+            "ActionTag": -1300483394,
+            "Size": {
+              "X": 52.0,
+              "Y": 27.0
+            },
+            "Name": "featherCount",
+            "ctype": "TextObjectData"
+          },
+          {
+            "IsCustomSize": true,
+            "FontSize": 36,
+            "LabelText": "Flaps:",
+            "FontResource": {
+              "Type": "Normal",
+              "Path": "fonts/Vanilla.ttf",
+              "Plist": ""
+            },
+            "VerticalAlignmentType": "VT_Center",
+            "OutlineSize": 2,
+            "OutlineColor": {
+              "R": 51,
+              "G": 51,
+              "B": 51
+            },
+            "OutlineEnabled": true,
+            "ShadowColor": {
+              "R": 51,
+              "G": 51,
+              "B": 51
+            },
+            "ShadowOffsetX": -1.0,
+            "ShadowOffsetY": -1.0,
+            "ShadowEnabled": true,
+            "AnchorPoint": {
+              "ScaleX": -0.0514,
+              "ScaleY": -0.4788
+            },
+            "Position": {
+              "X": 63.7236,
+              "Y": -362.4944
+            },
+            "Scale": {
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 84.2836,
+            "RightMargin": -484.2836,
+            "TopMargin": 300.3848,
+            "BottomMargin": -342.3848,
+            "Tag": 64,
+            "ActionTag": 816827831,
+            "Size": {
+              "X": 400.0,
+              "Y": 42.0
+            },
+            "Name": "flaps",
+            "ctype": "TextObjectData"
+          },
+          {
+            "FontSize": 14,
+            "ButtonText": "",
+            "TextColor": {
+              "R": 65,
+              "G": 65,
+              "B": 70
+            },
+            "DisabledFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/hud/purchase-button3-14.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "PressedFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/hud/purchase-button2-14.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "NormalFileData": {
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/inGameUi/hud/purchase-button1-14.png",
+              "Plist": "spritesheets/inGameUi/inGameUi.plist"
+            },
+            "Scale9Enable": true,
+            "Scale9OriginX": 15,
+            "Scale9OriginY": 11,
+            "Scale9Width": 20,
+            "Scale9Height": 28,
+            "OutlineColor": {
+              "G": 0,
+              "B": 0
+            },
+            "ShadowColor": {
+              "R": 110,
+              "G": 110,
+              "B": 110
+            },
+            "ShadowOffsetX": 2.0,
+            "ShadowOffsetY": -2.0,
+            "TouchEnable": true,
+            "AnchorPoint": {
+              "ScaleX": 0.5133,
+              "ScaleY": 0.48
+            },
+            "Position": {
+              "X": 614.5,
+              "Y": -137.6733
+            },
+            "Scale": {
+              "ScaleX": 1.2,
+              "ScaleY": 1.2
+            },
+            "CColor": {},
+            "IconVisible": false,
+            "PrePosition": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "PreSize": {
+              "X": 0.0,
+              "Y": 0.0
+            },
+            "LeftMargin": 588.8334,
+            "RightMargin": -638.8334,
+            "TopMargin": 111.6733,
+            "BottomMargin": -161.6733,
+            "Tag": 30,
+            "ActionTag": 352156545,
+            "Size": {
+              "X": 50.0,
+              "Y": 50.0
+            },
+            "Name": "purchase",
+            "ctype": "ButtonObjectData"
+          }
+        ],
+        "Size": {
+          "X": 0.0,
+          "Y": 0.0
+        },
+        "Name": "Node",
+        "ctype": "SingleNodeObjectData"
+      },
+      "UsedResources": [
+        "../Default/LoadingBarFile.png",
+        "../fonts/Vanilla.ttf",
+        "../spritesheets/inGameUi/inGameUi.plist",
+        "../spritesheets/inGameUi/inGameUi.png"
+      ],
+      "ctype": "GameProjectData"
+    }
+  },
+  "Type": "Node"
+}

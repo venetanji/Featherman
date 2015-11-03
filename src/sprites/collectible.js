@@ -64,9 +64,9 @@ var Collectible = cc.Sprite.extend({
 		this.collided = true;
 		this.runAction(cc.Sequence(cc.scaleTo(0.1, 0.1, 0.1),cc.callFunc(this.hide,this)));
 		if (FM.SOUND) {cc.audioEngine.playEffect(res.FoodCollection_mp3, false);}
-		var chargeEffect = new cc.ParticleSystem(res.Collect_plist);
-		chargeEffect.setPosition(this.getPosition());
-		this.world._map.addChild(chargeEffect,6000);
+    // var chargeEffect = new cc.ParticleSystem(res.Collect_plist);
+    // chargeEffect.setPosition(this.getPosition());
+    // this.world._map.addChild(chargeEffect,6000);
 		if (this.collectibleType == "feather") {
 			FM.FEATHER_COUNT++;
 		} else {

@@ -7,7 +7,7 @@
       "Animation": {
         "Duration": 20,
         "Speed": 0.3333,
-        "ActivedAnimationName": "animation0",
+        "ActivedAnimationName": "rotate",
         "Timelines": [
           {
             "ActionTag": -1842777607,
@@ -132,9 +132,9 @@
             "Frames": [
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/silver-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 0,
                 "Tween": false,
@@ -142,9 +142,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/silver1a-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 2,
                 "Tween": false,
@@ -152,9 +152,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/silver3a-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 4,
                 "Tween": false,
@@ -162,9 +162,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/silver4a-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 6,
                 "Tween": false,
@@ -172,9 +172,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/silver2a-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 8,
                 "Tween": false,
@@ -182,9 +182,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/silver-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 10,
                 "Tween": false,
@@ -192,9 +192,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/silver2b-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 12,
                 "Tween": false,
@@ -202,9 +202,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/silver4b-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 14,
                 "Tween": false,
@@ -212,9 +212,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/silver3b-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 16,
                 "Tween": false,
@@ -222,9 +222,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/silver1b-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 18,
                 "Tween": false,
@@ -232,9 +232,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/silver-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 20,
                 "Tween": false,
@@ -249,9 +249,9 @@
             "Frames": [
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/copper-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 0,
                 "Tween": false,
@@ -259,9 +259,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/copper1a-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 2,
                 "Tween": false,
@@ -269,9 +269,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/copper3a-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 4,
                 "Tween": false,
@@ -279,9 +279,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/copper3a-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 6,
                 "Tween": false,
@@ -289,9 +289,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/copper4a-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 8,
                 "Tween": false,
@@ -299,9 +299,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/copper-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 10,
                 "Tween": false,
@@ -309,9 +309,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/copper2b-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 12,
                 "Tween": false,
@@ -319,9 +319,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/copper4b-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 14,
                 "Tween": false,
@@ -329,9 +329,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/copper3b-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 16,
                 "Tween": false,
@@ -339,9 +339,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/copper1b-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 18,
                 "Tween": false,
@@ -349,9 +349,9 @@
               },
               {
                 "TextureFile": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/collectibles/gold/copper-16.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/collectibles/collectibles.plist"
                 },
                 "FrameIndex": 20,
                 "Tween": false,
@@ -383,7 +383,7 @@
           {
             "FileData": {
               "Type": "MarkedSubImage",
-              "Path": "spritesheets/collectibles/gold/gold.png",
+              "Path": "spritesheets/collectibles/gold/gold2b.png",
               "Plist": "spritesheets/bird/bird.plist"
             },
             "BlendFunc": {
@@ -427,9 +427,9 @@
           },
           {
             "FileData": {
-              "Type": "Normal",
-              "Path": "spritesheets/collectibles/gold/silver-16.png",
-              "Plist": ""
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/collectibles/gold/silver2b-16.png",
+              "Plist": "spritesheets/collectibles/collectibles.plist"
             },
             "BlendFunc": {
               "Src": 1,
@@ -472,9 +472,9 @@
           },
           {
             "FileData": {
-              "Type": "Normal",
-              "Path": "spritesheets/collectibles/gold/copper-16.png",
-              "Plist": ""
+              "Type": "MarkedSubImage",
+              "Path": "spritesheets/collectibles/gold/copper2b-16.png",
+              "Plist": "spritesheets/collectibles/collectibles.plist"
             },
             "BlendFunc": {
               "Src": 1,
@@ -526,23 +526,8 @@
       "UsedResources": [
         "spritesheets/bird/bird.plist",
         "spritesheets/bird/bird.png",
-        "spritesheets/collectibles/gold/copper-16.png",
-        "spritesheets/collectibles/gold/copper1a-16.png",
-        "spritesheets/collectibles/gold/copper1b-16.png",
-        "spritesheets/collectibles/gold/copper2b-16.png",
-        "spritesheets/collectibles/gold/copper3a-16.png",
-        "spritesheets/collectibles/gold/copper3b-16.png",
-        "spritesheets/collectibles/gold/copper4a-16.png",
-        "spritesheets/collectibles/gold/copper4b-16.png",
-        "spritesheets/collectibles/gold/silver-16.png",
-        "spritesheets/collectibles/gold/silver1a-16.png",
-        "spritesheets/collectibles/gold/silver1b-16.png",
-        "spritesheets/collectibles/gold/silver2a-16.png",
-        "spritesheets/collectibles/gold/silver2b-16.png",
-        "spritesheets/collectibles/gold/silver3a-16.png",
-        "spritesheets/collectibles/gold/silver3b-16.png",
-        "spritesheets/collectibles/gold/silver4a-16.png",
-        "spritesheets/collectibles/gold/silver4b-16.png"
+        "spritesheets/collectibles/collectibles.plist",
+        "spritesheets/collectibles/collectibles.png"
       ],
       "ctype": "GameProjectData"
     }

@@ -99,8 +99,8 @@ var Script = cc.Class.extend({
 			area.shape.setCollisionType(FM.TAGS.AREA);
 			area.shape.setSensor(true);
 			var fmdata = {
-					type: area.type == "cliff" ? "cliff" : (area.type == "store" ? "store" : "island"),
-					terrain: area.type,
+					type: area.type == "cliff" ? "cliff" : "island",
+					terrain: (area.name == "store" ? "wintering" : area.type),
 					name: area.name,
 					pos: area.centroid
 			}
@@ -175,6 +175,7 @@ var Script = cc.Class.extend({
 		uiLayer.getChildByName("coinUi").setVisible(false);
 		//uiLayer.getChildByName("addCoins").setVisible(false);
 		uiLayer.getChildByName("coinCount").setVisible(false);
+    uiLayer.getChildByName("purchase").setVisible(false);
 		
 		uiLayer.getChildByName("featherUi").setVisible(false);
 		//uiLayer.getChildByName("addFeathers").setVisible(false);
@@ -185,7 +186,6 @@ var Script = cc.Class.extend({
 		
 
 		uiLayer.getChildByName("flockUi").setVisible(false);
-		uiLayer.getChildByName("flockSize").setVisible(false);
 		
 		
 		this.tut1();
@@ -505,7 +505,6 @@ var Script = cc.Class.extend({
 
 		var uiLayer = this.ui.gameUi;
 		uiLayer.getChildByName("flockUi").setVisible(true);
-		uiLayer.getChildByName("flockSize").setVisible(true);
 
 		this.goalListener = cc.EventListener.create({
 			event: cc.EventListener.CUSTOM,

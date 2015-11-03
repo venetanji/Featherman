@@ -356,6 +356,39 @@
 				<key>sourceSize</key>
 				<string>{288,109}</string>
 			</dict>
+			<key>spritesheets/nonGameUi/lobby/pause-1-12.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{2,1286},{537,597}}</string>
+				<key>offset</key>
+				<string>{-2,1}</string>
+				<key>rotated</key>
+				<false />
+				<key>sourceSize</key>
+				<string>{540,598}</string>
+			</dict>
+			<key>spritesheets/nonGameUi/lobby/close-button1-14.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{1191,1469},{66,67}}</string>
+				<key>offset</key>
+				<string>{1,0}</string>
+				<key>rotated</key>
+				<true />
+				<key>sourceSize</key>
+				<string>{67,68}</string>
+			</dict>
+			<key>spritesheets/nonGameUi/lobby/close-button2-14.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{1301,1205},{63,63}}</string>
+				<key>offset</key>
+				<string>{1,0}</string>
+				<key>rotated</key>
+				<false />
+				<key>sourceSize</key>
+				<string>{67,68}</string>
+			</dict>
 			<key>spritesheets/nonGameUi/lobby/i-button1-19.png</key>
 			<dict>
 				<key>frame</key>
@@ -389,10 +422,10 @@
 				<key>sourceSize</key>
 				<string>{21,49}</string>
 			</dict>
-			<key>spritesheets/nonGameUi/lobby/close-button1-14.png</key>
+			<key>spritesheets/nonGameUi/lobby/close-button3-14.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1191,1469},{66,67}}</string>
+				<string>{{1262,1469},{66,67}}</string>
 				<key>offset</key>
 				<string>{1,0}</string>
 				<key>rotated</key>
@@ -400,10 +433,43 @@
 				<key>sourceSize</key>
 				<string>{67,68}</string>
 			</dict>
-			<key>spritesheets/nonGameUi/lobby/close-button2-14.png</key>
+			<key>spritesheets/nonGameUi/lobby/lobby-setting-22.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{1301,1205},{63,63}}</string>
+				<string>{{913,2},{428,236}}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>rotated</key>
+				<false />
+				<key>sourceSize</key>
+				<string>{428,236}</string>
+			</dict>
+			<key>spritesheets/nonGameUi/lobby/lobbysetting-close1-22.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{1280,1748},{66,67}}</string>
+				<key>offset</key>
+				<string>{1,0}</string>
+				<key>rotated</key>
+				<false />
+				<key>sourceSize</key>
+				<string>{67,68}</string>
+			</dict>
+			<key>spritesheets/nonGameUi/lobby/lobbysetting-close2-22.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{1301,1272},{63,63}}</string>
+				<key>offset</key>
+				<string>{1,0}</string>
+				<key>rotated</key>
+				<false />
+				<key>sourceSize</key>
+				<string>{67,68}</string>
+			</dict>
+			<key>spritesheets/nonGameUi/lobby/lobbysetting-close3-22.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{1350,1748},{66,67}}</string>
 				<key>offset</key>
 				<string>{1,0}</string>
 				<key>rotated</key>
@@ -444,71 +510,16 @@
 				<key>sourceSize</key>
 				<string>{307,93}</string>
 			</dict>
-			<key>spritesheets/nonGameUi/lobby/pause-1-12.png</key>
+			<key>spritesheets/nonGameUi/lobby/off-button-12.png</key>
 			<dict>
 				<key>frame</key>
-				<string>{{2,1286},{537,597}}</string>
-				<key>offset</key>
-				<string>{-2,1}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{540,598}</string>
-			</dict>
-			<key>spritesheets/nonGameUi/lobby/lobby-setting-22.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{913,2},{428,236}}</string>
+				<string>{{523,1996},{50,50}}</string>
 				<key>offset</key>
 				<string>{0,0}</string>
 				<key>rotated</key>
 				<false />
 				<key>sourceSize</key>
-				<string>{428,236}</string>
-			</dict>
-			<key>spritesheets/nonGameUi/lobby/lobbysetting-close1-22.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1262,1469},{66,67}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<true />
-				<key>sourceSize</key>
-				<string>{67,68}</string>
-			</dict>
-			<key>spritesheets/nonGameUi/lobby/lobbysetting-close2-22.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1301,1272},{63,63}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{67,68}</string>
-			</dict>
-			<key>spritesheets/nonGameUi/lobby/lobbysetting-close3-22.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1280,1748},{66,67}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{67,68}</string>
-			</dict>
-			<key>spritesheets/nonGameUi/lobby/close-button3-14.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{1350,1748},{66,67}}</string>
-				<key>offset</key>
-				<string>{1,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{67,68}</string>
+				<string>{52,50}</string>
 			</dict>
 			<key>spritesheets/nonGameUi/lobby/off-button1-12.png</key>
 			<dict>
@@ -521,32 +532,10 @@
 				<key>sourceSize</key>
 				<string>{51,51}</string>
 			</dict>
-			<key>spritesheets/nonGameUi/lobby/off-button-12.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{523,1996},{50,50}}</string>
-				<key>offset</key>
-				<string>{0,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{52,50}</string>
-			</dict>
 			<key>spritesheets/nonGameUi/lobby/off-button2-12.png</key>
 			<dict>
 				<key>frame</key>
 				<string>{{468,1996},{51,50}}</string>
-				<key>offset</key>
-				<string>{0,0}</string>
-				<key>rotated</key>
-				<false />
-				<key>sourceSize</key>
-				<string>{51,51}</string>
-			</dict>
-			<key>spritesheets/nonGameUi/lobby/on-button1-12.png</key>
-			<dict>
-				<key>frame</key>
-				<string>{{307,1999},{47,47}}</string>
 				<key>offset</key>
 				<string>{0,0}</string>
 				<key>rotated</key>
@@ -564,6 +553,17 @@
 				<false />
 				<key>sourceSize</key>
 				<string>{52,50}</string>
+			</dict>
+			<key>spritesheets/nonGameUi/lobby/on-button1-12.png</key>
+			<dict>
+				<key>frame</key>
+				<string>{{307,1999},{47,47}}</string>
+				<key>offset</key>
+				<string>{0,0}</string>
+				<key>rotated</key>
+				<false />
+				<key>sourceSize</key>
+				<string>{51,51}</string>
 			</dict>
 			<key>spritesheets/nonGameUi/lobby/on-button2-12.png</key>
 			<dict>

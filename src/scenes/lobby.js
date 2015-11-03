@@ -1,7 +1,10 @@
 var LobbyLayer = cc.Layer.extend({
 	ctor:function () {
 		this._super();
+    cc.log('Loading intro')
 		this._ccs = ccs.load(res.Lobby_json);
+    cc.log('Loading level select')
+    cc.textureCache.addImageAsync(res.Loading_png);
 		this.levelSelect = ccs.load(res.LevelSelect_json).node;
 		this.levelSelect.setVisible(false);
 		this.levelSelect.setPosition(cc.visibleRect.center);

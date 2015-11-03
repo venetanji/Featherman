@@ -33,8 +33,7 @@ var Shark = cc.Sprite.extend({
   		if (cc.pDistance(this.body.p, this.world.bird.body.p) > this.range && !this.world.bird.currentAreas["breeding"]) {
   			this.reposition();
   		}
-      cc.log(cc.pDistance(this.body.p, this.world.bird.body.p));
-  	},
+   	},
     
   	reposition: function () {
   		this.body.resetForces();

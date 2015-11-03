@@ -140,11 +140,11 @@
             },
             "Position": {
               "X": 0.0,
-              "Y": 2.0
+              "Y": 0.0
             },
             "Scale": {
-              "ScaleX": 1.0,
-              "ScaleY": 1.0
+              "ScaleX": 0.0001,
+              "ScaleY": 0.0001
             },
             "CColor": {},
             "IconVisible": false,
@@ -158,8 +158,8 @@
             },
             "LeftMargin": -269.5,
             "RightMargin": -269.5,
-            "TopMargin": -312.0,
-            "BottomMargin": -308.0,
+            "TopMargin": -310.0,
+            "BottomMargin": -310.0,
             "Tag": 83,
             "Children": [
               {
@@ -171,19 +171,19 @@
                   "B": 70
                 },
                 "DisabledFileData": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/inGameUi/buttons/purchase button1.3-17.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
                 },
                 "PressedFileData": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/inGameUi/buttons/purchase button1.2-17.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
                 },
                 "NormalFileData": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/inGameUi/buttons/purchase button1.1-17.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
                 },
                 "Scale9Enable": true,
                 "Scale9OriginX": 15,
@@ -370,19 +370,19 @@
                   "B": 70
                 },
                 "DisabledFileData": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/inGameUi/buttons/purchase button2.3-18.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
                 },
                 "PressedFileData": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/inGameUi/buttons/purchase button2.2-18.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
                 },
                 "NormalFileData": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/inGameUi/buttons/purchase button2.1-18.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
                 },
                 "Scale9Enable": true,
                 "Scale9OriginX": 15,
@@ -569,19 +569,19 @@
                   "B": 70
                 },
                 "DisabledFileData": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/inGameUi/buttons/purchase button3.3-19.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
                 },
                 "PressedFileData": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/inGameUi/buttons/purchase button3.2-19.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
                 },
                 "NormalFileData": {
-                  "Type": "Normal",
+                  "Type": "MarkedSubImage",
                   "Path": "spritesheets/inGameUi/buttons/purchase button3.1-19.png",
-                  "Plist": ""
+                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
                 },
                 "Scale9Enable": true,
                 "Scale9OriginX": 15,
@@ -911,15 +911,6 @@
       },
       "UsedResources": [
         "fonts/Vanilla.ttf",
-        "spritesheets/inGameUi/buttons/purchase button1.1-17.png",
-        "spritesheets/inGameUi/buttons/purchase button1.2-17.png",
-        "spritesheets/inGameUi/buttons/purchase button1.3-17.png",
-        "spritesheets/inGameUi/buttons/purchase button2.1-18.png",
-        "spritesheets/inGameUi/buttons/purchase button2.2-18.png",
-        "spritesheets/inGameUi/buttons/purchase button2.3-18.png",
-        "spritesheets/inGameUi/buttons/purchase button3.1-19.png",
-        "spritesheets/inGameUi/buttons/purchase button3.2-19.png",
-        "spritesheets/inGameUi/buttons/purchase button3.3-19.png",
         "spritesheets/inGameUi/inGameUi.plist",
         "spritesheets/inGameUi/inGameUi.png",
         "spritesheets/nonGameUi/nonGameUi.plist",

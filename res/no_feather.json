@@ -116,8 +116,8 @@
               "Y": 0.0
             },
             "Scale": {
-              "ScaleX": 1.0,
-              "ScaleY": 1.0
+              "ScaleX": 0.01,
+              "ScaleY": 0.01
             },
             "CColor": {},
             "IconVisible": false,
@@ -146,17 +146,17 @@
                 "DisabledFileData": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nonGameUi/lobby/retry-button3-12.png",
-                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
                 },
                 "PressedFileData": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nonGameUi/lobby/retry-button2-12.png",
-                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
                 },
                 "NormalFileData": {
                   "Type": "MarkedSubImage",
                   "Path": "spritesheets/nonGameUi/lobby/retry-button-12.png",
-                  "Plist": "spritesheets/inGameUi/inGameUi.plist"
+                  "Plist": "spritesheets/nonGameUi/nonGameUi.plist"
                 },
                 "Scale9Enable": true,
                 "Scale9OriginX": 15,
@@ -236,8 +236,8 @@
                 "Scale9Enable": true,
                 "Scale9OriginX": 15,
                 "Scale9OriginY": 11,
-                "Scale9Width": 84,
-                "Scale9Height": 91,
+                "Scale9Width": 75,
+                "Scale9Height": 82,
                 "OutlineColor": {
                   "G": 0,
                   "B": 0
@@ -379,7 +379,9 @@
       },
       "UsedResources": [
         "spritesheets/inGameUi/inGameUi.plist",
-        "spritesheets/inGameUi/inGameUi.png"
+        "spritesheets/inGameUi/inGameUi.png",
+        "spritesheets/nonGameUi/nonGameUi.plist",
+        "spritesheets/nonGameUi/nonGameUi.png"
       ],
       "ctype": "GameProjectData"
     }

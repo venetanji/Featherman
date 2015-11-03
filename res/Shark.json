@@ -273,7 +273,7 @@
             "Frames": [
               {
                 "Value": true,
-                "FrameIndex": 37,
+                "FrameIndex": 38,
                 "Tween": false,
                 "ctype": "BoolFrameData"
               },
@@ -666,9 +666,13 @@
             },
             "RotationSkewX": -5.6185,
             "RotationSkewY": -5.6185,
-            "CColor": {},
+            "CColor": {
+              "R": 173,
+              "G": 216,
+              "B": 230
+            },
             "BlendFunc": {
-              "Src": 770,
+              "Src": 1,
               "Dst": 771
             },
             "Tag": 52,
@@ -683,11 +687,15 @@
                   "ScaleX": 1.0,
                   "ScaleY": 1.0
                 },
-                "RotationSkewX": 6.0676,
-                "RotationSkewY": 6.0676,
-                "CColor": {},
+                "RotationSkewX": 5.5154,
+                "RotationSkewY": 5.5154,
+                "CColor": {
+                  "R": 173,
+                  "G": 216,
+                  "B": 230
+                },
                 "BlendFunc": {
-                  "Src": 770,
+                  "Src": 1,
                   "Dst": 771
                 },
                 "Tag": 53,
@@ -702,11 +710,15 @@
                       "ScaleX": 1.0,
                       "ScaleY": 1.0
                     },
-                    "RotationSkewX": 14.0883,
-                    "RotationSkewY": 14.0844,
-                    "CColor": {},
+                    "RotationSkewX": 13.4526,
+                    "RotationSkewY": 13.4487,
+                    "CColor": {
+                      "R": 173,
+                      "G": 216,
+                      "B": 230
+                    },
                     "BlendFunc": {
-                      "Src": 770,
+                      "Src": 1,
                       "Dst": 771
                     },
                     "Tag": 54,
@@ -718,7 +730,7 @@
                           "Plist": ""
                         },
                         "BlendFunc": {
-                          "Src": 770,
+                          "Src": 1,
                           "Dst": 771
                         },
                         "AnchorPoint": {
@@ -777,7 +789,7 @@
                       "Plist": ""
                     },
                     "BlendFunc": {
-                      "Src": 770,
+                      "Src": 1,
                       "Dst": 771
                     },
                     "AnchorPoint": {
@@ -836,7 +848,7 @@
                   "Plist": ""
                 },
                 "BlendFunc": {
-                  "Src": 770,
+                  "Src": 1,
                   "Dst": 771
                 },
                 "AnchorPoint": {
@@ -884,7 +896,6 @@
               "X": 0.0,
               "Y": 0.0
             },
-            "VisibleForFrame": false,
             "Alpha": 192,
             "Name": "swim",
             "ctype": "BoneNodeObjectData"
@@ -908,8 +919,8 @@
               "Y": 0.0
             },
             "Scale": {
-              "ScaleX": 1.0,
-              "ScaleY": 1.0
+              "ScaleX": 0.0012,
+              "ScaleY": 0.01
             },
             "CColor": {},
             "IconVisible": false,
@@ -938,7 +949,7 @@
           {
             "FileData": {
               "Type": "Normal",
-              "Path": "spritesheets/shark/shark bite4.png",
+              "Path": "spritesheets/shark/shark bite1.png",
               "Plist": ""
             },
             "BlendFunc": {
@@ -954,8 +965,8 @@
               "Y": 0.0
             },
             "Scale": {
-              "ScaleX": 1.25,
-              "ScaleY": 1.25
+              "ScaleX": 1.0,
+              "ScaleY": 1.0
             },
             "CColor": {},
             "IconVisible": false,
@@ -1000,8 +1011,8 @@
               "Y": 0.0
             },
             "Scale": {
-              "ScaleX": 0.01,
-              "ScaleY": 0.01
+              "ScaleX": 1.25,
+              "ScaleY": 1.25
             },
             "CColor": {},
             "IconVisible": false,
@@ -1023,6 +1034,7 @@
               "X": 142.0,
               "Y": 142.0
             },
+            "VisibleForFrame": false,
             "Name": "jump down",
             "ctype": "SpriteObjectData"
           },
@@ -1063,6 +1075,7 @@
               "X": 0.0,
               "Y": 0.0
             },
+            "VisibleForFrame": false,
             "Name": "splash",
             "ctype": "ParticleObjectData"
           }
