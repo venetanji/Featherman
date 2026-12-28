@@ -18,7 +18,7 @@ var Collectible = cc.Sprite.extend({
 		this.space = this.world.space;
 		this.body = new cp.StaticBody();
 		this.body.p = spawnpoint;
-		this.shape = cp.CircleShape(this.body, 50, cp.v(0,0));
+		this.shape = new cp.CircleShape(this.body, 50, cp.v(0,0));
 		this.shape.group = 0;
 		this.shape.setCollisionType(FM.TAGS.COLLECTIBLE);
 		this.shape.setSensor(true);
@@ -31,9 +31,11 @@ var Collectible = cc.Sprite.extend({
 		});
   
 		cc.eventManager.addListener(this.resetListener, this);
+		this.show();
 	},
 	
 	hide: function () {
+		this.collided = true;
 		this.setVisible(false);
 		this.food.setVisible(false);
 		this.stopAllActions();
@@ -50,7 +52,7 @@ var Collectible = cc.Sprite.extend({
 		this.runAction(cc.repeatForever(cc.sequence(cc.scaleTo(0.5,1.2),cc.scaleTo(0.5, 1))));
 		this.runAction(cc.sequence(
 				cc.animate(cc.animationCache.getAnimation("circle")),
-				cc.CallFunc(this.animateFood, this))
+				cc.callFunc(this.animateFood, this))
 		);
 	},
 	
@@ -62,14 +64,16 @@ var Collectible = cc.Sprite.extend({
 	collect: function (bird) {
 		if (this.collided) {return};
 		this.collided = true;
-		this.runAction(cc.Sequence(cc.scaleTo(0.1, 0.1, 0.1),cc.callFunc(this.hide,this)));
+		this.runAction(cc.sequence(cc.scaleTo(0.1, 0.1, 0.1),cc.callFunc(this.hide,this)));
 		if (FM.SOUND) {cc.audioEngine.playEffect(res.FoodCollection_mp3, false);}
     // var chargeEffect = new cc.ParticleSystem(res.Collect_plist);
     // chargeEffect.setPosition(this.getPosition());
     // this.world._map.addChild(chargeEffect,6000);
 		if (this.collectibleType == "feather") {
 			FM.FEATHER_COUNT++;
+			FM.SCORE += FM.FEATHER_POINTS;
 		} else {
+			FM.SCORE += FM.COLLECTIBLE_POINTS;
 			FM.STAMINA = cc.clampf(FM.STAMINA+(FM.MAXSTAMINA*FM.COLLECTIBLE_STAMINA_RECHARGE), 0, FM.MAXSTAMINA);
 		}
 	},

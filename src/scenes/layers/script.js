@@ -2,6 +2,7 @@ var Script = cc.Class.extend({
 	npc: [],
 	listeners: [],
 	ctor: function (gamescene) {
+		this.listeners = [];
 		this.world = gamescene.gameLayer;
 		this.ui = gamescene.uiLayer;
 		this.space = this.world.space;
@@ -52,7 +53,7 @@ var Script = cc.Class.extend({
 			var spawningArea = coinSpawning[areaIdx];
 			var x = cc.random0To1()*spawningArea.width  + spawningArea.x;
 			var y = cc.random0To1()*spawningArea.height + spawningArea.y;
-			this.setPosition(cc.p(x,y));
+			this.place(cc.p(x,y));
 		}
 		
 		this.spawnSticks = function () {
@@ -60,7 +61,7 @@ var Script = cc.Class.extend({
 			var spawningArea = stickSpawning[areaIdx];
 			var x = cc.random0To1()*spawningArea.width  + spawningArea.x;
 			var y = cc.random0To1()*spawningArea.height + spawningArea.y;
-			this.setPosition(cc.p(x,y));
+			this.place(cc.p(x,y));
 		}
 		
 		for (var i = 0; i < 10; i++) {
@@ -90,35 +91,37 @@ var Script = cc.Class.extend({
 			area.body = new cp.StaticBody();
 			area.body.p = cc.p(area.x,area.y);
 			var verts = [];
-			for (var j = 0; j < area.points.length; j++) {
-				verts.push(area.points[j].x);
-				verts.push(-area.points[j].y);
+			for (var j = 0; j < area.polygonPoints.length; j++) {
+				verts.push(+area.polygonPoints[j].x);
+				verts.push(-area.polygonPoints[j].y);
 			}
-			area.shape = cp.PolyShape(area.body, verts, cp.vzero);
+			area.shape = new cp.PolyShape(area.body, verts, cp.vzero);
 			area.centroid = cc.pAdd(cp.centroidForPoly(verts), spawnPoint);
 			area.shape.setCollisionType(FM.TAGS.AREA);
 			area.shape.setSensor(true);
 			var fmdata = {
-					type: area.type == "cliff" ? "cliff" : "island",
+					type: area.name === "store" ? "store" : area.type === "cliff" ? "cliff" : "island",
 					terrain: (area.name == "store" ? "wintering" : area.type),
 					name: area.name,
 					pos: area.centroid
 			}
 			
 			area.shape.data = fmdata;
+			if (area.name === "store") this.world.storeTarget = area.centroid;
+			if (area.type === "cliff") this.world.cliffs.push(area.centroid);
 			area.shape.group = 0;
 			this.world.space.addStaticShape(area.shape);
 
 			if (area.type == "wetland") {
-				var particle = cc.ParticleSystem(res.Wetland_plist);
+				var particle = new cc.ParticleSystem(res.Wetland_plist);
 				particle.setPositionType(cc.ParticleSystem.TYPE_RELATIVE);
 				particle.setPosition(area.centroid);
-				this._map.addChild(particle,1000);
+				this.world._map.addChild(particle,1000);
 				particle.resetSystem();
 			}
 
 			if (FM.COLLECTABLE_TYPES[area.type]) {
-				var collectible = new Collectible(FM.COLLECTABLE_TYPES[area.type],area.centroid,this);
+				var collectible = new Collectible(FM.COLLECTABLE_TYPES[area.type],area.centroid,this.world);
 				this.world.collectibles.push(collectible);
 				this.world._map.addChild(collectible, 500);				
 			}
@@ -149,7 +152,7 @@ var Script = cc.Class.extend({
 			event: cc.EventListener.CUSTOM,
 			eventName: "min_winter",
 			callback: function () {
-				this.world.seasons.pause();
+				this.world.seasons.waitForLesson = !FM.HATCHED;
 				this.seasonListener.setEnabled(false);
 			}.bind(this)
 		});
@@ -194,6 +197,7 @@ var Script = cc.Class.extend({
 	
 	coinHint: function () {
 		this.coinListener.setEnabled(false);
+		if (this.ui.featherStore.rootNode.visible) return;
 		var uiLayer = this.ui.gameUi;
 		uiLayer.getChildByName("coinUi").setVisible(true);
 		//uiLayer.getChildByName("addCoins").setVisible(true);
@@ -249,18 +253,19 @@ var Script = cc.Class.extend({
 				cc.delayTime(1),
 				cc.fadeOut(0.2),
 				cc.moveTo(0.05,handstart),
-				cc.FadeIn(0.2));
+				cc.fadeIn(0.2));
 		hand.runAction(cc.repeatForever(sequence));
 		this.ui.addChild(this.tutorialHints, 5500);
 		this.tutorialHints.addChild(hand, 5500);
 		
 		this.hint = new cc.LabelTTF();
-		this.hint.setDimensions(400,300);
+		this.hint.setFontName("Vanilla");
+		this.hint.setDimensions(420,300);
 		this.hint.setHorizontalAlignment(cc.TEXT_ALIGNMENT_CENTER);
 		this.hint.setVerticalAlignment(cc.VERTICAL_TEXT_ALIGNMENT_CENTER);
 		this.hint.setFontSize(35);
 		this.hint.setString("SLIDE and HOLD in the direction you want to FLY");
-		this.hint.setPosition(cc.p(320,180));
+		this.hint.setPosition(cc.p(320,228));
 		this.hint.runAction(cc.repeatForever(cc.sequence(cc.scaleTo(1,1.03),cc.scaleTo(1,1))))
 		this.tutorialHints.addChild(this.hint,5500);
 		this.tapListener = cc.EventListener.create({
@@ -283,8 +288,8 @@ var Script = cc.Class.extend({
 	},
 
 	areaEntertut1: function () {
-		this.tutorialMask.runAction(cc.sequence(cc.fadeTo(1, 0), cc.CallFunc(function () {
-			this.mask.setSpriteFrame(res.Mask2_png);
+		this.tutorialMask.runAction(cc.sequence(cc.fadeTo(1, 0), cc.callFunc(function () {
+			this.mask.setTexture(res.Mask2_png);
 			this.mask.setPosition(644,1569);
 		},this)));
 
@@ -309,27 +314,12 @@ var Script = cc.Class.extend({
 		
 		var player = this.world.bird;
 		player.flapPower = 35;
-		player.maxSpeed = 350;
+		FM.MAXSPEED = 350;
 		this.featherman.teleport(cc.p(644,1569));
 		ui.setVisible(true);
 		bar.setVisible(true);
 		ui.runAction(cc.blink(2, 10));
 		bar.runAction(cc.blink(2, 10));
-		
-		this.nostaminaListener = cc.EventListener.create({
-			event: cc.EventListener.CUSTOM,
-			eventName: "no_stamina",
-			callback: function () {
-				this.ui.questWindow.show([
-                  "Oh no! You ran out of energy",
-                  "You can use feathers to refill"
-                ]);
-				this.nostaminaListener.setEnabled(false);
-			}.bind(this)
-		});
-
-		this.addListener(this.nostaminaListener);
-		cc.eventManager.addListener(this.nostaminaListener,this.world);
 		
 		this.tutorialMask.runAction(cc.sequence(cc.fadeTo(0.2, 180),cc.callFunc(this.showTut2Hints, this)));
 	},
@@ -337,7 +327,7 @@ var Script = cc.Class.extend({
 	showTut2Hints: function () {
 		this.hint.stopAllActions();
 		this.hint.setString("FLYING will drain your energy. Land on islands to recharge!");
-		this.hint.setPosition(cc.p(cc.visibleRect.center.x,180));
+		this.hint.setPosition(cc.p(cc.visibleRect.center.x,238));
 		this.hint.setVisible(true);
 		this.nextTutArea = "tut2";
 		this.stepListener.setEnabled(true);
@@ -346,14 +336,13 @@ var Script = cc.Class.extend({
 	areaEntertut2: function () {
 		this.hint.setVisible(false);
 		this.tutorialMask.runAction(cc.fadeTo(1, 0));
-		var npc = new Bird(this.space,cc.p(386,2017));
-		this.world.birds.push(npc);
-		this.world._map.addChild(npc, 1000);
-		npc.land();
-		npc.runAction(cc.blink(2,10))
-		npc.setScale(0.6);
-		npc.stamina = 15;
-		npc.setLoose();
+		this.rescue = new Bird(this.space,cc.p(386,2017));
+		this.world.addBird(this.rescue);
+		this.rescue.land();
+		this.rescue.runAction(cc.blink(2,10));
+		this.rescue.setScale(0.6);
+		this.rescue.stamina = 15;
+		this.rescue.setLoose();
 		this.ui.questWindow.show([
 		  "Hey, can you help me out with her?",
 		  "I think she is stuck!"
@@ -362,6 +351,7 @@ var Script = cc.Class.extend({
 	
 	tut3: function () {
 		this.featherman.teleport(cc.p(730,2350));
+		this.nextTutArea = "rescue";
 		this.flockJoinListener = cc.EventListener.create({
 			event: cc.EventListener.CUSTOM,
 			eventName: "flock_join",
@@ -399,9 +389,10 @@ var Script = cc.Class.extend({
 	
 	tut5: function () {
 		this.featherman.deactivate();
+		this.nextTutArea = "sticks";
 		cc.eventManager.dispatchCustomEvent("max_winter");
 		this.hint.setString("Collect 3 STICKS and LAND on CLIFFS to build your nest");
-		this.hint.setPosition(cc.p(cc.visibleRect.center.x,180));
+		this.hint.setPosition(cc.p(cc.visibleRect.center.x,238));
 		this.hint.setVisible(true);
 		
 		this.nestListener = cc.EventListener.create({
@@ -426,8 +417,9 @@ var Script = cc.Class.extend({
 	},
 	
 	tut6: function () {
+		this.nextTutArea = "egg";
 		this.hint.setString("HOLD your finger on the egg to hatch!");
-		this.hint.setPosition(cc.p(cc.visibleRect.center.x,80));
+		this.hint.setPosition(cc.p(cc.visibleRect.center.x,170));
 		this.hint.setVisible(true);
 		this.hand.setPosition(cc.p(cc.visibleRect.center.x,240));
 		this.hand.setVisible(true);
@@ -467,7 +459,7 @@ var Script = cc.Class.extend({
 	},
 	
 	tut8: function () {
-		this.world.seasons.resume();
+		this.world.seasons.waitForLesson = false;
 		FM.SEASON_SPEED = 120;
 		this.featherman.teleport(cc.p(this.world.mapWidthPx/2, 400));
 		this.createObstacles();
@@ -494,6 +486,9 @@ var Script = cc.Class.extend({
 	
 	setGoal: function () {
 		this.world.bird.hasVisitedStore = true;
+		this.coinListener.setEnabled(false);
+		this.ui.gameUi.getChildByName("coinUi").setVisible(true);
+		this.ui.gameUi.getChildByName("coinCount").setVisible(true);
 		this.nextTutArea = "store";
 		this.stepListener.setEnabled(true);
 		
@@ -528,7 +523,7 @@ var Script = cc.Class.extend({
 
 	areaStep: function (event) {
 		var data = event.getUserData();
-		if (data.area.name == this.nextTutArea) {
+		if (data.bird === this.world.bird && data.area.name == this.nextTutArea) {
 			this.stepListener.setEnabled(false);
 			this["areaEnter"+data.area.name].bind(this).call();
 		}
@@ -629,7 +624,9 @@ var Script = cc.Class.extend({
 	},
 	
 	spawnBird: function (position,scale,stamina,terrainStart) {
-		var npc = new Bird(this.space,position,terrainStart);
+		var angle = this.world.birds.length * Math.PI / 3;
+		var offset = cc.p(50 * Math.cos(angle), 50 * Math.sin(angle));
+		var npc = new Bird(this.space,cc.pAdd(position,offset),terrainStart);
 		this.world.birds.push(npc);
 		this.world._map.addChild(npc, 1000);
 		npc.land();
@@ -650,13 +647,13 @@ var Script = cc.Class.extend({
 	
 	addListener: function (listener) {
 		this.listeners.push(listener);
-		listener.retain();
+
 	},
 	
 	removeAllListeners: function () {
 		for (var i = 0; i < this.listeners.length; i++) {
 			cc.eventManager.removeListener(this.listeners[i]);
-			this.listeners[i].release();
+
 		}
 	}	
 	

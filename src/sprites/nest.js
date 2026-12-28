@@ -34,9 +34,9 @@ var Nest = cc.Sprite.extend({
 	
 	setup: function (event) {
 		var data = event.getUserData();
-		if( FM.STICKS < 3) {return};
+		if (FM.HATCHED || FM.STICKS < FM.STICKS_FOR_NEST || data.bird !== this.bird) return;
 		this.area = data.area;
-		this.scheduleUpdate();
+
 		FM.HAS_NEST = true;
 		this.setPosition(cc.p(data.area.pos));
 		this.setVisible(true);
@@ -46,14 +46,14 @@ var Nest = cc.Sprite.extend({
 	},
 	
 	reset: function () {
-		this.unscheduleUpdate();
+
 		FM.HAS_NEST = false;
 		this.setVisible(false);
 	},
 	
 	hide: function (event) {
 		var data = event.getUserData();
-		if(data.area != this.area) {return};
+		if (data.bird !== this.bird || data.area !== this.area) return;
 		cc.eventManager.dispatchCustomEvent('hatching_exit');
 	},
 	

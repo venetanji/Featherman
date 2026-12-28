@@ -12,7 +12,7 @@ var Stick = cc.Sprite.extend({
 		this.body = new cp.StaticBody();
 		this.generatePosition();
 		this.body.p = this.getPosition();
-		this.shape = cp.CircleShape(this.body, 50, cp.v(0,0));
+		this.shape = new cp.CircleShape(this.body, 50, cp.v(0,0));
 		this.shape.group = 0;
 		this.shape.setCollisionType(FM.TAGS.COLLECTIBLE);
 		this.shape.setSensor(true);
@@ -42,11 +42,11 @@ var Stick = cc.Sprite.extend({
 			}
 		}
 
-		this.setPosition(newPos);
+		this.place(newPos);
 	},
 	
-	setPosition: function (position) {
-		this._super(position);
+	place: function (position) {
+		this.setPosition(position);
 		if(this.shape) {this.space.removeShape(this.shape)};
 		this.body.p = position;
 		if(this.shape){this.space.addStaticShape(this.shape)};
@@ -65,12 +65,12 @@ var Stick = cc.Sprite.extend({
 	},
 	
 	collect: function (bird) {
-		if(!this.collided) {
+		if (!this.collided && !FM.HATCHED && FM.STICKS < FM.STICKS_FOR_NEST) {
 			FM.STICKS++;
 			FM.SCORE += FM.STICK_POINTS;
 			if (FM.SOUND) {cc.audioEngine.playEffect(res.FoodCollection_mp3, false);}
 			this.collided = true;
-			this.runAction(cc.Sequence(cc.scaleTo(0.1, 0.1, 0.1),cc.callFunc(this.hide,this)));
+			this.runAction(cc.sequence(cc.scaleTo(0.1, 0.1, 0.1),cc.callFunc(this.hide,this)));
 			if (FM.STICKS == 3) {
 				cc.eventManager.dispatchCustomEvent("sticks_collected");
 			}

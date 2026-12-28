@@ -5,6 +5,7 @@ var QuestLayer = cc.Layer.extend({
 	lastStep: 0,
 	ctor: function (world) {
 		this.world = world;
+		this.queue = [];
 		this._super();
 		var _ccs = ccs.load(res.Quest_json);
 		this.questLayer = _ccs.node;
@@ -27,13 +28,18 @@ var QuestLayer = cc.Layer.extend({
 	},
 	
 	show: function (messages, cb) {
+		if (this.open) {
+			this.queue.push([messages, cb]);
+			return;
+		}
+		this.open = true;
+		this.questLayer.stopActionByTag(101);
 		this.cb = cb;
 		
 		this.messages = messages;
 		this.currentStep = 0;
 		this.lastStep = messages.length;
-		this.world.pause();
-		FM.GAME_PAUSED = true;
+		this.world.freeze(true);
 		var action = cc.moveTo(0.5,cc.visibleRect.bottom);
 		action.easing(cc.easeIn(1));
 		this.questLayer.runAction(cc.sequence(action,cc.callFunc(function() {
@@ -58,14 +64,20 @@ var QuestLayer = cc.Layer.extend({
 	},
 
 	hide: function () {
-		this.world.resume();
-		FM.GAME_PAUSED = false;
+		this.open = false;
+		this.world.freeze(false);
 		var action = cc.moveTo(0.5,cc.p(cc.visibleRect.bottom.x, -1300));
 		action.easing(cc.easeOut(1));
-		this.questLayer.runAction(cc.sequence(cc.callFunc(function() {
-			this.grayLayer.runAction(cc.fadeTo(0.1, 0));
-		},this),action));
-		if (this.cb) {this.cb.call()}
+		this.grayLayer.runAction(cc.fadeTo(0.1, 0));
+		action.setTag(101);
+		this.questLayer.runAction(action);
+		if (this.cb) this.cb();
+		if (this.queue.length && !this.open) this.show.apply(this, this.queue.shift());
+		else if (this.onClose && !this.open) {
+			var done = this.onClose;
+			this.onClose = null;
+			done();
+		}
 	},
 	
 })

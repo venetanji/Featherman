@@ -45,7 +45,7 @@ var Featherman = cc.Sprite.extend({
     	this.deactivate();
     	this.sprinkle.stopSystem();
     	this.moveEffect.resetSystem();
-    	var sequence = cc.sequence(cc.fadeOut(.5),cc.moveTo(1,position), cc.fadeIn(1),cc.CallFunc(this.activate.bind(this), this));
+        var sequence = cc.sequence(cc.fadeOut(.5),cc.moveTo(1,position), cc.fadeIn(1),cc.callFunc(this.activate.bind(this), this));
         this.runAction(sequence);
     },
 

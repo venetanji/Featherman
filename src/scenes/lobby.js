@@ -4,7 +4,7 @@ var LobbyLayer = cc.Layer.extend({
     cc.log('Loading intro')
 		this._ccs = ccs.load(res.Lobby_json);
     cc.log('Loading level select')
-    cc.textureCache.addImageAsync(res.Loading_png);
+
 		this.levelSelect = ccs.load(res.LevelSelect_json).node;
 		this.levelSelect.setVisible(false);
 		this.levelSelect.setPosition(cc.visibleRect.center);
@@ -13,7 +13,7 @@ var LobbyLayer = cc.Layer.extend({
 		this.addChild(this.levelSelect, 20);
 		this._ccs.action.gotoFrameAndPlay(0,false);
 		var levelUi = this.levelSelect.getChildByName("Sprite_1");
-		this.shadeLayer = cc.LayerColor(cc.color(0,0,0,0));
+		this.shadeLayer = new cc.LayerColor(cc.color(0,0,0,0));
 		this.addChild(this.shadeLayer,10);
 		
 		this.infoPage = ccs.load(res.InfoPage_json).node;
@@ -26,7 +26,7 @@ var LobbyLayer = cc.Layer.extend({
 		this.settingPop.setPosition(cc.visibleRect.center);
 		this.settingPop.setVisible(false);
 		
-		MusicToggle(this.settingPop.getChildByName("Sprite_1"));
+		SettingsToggle(this.settingPop.getChildByName("Sprite_1"));
 		
 		this.addChild(this.settingPop, 30);
 		
@@ -34,15 +34,10 @@ var LobbyLayer = cc.Layer.extend({
 		this.settingPop.getChildByName("Sprite_1").getChildByName('close').addTouchEventListener(this.hideSettings, this);
 		this.infoPage.getChildByName("people").getChildByName('back').setPosition(this.infoPage.getChildByName("people").convertToNodeSpace(cc.visibleRect.topLeft));
 		this.infoPage.getChildByName("people").getChildByName('back').addTouchEventListener(this.hideInfo, this);
-		this.infoPage.getChildByName("people").getChildByName('support').addTouchEventListener(function () {
-			if(cc.sys.os == cc.sys.OS_ANDROID){
-				jsb.reflection.callStaticMethod("org/cocos2dx/javascript/AppActivity", "openUrl", "(Ljava/lang/String;)V", "https://www.indiegogo.com/projects/featherman-game-for-mobile#/story");
-			}else if(cc.sys.os == cc.sys.OS_IOS || cc.sys.os == cc.sys.OS_OSX){
-				jsb.reflection.callStaticMethod("NativeOcClass","openWebView:","https://www.indiegogo.com/projects/featherman-game-for-mobile#/story");
-			}
-		});
+		var support = this.infoPage.getChildByName("people").getChildByName("support");
+		support.setTouchEnabled(false);
+		support.setVisible(false);
 
-		
 		this._ccs.node.getChildByName("tutorial").addTouchEventListener(this.loadChapter, this);
 		levelUi.getChildByName("aviator").addTouchEventListener(this.loadChapter, this);
 		levelUi.getChildByName("juvenile").addTouchEventListener(this.loadChapter, this);
@@ -58,12 +53,12 @@ var LobbyLayer = cc.Layer.extend({
 		
 		this._ccs.node.getChildByName("arcade").addTouchEventListener(this.showLevelSelect, this);
 		
-		if (FM.MUSIC){cc.audioEngine.playMusic(res.Sunday_mp3, true)};
+
 		return true;
 	},
 	
 	dialogOpen: function () {
-		return this.infoPage.isVisible() || this.settingPop.isVisible()
+		return this.infoPage.isVisible() || this.settingPop.isVisible() || this.levelSelect.isVisible()
 	},
 	
 	showInfo: function (button, event) {
@@ -113,7 +108,8 @@ var LobbyLayer = cc.Layer.extend({
 	},
 
 	loadChapter: function (button, event) {
-		if (event != 0 || this.dialogOpen()) {return}
+		if (event != 0 || this.infoPage.isVisible() || this.settingPop.isVisible()) return;
+		if (this.levelSelect.isVisible() !== (button.getName() !== "tutorial")) return;
 		switch (button.getName()) {
 		case "tutorial":
 			FM.CURRENT_CHAPTER = FM.CHAPTERS[0];
@@ -133,8 +129,8 @@ var LobbyLayer = cc.Layer.extend({
 		var next = new GameScene();
 		
 		cc.log(button.getUserData());
-		var transition = cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
-		cc.director.replaceScene(transition);
+		var transition = new cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
+		cc.director.runScene(transition);
 	}
 
 });
@@ -145,6 +141,7 @@ var LobbyScene = cc.Scene.extend({
 	onEnter:function () {
 		this._super();
 		var layer = new LobbyLayer();
+		this.lobby = layer;
 		this.addChild(layer);
 	}
 });

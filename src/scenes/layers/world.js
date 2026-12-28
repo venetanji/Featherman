@@ -1,5 +1,18 @@
 var WorldMapLayer = cc.Layer.extend({
-  updateFilteredDelta: 0,
+  // Node.pause() only stops one node on HTML5. Freeze the whole simulation,
+  // leaving the HUD, dialogue and nest timeline responsive.
+  freeze: function (paused) {
+    FM.GAME_PAUSED = paused;
+    paused = paused || this.incubating;
+    FM.VELOCITY = cc.p(0, 0);
+    function visit(node) {
+      var method = paused ? "pauseTarget" : "resumeTarget";
+      node.scheduler[method](node);
+      node.actionManager[method](node);
+      node.getChildren().forEach(visit);
+    }
+    visit(this);
+  },
   seasonMoving: false,
   ctor:function () {
     this._super();
@@ -14,7 +27,7 @@ var WorldMapLayer = cc.Layer.extend({
     this.addChild(this._map, 100);
     
     this.sc = gcp.ShapeCache.getInstance();
-    this.sc.addShapesWithFile("res/maps/tilesets/tileshapes.plist");
+    this.sc.processData(cc.loader.getRes(res.TileShapes_plist));
     
     
     var water = new cc.LayerColor(cc.hexToColor("8ec8a2"),this.mapWidthPx, this.mapHeightPx);
@@ -190,7 +203,10 @@ var WorldMapLayer = cc.Layer.extend({
   },
   
   birdCollideEnemy: function (arbiter, space) {
-    if (this.bird.isWaterLanded()){this.shark.attack()};
+    if (this.bird.isWaterLanded() && this.findBirdByShape(arbiter.getShapes()[0]) === this.bird) {
+      this.shark.attack();
+      FM.STAMINA = Math.max(0, FM.STAMINA - 0.15 * FM.MAXSTAMINA);
+    }
   },
   
   addBird: function (bird) {
@@ -231,6 +247,7 @@ var WorldMapLayer = cc.Layer.extend({
 //    this._map.addChild(debugNode,12000);
 
     this.bird = new Player(this.space, this);
+    this.nest.bird = this.bird;
     this.shark = new Shark(this);
     this.birds.push(this.bird);
     this._map.addChild(this.bird,1000);
@@ -241,38 +258,6 @@ var WorldMapLayer = cc.Layer.extend({
     
     if (this.chapter >1 ) {Island.generateWorld(this);}
     
-    for (var i = 0; i < this.areas.length; i++) {
-      var area  = this.areas[i];
-      var spawnPoint = cc.p(area);
-      area.body = new cp.StaticBody();
-      area.body.p = cc.p(area.x,area.y);
-      var verts = [];
-      for (var j = 0; j < area.points.length; j++) {
-        verts.push(area.points[j].x);
-        verts.push(-area.points[j].y);
-      }
-      area.shape = cp.PolyShape(area.body, verts, cp.vzero);
-      area.centroid = cc.pAdd(cp.centroidForPoly(verts), spawnPoint);
-      area.shape.setCollisionType(FM.TAGS.AREA);
-      area.shape.setSensor(true);
-      this.space.addStaticShape(area.shape);
-
-      if (area.type == "wetland") {
-        var particle = cc.ParticleSystem(res.Wetland_plist);
-        particle.setPositionType(cc.ParticleSystem.TYPE_RELATIVE);
-        particle.setPosition(area.centroid);
-        this._map.addChild(particle,1000);
-        particle.resetSystem();
-      }
-      
-      if (FM.COLLECTABLE_TYPES[area.type]) {
-        var collectible = new Collectible(FM.COLLECTABLE_TYPES[area.type],area.centroid,this);
-        this.collectibles.push(collectible);
-        this._map.addChild(collectible, 1500);        
-      }
-    }
-    
-
     this.space.addCollisionHandler(FM.TAGS.BIRD, FM.TAGS.COLLECTIBLE, this.collect.bind(this), null, null, null);
     this.space.addCollisionHandler(FM.TAGS.BIRD, FM.TAGS.AREA, this.enterArea.bind(this), null, null, this.exitArea.bind(this));
     this.space.addCollisionHandler(FM.TAGS.LOOSEBIRD, FM.TAGS.BIRD, this.joinFlock.bind(this), null, null, null);
@@ -288,8 +273,10 @@ var WorldMapLayer = cc.Layer.extend({
   },
   
   update: function (dt) {
-    this.updateFilteredDelta = dt*0.15 + 0.85*this.updateFilteredDelta;
-    this.space.step(this.updateFilteredDelta);
+    // Bound travel between collision checks after a slow frame.
+    dt = Math.min(dt, 0.1);
+    var steps = Math.ceil(dt * 60);
+    for (var i = 0; i < steps; i++) this.space.step(dt / steps);
   },
   
   randomPos: function (rect) {

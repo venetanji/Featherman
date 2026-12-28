@@ -58,19 +58,24 @@ var Seasons = cc.Node.extend({
 	
 	pause: function () {
 		this._super();
-		this.winterBody.v = cp.vzero;
+		this.winterBody.setVel(cp.vzero);
 	},
 
 	update: function (dt) {
+		if (this.waitForLesson) return;
 		this.winter.setPositionY(this.winterBody.p.y - this.offset);		
 		
+		// Waiting safely at the winter store after a hatch shortens downtime.
+		var resting = FM.HATCHED && this.world.bird.isLanded() && this.world.bird.currentArea("store");
+		var speed = resting ? this.world.mapHeightPx / 4 : FM.SEASON_SPEED;
 		//winter moves down
 		if (FM.SEASON == 0 && this.winterBody.p.y > FM.SEASON_GRACE+(this.world.mapHeightPx/2)) {
-			this.winterBody.v = cp.v(0,-FM.SEASON_SPEED);
+			this.winterBody.setVel(cp.v(0,-speed));
 		} else if (FM.SEASON == 0) {   // winter reached the bottom
 			FM.SEASON = 1;
 			FM.SEASONS_PASSED++;
 			FM.STICKS = 0;
+			FM.HATCHED = false;
 			var event = new cc.EventCustom("max_winter");			
 			var seasonEvent = new cc.EventCustom("season_end");
 			cc.eventManager.dispatchEvent(event);
@@ -79,9 +84,10 @@ var Seasons = cc.Node.extend({
 	
 		//winter moves up
 		if (FM.SEASON == 1 && this.winterBody.p.y < FM.SEASON_GRACE+(this.world.mapHeightPx*1.7) ) {
-			this.winterBody.v = cp.v(0,FM.SEASON_SPEED);
+			this.winterBody.setVel(cp.v(0,speed));
 
 		} else if (FM.SEASON == 1){  // winter reached the top
+			this.winterBody.setVel(cp.vzero);
 			FM.SEASON = 0; 
 			FM.SEASONS_PASSED++;
 			var event = new cc.EventCustom("min_winter");

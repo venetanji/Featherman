@@ -6,3 +6,7 @@ package/
 frameworks/
 
 res/maps/tilesets/island/breeding.png
+
+node_modules/
+dist/
+evidence/

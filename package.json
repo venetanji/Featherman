@@ -1,0 +1,14 @@
+{
+  "name": "featherman-playtest",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "linux": "node tools/linux.mjs",
+    "test": "node tests/flight.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "playwright": "1.66.1"
+  }
+}

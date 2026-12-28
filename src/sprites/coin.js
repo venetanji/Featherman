@@ -14,7 +14,7 @@ var Coin = cc.Sprite.extend({
 		this.space = this.world.space;
 		this.body = new cp.StaticBody();		
 		this.generatePosition();
-		this.shape = cp.CircleShape(this.body, 25, cp.v(0,0));
+		this.shape = new cp.CircleShape(this.body, 25, cp.v(0,0));
 		this.shape.group = 0;
 		this.shape.setCollisionType(FM.TAGS.COLLECTIBLE);
 		this.shape.setSensor(true);
@@ -39,7 +39,7 @@ var Coin = cc.Sprite.extend({
 			}
 		}
 
-		this.setPosition(newPos);
+		this.place(newPos);
 	},
 
 	reset: function () {
@@ -49,8 +49,8 @@ var Coin = cc.Sprite.extend({
 		this.show();
 	},
 	
-	setPosition: function (position) {
-		this._super(position);
+	place: function (position) {
+		this.setPosition(position);
 		if(this.shape) {this.space.removeShape(this.shape)};
 		this.body.p = position;
 		if(this.shape){this.space.addStaticShape(this.shape)};
@@ -72,7 +72,7 @@ var Coin = cc.Sprite.extend({
 		if (this.collided) {return};
 		this.collided = true;
 		FM.COINS++;
-		this.runAction(cc.Sequence(cc.scaleTo(0.1, 0.1, 0.1),cc.callFunc(this.hide,this)));
+		this.runAction(cc.sequence(cc.scaleTo(0.1, 0.1, 0.1),cc.callFunc(this.hide,this)));
 		if (FM.SOUND) {cc.audioEngine.playEffect(res.CoinCollection_mp3, false);}
 		cc.eventManager.dispatchCustomEvent("coin_update");
 	},

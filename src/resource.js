@@ -23,7 +23,6 @@ var res = {
   ReviveMenu_json   : "res/revive.json",
   NoFeathers_json   : "res/no_feather.json",
   Store_json        : "res/feather_store.json",
-  Coinshop_json     : "res/coinshop.json",
   Victory_json      : "res/victory.json",
   
   //Obstacles
@@ -33,7 +32,6 @@ var res = {
   Spaceship_json    : "res/spaceship.json",
   Storm_json        : "res/storm.json",
   Shark_json        : "res/Shark.json",
-  Squid_json        : "res/squid.json",
 
   //Sprites
   Bird_json         : "res/bird.json",
@@ -43,12 +41,12 @@ var res = {
   
   //UI
   TutHand_json      : "res/hand.json",
-  Mask1_png         : "#maps/maptiles/chapter1/mask1.png",
-  Mask2_png         : "maps/maptiles/chapter1/mask2.png",
+  Mask1_png         : "res/maps/maptiles/chapter1/mask1.png",
+  Mask2_png         : "res/maps/maptiles/chapter1/mask2.png",
 
   Ui_json           : "res/ui.json",
   Nest_json         : "res/nest.json",
-  Vanilla_ttf       : "res/fonts/Vanilla.ttf",
+  TileShapes_plist  : "res/maps/tilesets/tileshapes.plist",
 
   //Collectibles
   Coin_json         : "res/coin_rotating.json",
@@ -75,7 +73,6 @@ var res = {
   //Sounds
   FoodCollection_mp3: "res/sound/mp3/foodcollection.mp3",
   Continue_mp3      : "res/sound/mp3/continue.mp3",
-  Sunday_mp3        : "res/sound/mp3/sunday.mp3",
   CoinCollection_mp3: "res/sound/mp3/coincollection.mp3",
   Nest_mp3          : "res/sound/mp3/nest_constructing.mp3",
   Babybird_mp3      : "res/sound/mp3/baby_birds.mp3",
@@ -96,5 +93,5 @@ for (var i = 1; i < 9 ; i++) {
 
 var g_resources = [];
 for (var i in res) {
-    g_resources.push(res[i]);
+    if (res[i].startsWith("res/")) g_resources.push(res[i]);
 }

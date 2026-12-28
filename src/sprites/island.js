@@ -67,8 +67,8 @@ Island.generateWorld = function (world) {
 	var randOffset = parseInt(cc.random0To1()*2048);
 	
 	for (i = 0; i <= world.mapWidthPx/2048 ; i++ ) {
-		var breeding  = cc.Sprite(res.Breeding_png); 	 
-		var wintering = cc.Sprite(res.Wintering_png);
+		var breeding  = new cc.Sprite(res.Breeding_png);
+		var wintering = new cc.Sprite(res.Wintering_png);
 	
 		breeding.area = {
 				type: "island",
@@ -106,7 +106,7 @@ Island.generateWorld = function (world) {
 	while (x < world.mapWidthPx) {
 
 		var cliffType = Math.ceil(cc.random0To1()*8);
-		var cliff = cc.Sprite(res["Cliff_"+cliffType]);
+		var cliff = new cc.Sprite(res["Cliff_"+cliffType]);
 		var posX = x + cc.random0To1()*200;
 		var posY = world.mapHeightPx - 300 - cc.random0To1()*600;
 		var pos = cc.p(posX, posY);
@@ -118,7 +118,7 @@ Island.generateWorld = function (world) {
 		}
 		var body = world.sc.createBodyWithName("cliff"+cliffType, world.space, nestArea, pos);
 		x =  posX + cliff.width + cc.random0To1()*100;
-		cliff.anchorPoint = world.sc.anchorPointForShape("cliff"+cliffType);
+		cliff.setAnchorPoint(world.sc.anchorPointForShape("cliff"+cliffType));
 		cliff.setPosition(pos);
 		world.cliffs.push(cliff);
 		world._map.addChild(cliff, 101);
@@ -140,10 +140,20 @@ Island.generateWorld = function (world) {
 			pos: storePos
 	}
 	
-	world.store = cc.Sprite("#maps/tilesets/STORE.png");
-	world.sc.createBodyWithName("STORE", world.space, storeArea, storePos);
+	world.store = new cc.Sprite("#maps/tilesets/STORE.png");
+
 	world.store.setAnchorPoint(0,0);
 	world.store.setPosition(storePos);
+	world.storeTarget = cc.pAdd(storePos, cc.p(world.store.width/2, world.store.height/2));
+	// The PhysicsEditor STORE polygon covers only the lower left of the sign.
+	// Match the entire visible winter stopover.
+	var shopBody = new cp.StaticBody();
+	shopBody.p = world.storeTarget;
+	var shopShape = new cp.BoxShape(shopBody, world.store.width, world.store.height);
+	shopShape.setSensor(true);
+	shopShape.setCollisionType(FM.TAGS.AREA);
+	shopShape.data = storeArea;
+	world.space.addStaticShape(shopShape);
 	world._map.addChild(world.store, 200);
 	
 	

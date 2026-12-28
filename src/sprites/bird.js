@@ -24,13 +24,13 @@ var Bird = cc.Sprite.extend({
 		this.baseMass = 1;
 		this.damping = this.baseDamping;
 		this.body = new cp.Body(this.baseMass, cp.momentForCircle(1, 0, 30, cp.v(0,0)));
-		this.shape = cp.CircleShape(this.body, 30, cp.v(0,0));
+		this.shape = new cp.CircleShape(this.body, 30, cp.v(0,0));
 		this.shape.setCollisionType(FM.TAGS.BIRD);
 		this.space.addBody(this.body);
 		this.space.addShape(this.shape);
 		this.stamina = 10;
 		this.scheduleUpdate();
-		this.body.p = position;
+		this.body.p = cp.v(position.x, position.y);
 		this.setState(SM.BIRD.SOARING);
 		this.modifiers = {};
 		this.chargeCooldown = 0;
@@ -64,7 +64,7 @@ var Bird = cc.Sprite.extend({
 		switch (state) {
 		case SM.BIRD.LANDED:
 			this.body.setMass(1000);
-			this.body.v = cp.vzero;
+			this.body.setVel(cp.vzero);
 			this.relaxJoints();
 			this.chargeCooldown = 0;
 			this.timeline.play("landinggeneral", false);
@@ -92,6 +92,7 @@ var Bird = cc.Sprite.extend({
 			
 		case SM.BIRD.WATERFLOAT:
 			this.body.setMass(10000);
+			this.relaxJoints();
 			//this.relaxJoints();
 			this.timeline.play("sealandingsit", true);
 			break; 
@@ -124,7 +125,7 @@ var Bird = cc.Sprite.extend({
 				this.flapCooldown = dt + (this.speed / (FM.MAXSPEED *3))*(1+cc.randomMinus1To1()*.2) ;
 				this.timeline.setTimeSpeed(1 - cc.clampf((this.speed - 200)/400, -0.3, 0.5) );
 			} else {
-				this.steer();
+				this.steer(dt);
 			}
 			break;
 		case SM.BIRD.SOARING:
@@ -134,7 +135,7 @@ var Bird = cc.Sprite.extend({
 					this.setState(SM.BIRD.FLYING);
 					break;
 				} else {
-					this.steer();
+					this.steer(dt);
 				}
 			}
 			
@@ -154,7 +155,7 @@ var Bird = cc.Sprite.extend({
 					break;
 				}
 			}
-			this.body.v = cp.vzero;
+			this.body.setVel(cp.vzero);
 			this.updateStamina(dt);
 			break;
 		case SM.BIRD.WATERFLOAT:
@@ -179,7 +180,7 @@ var Bird = cc.Sprite.extend({
 	},
 	
 	rigenStamina: function (dt) {
-		if (this.currentArea()) {
+		if (this.currentArea() && !this.loose) {
 			if (this.chargeCooldown < 0){
 				this.chargeCooldown = 0.15 / FM.AREA_STAMINA_MOD[this.currentArea().terrain];
 				this.updateChargeEffect();
@@ -195,12 +196,12 @@ var Bird = cc.Sprite.extend({
 		var chargeEffect = new cc.ParticleSystem(res.Recharge_plist);
 		chargeEffect.setPosition(this.getParent().convertToWorldSpace(this.getPosition()));
 		chargeEffect.setPositionType(cc.ParticleSystem.TYPE_RELATIVE);
-		cc.director.getRunningScene().uiLayer.addChild(chargeEffect,9000);
-    cc.log(this.currentArea().terrain);
+		this.getParent().getParent().addChild(chargeEffect,9000);
+
 		var charge = Math.abs(this.chargeCooldown) * FM.AREA_STAMINA_MOD[this.currentArea().terrain]*this.stamina
-		chargeEffect.runAction(cc.Sequence(cc.moveTo(0.6, dest), cc.CallFunc(function () {
+		chargeEffect.runAction(cc.sequence(cc.moveTo(0.6, dest), cc.callFunc(function () {
 			FM.STAMINA += charge; 
-		}),cc.RemoveSelf()));
+		}),cc.removeSelf()));
 	},
 	
 	burnStamina: function (dt) {
@@ -238,26 +239,7 @@ var Bird = cc.Sprite.extend({
 		this.moveAngle = 0;
 		this.timeline.setTimeSpeed(1);
 		//this.relaxJoints();
-		this.body.v = cp.vzero;
-		if (this.currentArea()) {
-			cc.eventManager.dispatchCustomEvent("bird_area_land", {bird: this, area: this.currentArea()});
-			if (FM.CURRENT_CHAPTER.N == 1) {
-				if (FM.FLOCK >= FM.CURRENT_CHAPTER.FLOCK_GOAL && this.currentArea().name == "store") {
-					cc.eventManager.dispatchCustomEvent("goal_reached");
-				}
-			} 
-			cc.log("land on: "+ this.currentArea().name)
-      
-		}
-		
-		if (this.currentArea("store")) {
-		  cc.eventManager.dispatchCustomEvent("bird_area_land", {bird: this, area: this.currentArea("store")})
-		}
-		
-		if (this.currentArea('cliff')) {
-			cc.eventManager.dispatchCustomEvent("bird_area_land", {bird: this, area: this.currentArea('cliff')});
-			cc.eventManager.dispatchCustomEvent("bird_cliff_land", {bird: this, area: this.currentArea('cliff')});
-		}
+		this.body.setVel(cp.vzero);
 		switch (this.currentTerrain()) {
 			case FM.TERRAIN.SEA:
 				if (FM.SOUND) {cc.audioEngine.playEffect(res.Float_mp3, false);}
@@ -268,8 +250,26 @@ var Bird = cc.Sprite.extend({
 				this.setState(SM.BIRD.LANDED);
 				break;			
 		}
+		// Followers may land on neighbouring tiles. Only the leader makes
+		// route decisions, starts a nest or finishes a migration.
+		if (!(this instanceof Player)) return;
+		var island = this.currentArea();
+		var cliff = this.currentArea("cliff");
+		var store = this.currentArea("store");
+		if (island) cc.eventManager.dispatchCustomEvent("bird_area_land", {bird:this, area:island});
+		if (cliff) {
+			cc.eventManager.dispatchCustomEvent("bird_area_land", {bird:this, area:cliff});
+			cc.eventManager.dispatchCustomEvent("bird_cliff_land", {bird:this, area:cliff});
+		}
+		if (store) {
+			if (FM.FLOCK >= FM.CURRENT_CHAPTER.FLOCK_GOAL) {
+				cc.eventManager.dispatchCustomEvent("goal_reached");
+			} else {
+				cc.eventManager.dispatchCustomEvent("bird_area_land", {bird:this, area:store});
+			}
+		}
 	},
-	
+
 	fly: function () {
 		if (this.currentArea()) {
 			cc.eventManager.dispatchCustomEvent("bird_area_leave", {bird: this, area: this.currentArea()})
@@ -285,7 +285,7 @@ var Bird = cc.Sprite.extend({
 	},
 
 	receiveTap: function () {
-		if (!this.isLanded()) {this.land()};
+		if (!this.isLanded() && !this.isConfused() && this.state !== SM.BIRD.HATCHING) this.land();
 	},
 	
 	receiveImpulse: function () {
@@ -293,7 +293,7 @@ var Bird = cc.Sprite.extend({
 		this.body.applyImpulse( v, cp.vzero);
 		FM.STAMINA -= this.staminaUsage;
 		FM.TOTAL_FLAPS++;
-		if (FM.SOUND ) {
+		if (FM.SOUND && this instanceof Player) {
 			if(this.flapSound){cc.audioEngine.stopEffect(this.flapSound);}
 			this.flapSound = cc.audioEngine.playEffect(res.Flap_mp3, false);}
 		this.timeline.play("flapping", false);
@@ -307,12 +307,13 @@ var Bird = cc.Sprite.extend({
 		return (cc.pLength(this.currentImpulse()) * FM.STAMINA_FLAP_BURN);
 	},
 	
-	steer: function () {
-		this.body.applyImpulse( cp.v.project(cc.pMult(this.velocity,20), cp.v.perp(cp.v.normalize(this.body.v))), cp.vzero);
+	steer: function (dt) {
+		if (this.speed < 0.01) return;
+		this.body.applyImpulse( cp.v.project(cc.pMult(this.velocity,20 * Math.min(dt * 60, 2)), cp.v.perp(cp.v.normalize(this.body.getVel()))), cp.vzero);
 	},
 	
 	adjustRotation: function () {
-		this.moveAngle = (90-cc.radiansToDegrees(cc.pToAngle(this.body.v)))%360;
+		this.moveAngle = (90-cc.radiansToDegrees(cc.pToAngle(this.body.getVel())))%360;
 	},
 	
 	applyModifiers: function () {
@@ -334,23 +335,23 @@ var Bird = cc.Sprite.extend({
 				}
 			}
 		}
-		this.body.m = this.baseMass * massMod;
+		if (!this.isLanded()) this.body.setMass(this.baseMass * massMod);
 		this.damping = this.baseDamping * dampingMod;		
 	},
 	
 	update: function (dt) {
 		this.x = this.body.p.x;
 		this.y = this.body.p.y;
-		this.body.v = cp.vmult(this.body.v, this.damping);
+		this.body.setVel(cp.v.mult(this.body.getVel(), Math.pow(this.damping, dt * 60)));
 		this.velocity = FM.VELOCITY;
-		this.speed = cp.v.len(this.body.v);
+		this.speed = cp.v.len(this.body.getVel());
 		this.userInput = cp.v.lengthsq(this.velocity) > 0.1 && !this.loose;
 		this.staminaUsage = this.getStaminaUsage();
 		this.enoughStamina = FM.STAMINA > this.staminaUsage;
 		this.belowMaxSpeed = this.speed < FM.MAXSPEED;
 		this.canFlap = this.enoughStamina && this.belowMaxSpeed;
 		this.jointPulling = Math.abs(this.getJointsImpulse()) > 0.05;
-		if (!this.enoughStamina) {
+		if (this.userInput && !this.enoughStamina) {
 			FM.STAMINA = 0
 		}
 		
@@ -370,10 +371,10 @@ var Bird = cc.Sprite.extend({
 	},
 	
 	confuse: function () {
-		if (this.isLanded()) {return}
+		if (this.isLanded() || this.isConfused() || this.state === SM.BIRD.HATCHING) return;
 		if (FM.SOUND) {this.siren = cc.audioEngine.playEffect(res.Danger_mp3, false);}
 		this.setState(SM.BIRD.CONFUSED);
-		this.runAction(cc.Sequence(
+		this.runAction(cc.sequence(
 				cc.rotateBy(0.2, 360, 360),
 				cc.rotateBy(0.2, 360, 360),
 				cc.rotateBy(0.2, 360, 360),
@@ -387,17 +388,15 @@ var Bird = cc.Sprite.extend({
 	},
 	
 	unconfuse: function () {
-		if (!this.isLanded()) {this.land()};
+		if (this.isConfused()) this.land();
 	},
 	
 	joinBird: function (bird) {
 		this.shape.setCollisionType(FM.TAGS.BIRD);
-		if (!this.outJoints[bird]) {
-			var joint = new cp.DampedSpring(this.body, bird.body, cp.v(0,0), cp.v(0,0), 100, 100, 0.9);
-			this.space.addConstraint(joint);
-			this.outJoints[bird] = joint;
-			bird.inJoints[this] = joint;
-		}
+		var joint = new cp.DampedSpring(this.body, bird.body, cp.vzero, cp.vzero, 100, 6, 0.9);
+		this.space.addConstraint(joint);
+		this.outJoints.push(joint);
+		bird.inJoints.push(joint);
 		this.loose = false;
 		this.activateJoints();
 		cc.eventManager.dispatchCustomEvent("flock_join");
@@ -410,13 +409,13 @@ var Bird = cc.Sprite.extend({
 	
 	relaxJoints: function () {
 		for ( var bird in this.outJoints ) {
-			this.outJoints[bird].setStiffness(0);
+			this.outJoints[bird].stiffness = 0;
 		}
 	},
 	
 	activateJoints: function () {
 		for ( var bird in this.outJoints ) {
-			this.outJoints[bird].setStiffness(6);
+			this.outJoints[bird].stiffness = 6;
 		}
 	},
 	

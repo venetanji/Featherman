@@ -19,7 +19,8 @@ var Hatching = cc.Layer.extend({
 			event: cc.EventListener.TOUCH_ONE_BY_ONE,
 			swallowTouches: true,
 			onTouchBegan: function (touch, event) {
-				var target = event.getCurrentTarget();  
+				if (FM.GAME_PAUSED) return false;
+				var target = event.getCurrentTarget();
 				//Get the position of the current point relative to the button
 				var locationInNode = target.convertToNodeSpace(touch.getLocation());    
 				var rect = cc.rect(-300, -300, 600, 600);
@@ -29,20 +30,23 @@ var Hatching = cc.Layer.extend({
 				}
 				return false;
 			},
+			onTouchCancelled: this.stopHatching.bind(this),
 			onTouchEnded: function (touches, event) {
-				var target = event.getCurrentTarget();  
+				if (FM.GAME_PAUSED) return false;
+				var target = event.getCurrentTarget();
 				target.getParent().stopHatching();
 				return true;
 			}
 		});
 		this.hatchListener.setEnabled(false);
-		this.hatchListener.retain();
+
 		cc.eventManager.addListener(this.hatchListener, this.hatchingUi);
 		this.hide();
 	},
 
 	startHatching: function () {
-		var frame = this.timeline.getCurrentFrame() || 0
+		if (!this.hatchingUi.isVisible() || FM.GAME_PAUSED) return;
+		var frame = this.timeline.getCurrentFrame() || 0;
 		this.timeline.gotoFrameAndPlay(0,85,frame,false);
 		this.timeline.setLastFrameCallFunc(function () {
 			this.successfulHatch();
@@ -50,8 +54,10 @@ var Hatching = cc.Layer.extend({
 	},
 
 	successfulHatch: function () {
+		this.timeline.clearLastFrameCallFunc();
 		this.hide();
-		FM.STICKS = FM.STICKS - 3;
+		FM.HATCHED = true;
+		FM.STICKS -= FM.STICKS_FOR_NEST;
 		cc.eventManager.dispatchCustomEvent('successful_hatch');
 		if (FM.SOUND) {cc.audioEngine.playEffect(res.Babybird_mp3, false)}
 	},
@@ -62,6 +68,8 @@ var Hatching = cc.Layer.extend({
 
 	show: function () {
 
+		this.world.incubating = true;
+		this.world.freeze(FM.GAME_PAUSED);
 		this.hatchListener.setEnabled(true);
 		this.hatchingUi.setVisible(true);
 		this.resume();
@@ -69,16 +77,13 @@ var Hatching = cc.Layer.extend({
 	},
 	
 	hide: function () {
+		this.world.incubating = false;
+		if (this.hatchingUi.isVisible()) this.world.freeze(false);
 		this.timeline.gotoFrameAndPause(0);
 		this.hatchListener.setEnabled(false);
 		this.hatchingUi.setVisible(false);
 		this.pause();
 		this.hatchingUi.pause();
-	},
-	
-	onExit: function () {
-		this.hatchListener.release();
-		this._super();
 	}
 });
 
@@ -98,21 +103,20 @@ var Revive = cc.Layer.extend({
 		this.rootNode.getChildByName("revive").getChildByName("home").addTouchEventListener(function (button,event) {
 			if (event == 0) {
 				var next = new LobbyScene();
-				var transition = cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
-				cc.director.replaceScene(transition);
+				var transition = new cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
+				cc.director.runScene(transition);
 				return true;
 			}
 
 		}, this);
 		
 		this.rootNode.getChildByName("revive").getChildByName("pay feather").addTouchEventListener(function (button,event) {
-			if (event == 0) {
-				FM.SOUND = this.sound;
+			if (event == 0 && FM.FEATHER_COUNT > 0) {
 				this.world.bird.useFeather();
 				this.rootNode.runAction(cc.sequence(cc.fadeOut(0.3),cc.callFunc(function () {
 					this.rootNode.setVisible(false);
 				}, this)));
-				this.world.resume();
+				this.world.freeze(false);
 				return true;
 			}
 
@@ -120,10 +124,8 @@ var Revive = cc.Layer.extend({
 	},
 
 	show: function () {
-		this.world.pause();
-		this.sound = FM.SOUND
+		this.world.freeze(true);
 		if (FM.SOUND) {cc.audioEngine.playEffect(res.Continue_mp3, false);}
-		FM.SOUND = false;
 		this.rootNode.setVisible(true);
 		this.rootNode.setOpacity(255);
 		this.timeline.play('open', false);
@@ -148,8 +150,8 @@ var NoFeathers = cc.Layer.extend({
 		this.rootNode.getChildByName("ohh").getChildByName("home").addTouchEventListener(function (button,event) {
 			if (event == 0) {
 				var next = new LobbyScene();
-				var transition = cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
-				cc.director.replaceScene(transition);
+				var transition = new cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
+				cc.director.runScene(transition);
 				return true;
 			}
 
@@ -158,27 +160,18 @@ var NoFeathers = cc.Layer.extend({
 		this.rootNode.getChildByName("ohh").getChildByName("retry").addTouchEventListener(function (button,event) {
 			if (event == 0) {
 				var next = new GameScene();
-				var transition = cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
-				cc.director.replaceScene(transition);
+				var transition = new cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
+				cc.director.runScene(transition);
 			}
 		}, this);
 		
-		this.rootNode.getChildByName("ohh").getChildByName("go").addTouchEventListener(function (button,event) {
-			if (event == 0) {
-				this.rootNode.runAction(
-					cc.sequence(
-						cc.fadeOut(0.3),
-						cc.callFunc(this.hide, this),
-						cc.callFunc(this.ui.featherStore.show, this.ui.featherStore)
-				));
-			}
-		}, this);
-		
-		
+		var go = this.rootNode.getChildByName("ohh").getChildByName("go");
+		go.setVisible(false);
+		go.setTouchEnabled(false);
 	},
 
 	show: function () {
-		this.world.pause();
+		this.world.freeze(true);
 		this.rootNode.setVisible(true);
 		this.rootNode.setOpacity(255);
 		this.timeline.play('open', false);
@@ -206,35 +199,32 @@ var Victory = cc.Layer.extend({
 		this.totalFlaps = this.rootNode.getChildByName("victory").getChildByName("score");
 		this.rootNode.getChildByName("victory").getChildByName("home").addTouchEventListener(function (button,event) {
 			if (event == 0) {
-				FM.SOUND = this.sound;
 				var next = new LobbyScene();
-				var transition = cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
-				cc.director.replaceScene(transition);
+				var transition = new cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
+				cc.director.runScene(transition);
 				return true;
 			}
 		}, this);
 		
 		this.rootNode.getChildByName("victory").getChildByName("go").addTouchEventListener(function (button,event) {
 			if (event == 0) {
-				FM.SOUND = this.sound;
-				FM.CURRENT_CHAPTER = FM.CHAPTERS[FM.CURRENT_CHAPTER.N];
+				FM.CURRENT_CHAPTER = FM.CHAPTERS[FM.CURRENT_CHAPTER.N] || FM.CURRENT_CHAPTER;
 				var next = new GameScene();
-				var transition = cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
-				cc.director.replaceScene(transition);
+				var transition = new cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
+				cc.director.runScene(transition);
 			}
 		}, this);
 	},
 
 	show: function () {
-		this.world.pause();
-		this.sound = FM.SOUND;
-		FM.SOUND = false;
+		this.world.freeze(true);
 		this.rootNode.setVisible(true);
 		this.rootNode.setOpacity(255);
 		this.timeline.play("open", false);
 		this.flockSize.setString(FM.FLOCK);
 		this.totalFlaps.setString(FM.TOTAL_FLAPS);
 		this.timeline.setLastFrameCallFunc(function () {
+			this.timeline.clearLastFrameCallFunc();
 			this.timeline.play("spin", true);
 		}.bind(this))
 	}
@@ -269,7 +259,7 @@ var FeatherStore = cc.Layer.extend({
 			this['feather'+i].feathers = this.feathers[i-1];
 			this['feather'+i].price = this.prices[i-1];
 			this['feather'+i].addTouchEventListener(function (button,event) {
-				if (event == 0) {
+				if (event == 0 && FM.COINS >= button.price) {
 					FM.FEATHER_COUNT += button.feathers;
 					FM.COINS -= button.price;
 				}
@@ -304,14 +294,14 @@ var FeatherStore = cc.Layer.extend({
 	
 	show: function () {
 		this.updateButtons();
-		this.world.pause();
+		this.world.freeze(true);
 		this.rootNode.setVisible(true);
 		this.rootNode.setOpacity(255);
 		this.timeline.play("open", false);
 	},
 	
 	hide: function () {
-		this.world.resume();
+		this.world.freeze(false);
 		this.rootNode.setVisible(false);
 		this.rootNode.setOpacity(255);
 	}
@@ -322,7 +312,7 @@ var Pause = cc.Layer.extend({
 		this._super();
 		this.world = world;
 		var _ccs = ccs.load(res.PauseMenu_json);
-		this.shadeLayer = cc.LayerColor(cc.color(0,0,0,0));
+		this.shadeLayer = new cc.LayerColor(cc.color(0,0,0,0));
 		this.addChild(this.shadeLayer,10);
 		this.rootNode = _ccs.node;
 		this.timeline = _ccs.action;
@@ -338,8 +328,8 @@ var Pause = cc.Layer.extend({
 		pauseNode.getChildByName("home").addTouchEventListener(function (button,event) {
 			if (event == 0) {
 				var next = new LobbyScene();
-				var transition = cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
-				cc.director.replaceScene(transition);
+				var transition = new cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
+				cc.director.runScene(transition);
 				return true;
 			}
 
@@ -348,20 +338,20 @@ var Pause = cc.Layer.extend({
 		pauseNode.getChildByName("retry").addTouchEventListener(function (button,event) {
 			if (event == 0) {
 				var next = new GameScene();
-				var transition = cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
-				cc.director.replaceScene(transition);
+				var transition = new cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
+				cc.director.runScene(transition);
 			}
 		}, this);
 		
 		pauseNode.getChildByName("play").addTouchEventListener(this.hide, this);
 
-		MusicToggle(pauseNode);
+		SettingsToggle(pauseNode);
 		
 	},
 	
 	show: function () {
 		FM.GAME_PAUSED = true;
-		this.world.pause();
+		this.world.freeze(true);
 		this.shadeLayer.runAction(cc.fadeTo(0.2,180));
 		this.rootNode.setVisible(true);
 		this.rootNode.setOpacity(255);
@@ -372,47 +362,45 @@ var Pause = cc.Layer.extend({
 	hide: function () {
 		FM.GAME_PAUSED = false;
 		this.shadeLayer.runAction(cc.fadeTo(0.2,0));
-		this.world.resume();
+		this.world.freeze(false);
 		this.rootNode.setVisible(false);
 		this.rootNode.setOpacity(255);
 	}
 });
 
 
-var MusicToggle = function (node) {
-		var musicOn = node.getChildByName("m-on");
-		var musicOff = node.getChildByName("m-off");
-		var soundOn = node.getChildByName("s-on");
-		var soundOff = node.getChildByName("s-off");
-		
-		FM.MUSIC ? musicOff.setVisible(false) : musicOn.setVisible(false);
-		FM.SOUND ? soundOff.setVisible(false) : soundOn.setVisible(false);
-		
-		var toggleMusic = function (button,event) {
-			if (event != 0) {return}
-			FM.MUSIC = !FM.MUSIC;
-			if (FM.MUSIC) {
-				musicOff.setVisible(false);
-				musicOn.setVisible(true);
-				cc.audioEngine.playMusic(res.Sunday_mp3, true);
-			} else {
-				musicOn.setVisible(false);
-				musicOff.setVisible(true);
-				cc.audioEngine.stopMusic();
+var SettingsToggle = function (node) {
+		// The panel artwork has a baked-in music label. Cover it in both
+		// original panels and use that switch for the route compass.
+		var on = node.getChildByName("m-on");
+		var plate = new cc.LayerColor(cc.color(179, 219, 207), 150, 55);
+		plate.setPosition(on.x - 177, on.y - 28);
+		node.addChild(plate, 10);
+		var title = new cc.LabelTTF("Guide", "Vanilla", 36);
+		title.setColor(cc.color(33, 75, 61));
+		title.setPosition(75, 28);
+		plate.addChild(title);
+		function bind(prefix, key) {
+			var yes = node.getChildByName(prefix + "-on");
+			var no = node.getChildByName(prefix + "-off");
+			function render() {
+				yes.setVisible(FM[key]);
+				no.setVisible(!FM[key]);
 			}
+			function toggle(button, event) {
+				if (event !== 0) return;
+				FM[key] = !FM[key];
+				try {
+					localStorage.setItem("featherman." + key.toLowerCase(), FM[key] ? "on" : "off");
+				} catch (_) {}
+				render();
+			}
+			yes.addTouchEventListener(toggle, yes);
+			no.addTouchEventListener(toggle, no);
+			render();
+		}
+		bind("m", "GUIDE");
+		bind("s", "SOUND");
 
-		}
-		
-		var toggleSound = function (button,event) {
-			if (event != 0) {return}
-			FM.SOUND = !FM.SOUND;
-			FM.SOUND ? soundOff.setVisible(false) : soundOn.setVisible(false);
-			FM.SOUND ? soundOn.setVisible(true)   : soundOff.setVisible(true);
-		}
-		
-		musicOn.addTouchEventListener(toggleMusic, musicOn);
-		musicOff.addTouchEventListener(toggleMusic, musicOff);
-		soundOn.addTouchEventListener(toggleSound, soundOn);
-		soundOff.addTouchEventListener(toggleSound, soundOff);
 	};
 

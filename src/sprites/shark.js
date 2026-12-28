@@ -7,14 +7,14 @@ var Shark = cc.Sprite.extend({
         this.runAction(this.timeline);
         this.space = world.space;
         this.world = world;
-        this.world._map.addChild(this, 50);
+        this.world._map.addChild(this, 150);
         this.setCascadeOpacityEnabled(true);
         this.setScale(0.8);
         this.baseMass = 1;
         this.damping = this.baseDamping;
         this.body = new cp.Body(50, 10);
         this.body.p = cc.p(-100,-100);
-        this.shape = cp.CircleShape(this.body, 3, cp.v(0,0));
+        this.shape = new cp.CircleShape(this.body, 3, cp.v(0,0));
         this.shape.setCollisionType(FM.TAGS.ENEMY);
         this.shape.group = 0;
         this.shape.setSensor(true);
@@ -37,7 +37,7 @@ var Shark = cc.Sprite.extend({
     
   	reposition: function () {
   		this.body.resetForces();
-  		this.body.v = cp.vzero;
+        this.body.setVel(cp.vzero);
   		var birdPos = this.world.bird.body.p;
   		var newPos = cc.pAdd(birdPos, cc.pMult(cc.pNormalize(cc.p(cc.randomMinus1To1(),cc.randomMinus1To1())), 1000 + cc.random0To1()*100));	
   		var birdDirection = cc.pSub(birdPos,newPos);
@@ -46,14 +46,14 @@ var Shark = cc.Sprite.extend({
   		var popAction = cc.fadeIn(0.3);
   		this.runAction(popAction);
   		this.body.applyForce(cc.pMult(birdDirection, this.speed+this.speed*cc.randomMinus1To1()*0.1), cp.vzero);
-      this.setRotation((180-cc.radiansToDegrees(cc.pToAngle(this.body.getForce())))%360);
+      this.setRotation((180-cc.radiansToDegrees(cc.pToAngle(this.body.f)))%360);
       this.timeline.play('sharkswim',true);
   	},
     
     attack: function () {
         this.setRotation(0);
         this.body.resetForces();
-        this.body.v = cp.vzero;
+        this.body.setVel(cp.vzero);
         this.timeline.play("sharkbite",false);
         this.timeline.setLastFrameCallFunc(function () {
           this.reposition();

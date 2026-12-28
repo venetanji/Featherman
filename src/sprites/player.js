@@ -24,29 +24,18 @@ var Player  = Bird.extend({
 	useFeather: function () {
 		FM.FEATHER_COUNT--;
 		FM.STAMINA = FM.MAXSTAMINA;
-		this.scheduleUpdate();
+		this.setState(SM.BIRD.SOARING);
 	},
 	
 	update: function (dt) {
 		this._super(dt);
 		FM.STAMINA = cc.clampf(FM.STAMINA, 0, FM.MAXSTAMINA);
-//		FM.STAMINA = 0;
-//		FM.MAXSTAMINA = 0;
-		
-
-		if (FM.STAMINA == 0 ) {
-			var stuck = true;
-			for (var i = 0; i < this.flock.length; i++) {
-				stuck = this.flock[i].isLanded() ? stuck && true : false;
-			}
-			if (stuck) {
-				cc.eventManager.dispatchCustomEvent("no_stamina");
-				this.unscheduleUpdate();
-			}
-		}
-		
+		if (FM.STAMINA > 0 || FM.GAME_PAUSED || !this.isLanded()) return;
+		// An exhausted flock on safe ground can still recover naturally.
+		if (this.currentArea() && !this.inWinter) return;
+		cc.eventManager.dispatchCustomEvent("no_stamina");
 	},
-	
+
 	updateFlock: function () {
 		FM.FLOCK = this.flock.length;
 		var stamina = 0;
@@ -70,11 +59,13 @@ var Player  = Bird.extend({
 	},
 	
 	onSuccessfulHatch: function (event) {
+		this.setState(SM.BIRD.LANDED);
 		for (var i = 0; i < FM.CURRENT_CHAPTER.EGGS_PER_BATCH; i++) {
-			var npc = new Bird(this.space, cc.pAdd(this.getPosition(), cc.p(80,0)), FM.TERRAIN.BREEDING);
+			var npc = new Bird(this.space, cc.pAdd(this.getPosition(), cc.p(80, (i - 1) * 65)), FM.TERRAIN.BREEDING);
 			npc.setScale(0.4);
 			npc.stamina = 10;
 			this.world.addBird(npc);
+			npc.land();
 			npc.joinBird(this);
 			this.flock.push(npc);
 			this.updateFlock();

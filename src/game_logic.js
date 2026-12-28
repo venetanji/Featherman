@@ -49,6 +49,9 @@ FM.reset = function () {
   FM.VELOCITY = cc.p(0,0);
   FM.GAME_PAUSED = false;
   FM.SEASONS_PASSED = 0;
+  FM.HATCHED = false;
+  FM.COINS = 10;
+  FM.MAXSPEED = 250;
   FM.SCORE = 0;
   FM.FLOCK_GROWTH = 0;
   FM.HAS_NEST = false;
@@ -72,7 +75,11 @@ FM.reset = function () {
 
 
 FM.SOUND = true;
-FM.MUSIC = false;
+FM.GUIDE = true;
+try {
+  FM.SOUND = localStorage.getItem("featherman.sound") !== "off";
+  FM.GUIDE = localStorage.getItem("featherman.guide") !== "off";
+} catch (_) { /* Private browsing can disable storage. */ }
 
 FM.COLLECTABLE_TYPES = {
     ocean: ["fish","crab"],
@@ -211,7 +218,7 @@ FM.CHAPTERS = [
                    AIRPLANE: 2
                  }
                },
-               {   // CHAPTER 3
+               {   // CHAPTER 4
                  N: 4,
                  HEIGHT:16384,
                  WIDTH: 8192,

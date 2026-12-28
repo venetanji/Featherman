@@ -23,7 +23,8 @@ var UILayer = cc.Layer.extend({
 		this.pauseButton.setPosition(cc.pSub(cc.visibleRect.topRight,cc.p(2,2)));
 		
 		this.mileage = this.gameUi.getChildByName("flaps");
-		this.mileage.setPosition(this.gameUi.convertToNodeSpace(cc.visibleRect.bottomLeft));
+		this.mileage.setVisible(false);
+		this.gameUi.getChildByName("flockUi").getChildByName("level").setString("LEVEL " + FM.CURRENT_CHAPTER.N);
 
 		
 		this.pauseLayer = new Pause(world);
@@ -33,19 +34,9 @@ var UILayer = cc.Layer.extend({
 		this.hatchingUi = new Hatching(world);
 		this.victory = new Victory(world);
 		this.featherStore = new FeatherStore(world);
-		this.coinShop = new CoinShop(world);
-		
-		this.gameUi.getChildByName("purchase").addTouchEventListener(function (button,event) {
-			if (event == 0) {
-				this.coinShop.show();
-			}
-		}, this);
-    
-    
-    sdkbox.IAP.init();
-    sdkbox.IAP.setDebug(true);
-    sdkbox.IAP.setListener(this.coinShop);
-		
+		var purchase = this.gameUi.getChildByName("purchase");
+		purchase.setTouchEnabled(false);
+		purchase.setVisible(false);
 		cc.log("Loading Game UI...");
 		this.addChild(this.gameUi, 6000);
     cc.log("Loading Pause Button...");
@@ -64,8 +55,6 @@ var UILayer = cc.Layer.extend({
 		this.addChild(this.victory,6500);
     cc.log("Loading Feather Store...");
 		this.addChild(this.featherStore, 6500);
-    cc.log("Loading Coin Shop...");
-		this.addChild(this.coinShop, 6500);
 		this.coinUpdate();
 		this.scheduleUpdate();
 		
@@ -85,8 +74,9 @@ var UILayer = cc.Layer.extend({
 				var rect = cc.rect(0, 0, s.width, s.height);
 				if (cc.rectContainsPoint(rect, locationInNode)) {
 					if (!FM.GAME_PAUSED) {
+						this.hatchingUi.stopHatching();
 						this.pauseLayer.show();
-					} else {
+					} else if (this.pauseLayer.rootNode.isVisible()) {
 						this.pauseLayer.hide();
 					} 
 					return true;
@@ -100,6 +90,7 @@ var UILayer = cc.Layer.extend({
 			swallowTouches: true,
 			onTouchBegan: this.setVelocityOrigin,
 			onTouchMoved: this.setVelocity,
+			onTouchCancelled: function () { FM.VELOCITY = cc.p(0,0); },
 			onTouchEnded: this.resetVelocity
 		});
 		
@@ -123,7 +114,7 @@ var UILayer = cc.Layer.extend({
 			event: cc.EventListener.CUSTOM,
 			eventName: "no_stamina",
 			callback: function () {
-				FM.FEATHER_COUNT > 0 ? this.revive.show() : this.victory.show();
+				FM.FEATHER_COUNT > 0 ? this.revive.show() : this.nofeathers.show();
 			}.bind(this)
 		});
 		
@@ -143,9 +134,12 @@ var UILayer = cc.Layer.extend({
 			event: cc.EventListener.CUSTOM,
 			eventName: "bird_area_land",
 			callback: function (event) {
-				cc.log(event.getUserData().area.type);
-				if (event.getUserData().area.type != "store" || this.featherStore.rootNode.isVisible()) {return};
-				this.featherStore.show();
+				if (event.getUserData().area.type !== "store") return;
+				// Let the tutorial guide finish before opening the coin exchange.
+				this.scheduleOnce(function () {
+					if (this.questWindow.open) this.questWindow.onClose = this.featherStore.show.bind(this.featherStore);
+					else this.featherStore.show();
+				}, 0);
 			}.bind(this)
 		})
 
@@ -165,12 +159,14 @@ var UILayer = cc.Layer.extend({
 	
 	setVelocityOrigin: function (touch, event) {
 		var target = event.getCurrentTarget();
+		if (FM.GAME_PAUSED || target.hatchingUi.hatchingUi.isVisible()) return false;
 		target.velocityOrigin = touch.getLocation();
 		return true;
 	},
 	
 	setVelocity: function (touch, event) {
 		var target = event.getCurrentTarget();
+		if (FM.GAME_PAUSED) return false;
 		var distance = cc.pSub(touch.getLocation(),target.velocityOrigin);
 		if (cc.pLength(distance) > 40) {
 			FM.VELOCITY = cc.pNormalize(distance);
@@ -180,7 +176,7 @@ var UILayer = cc.Layer.extend({
 	},
 
 	resetVelocity: function (touch, event) {
-		if (cp.v.lengthsq(FM.VELOCITY) < 0.1) {
+		if (!FM.GAME_PAUSED && cp.v.lengthsq(FM.VELOCITY) < 0.1) {
 			var event = new cc.EventCustom("flock_stop");
 			cc.eventManager.dispatchEvent(event); 
 		}
@@ -189,30 +185,15 @@ var UILayer = cc.Layer.extend({
 	},
 	
 	update: function (dt) {
-		if (this.staminaDisplay != FM.STAMINA) {
-			var diff = FM.STAMINA - this.staminaDisplay;
-			if (diff > 0.3*FM.MAXSTAMINA || diff < 0.3*FM.MAXSTAMINA) { 
-				this.staminaDisplay += dt*3*diff;
-			} else { // stamina within threshold
-				if (this.staminaDisplay > FM.STAMINA + 0.03*FM.MAXSTAMINA) {
-					this.staminaDisplay -= dt*0.3*FM.MAXSTAMINA;
-				} else if (this.staminaDisplay < FM.STAMINA - 0.03*FM.MAXSTAMINA) {
-					this.staminaDisplay += dt*0.3*FM.MAXSTAMINA;
-				} else { // stamina within threshold
-					this.staminaDisplay = FM.STAMINA;
-				}
-
-			}
-		}
-		
+		this.staminaDisplay += Math.min(1, dt * 5) * (FM.STAMINA - this.staminaDisplay);
 		if (FM.STAMINA < 0.3*FM.MAXSTAMINA && !this.staminaBlinking) {
 			this.staminaBlinking = true;
 			
 			this.staminaBar.setColor(cc.color(240, 10, 10, 255));
-			this.staminaBar.runAction(cc.RepeatForever(cc.blink(0.3, 1)));
-			this.staminaBar.runAction(cc.RepeatForever(
-					cc.sequence(cc.CallFunc(function (){
-				if (FM.SOUND) {cc.audioEngine.playEffect(res.Siren_mp3, false)};
+			this.staminaBar.runAction(cc.repeatForever(cc.blink(0.3, 1)));
+			this.staminaBar.runAction(cc.repeatForever(
+					cc.sequence(cc.callFunc(function (){
+				if (!FM.GAME_PAUSED && FM.SOUND) cc.audioEngine.playEffect(res.Siren_mp3, false);
 			}
 			), cc.delayTime(1))));
 		} else if (FM.STAMINA > 0.3*FM.MAXSTAMINA && this.staminaBlinking) {

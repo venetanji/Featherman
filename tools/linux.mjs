@@ -1,0 +1,17 @@
+import "./build.mjs";
+import {cpSync, mkdirSync, rmSync, renameSync, chmodSync} from "node:fs";
+import path from "node:path";
+import {execFileSync} from "node:child_process";
+import electron from "electron";
+if (process.platform !== "linux" || process.arch !== "x64") throw Error("Build on Linux x86_64");
+const dir = "dist/Featherman", runtime = dir+"/runtime", app = runtime+"/resources/app";
+rmSync(dir,{recursive:true,force:true});
+mkdirSync(dir, {recursive:true});
+cpSync(path.dirname(electron),runtime,{recursive:true,filter:f=>!f.endsWith("default_app.asar")});
+renameSync(runtime+"/electron",runtime+"/featherman");
+cpSync("desktop/Featherman",dir+"/Featherman");
+chmodSync(dir+"/Featherman",0o755);
+mkdirSync(app, {recursive:true});
+for (const file of ["main.cjs","package.json"]) cpSync("desktop/"+file,app+"/"+file);
+cpSync("dist/web", app+"/web", {recursive:true});
+execFileSync("tar",["-czf","dist/Featherman-linux-x86_64.tar.gz","-C","dist","Featherman"]);

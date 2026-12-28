@@ -5,6 +5,7 @@ var Obstacle = cc.Sprite.extend({
 		this._super();
 		this.size = size;
 		this.setMagnitude();
+		this.id = world.obstacles.length;
 		this.world = world;
 		this.space = world.space;
 		this._ccs = ccs.load(type);
@@ -12,7 +13,7 @@ var Obstacle = cc.Sprite.extend({
 		if (this.timeline) {this._ccs.node.runAction(this.timeline);}
 		this.addChild(this._ccs.node, 2000);
 		this.body = new cp.Body(1, 1);
-		this.shape = cp.CircleShape(this.body, this.size*this.magnitude, cp.v(0,0));
+		this.shape = new cp.CircleShape(this.body, this.size*this.magnitude, cp.v(0,0));
 		this.body.p = cc.p(-100,-100);
 		this.space.addBody(this.body);
 		this.shape.setCollisionType(FM.TAGS.OBSTACLE);
@@ -39,7 +40,7 @@ var Obstacle = cc.Sprite.extend({
 	
 	reposition: function () {
 		this.body.resetForces();
-		this.body.v = cp.vzero;
+		this.body.setVel(cp.vzero);
 		var birdPos = this.world.bird.body.p;
 		var newPos = cc.pAdd(birdPos, cc.pMult(cc.pNormalize(cc.p(cc.randomMinus1To1(),cc.randomMinus1To1())), 500 + cc.random0To1()*1000));	
 		var randomDirection = cc.p(cc.randomMinus1To1(),cc.randomMinus1To1());
@@ -70,11 +71,11 @@ var Rain = Obstacle.extend({
 	
 	onBirdEnter: function (bird) {
 		this.timeline.play("hit", true);
-		bird.modifiers[this]= {damping: 0.93};
+		bird.modifiers[this.id]= {damping: 0.93};
 	},
 		
 	onBirdExit: function (bird) {
-		delete bird.modifiers[this];
+		delete bird.modifiers[this.id];
 	}
 })
 
@@ -87,7 +88,7 @@ var Typhoon = Obstacle.extend({
 
 	onBirdEnter: function (bird) {
 		this.timeline.play("hit", false);
-		if (bird.isLanded()) {return}
+		if (bird.isLanded() || bird.state === SM.BIRD.HATCHING) return;
 		var randomDirection = cc.p(cc.randomMinus1To1(),cc.randomMinus1To1());
 		bird.body.applyImpulse(cc.pMult(randomDirection, 1000), cp.vzero);
 		FM.STAMINA -= .30*bird.stamina;
@@ -103,7 +104,7 @@ var Spaceship = Obstacle.extend({
 	},
 
 	onBirdEnter: function (bird) {
-		if (bird.isLanded()) {return}
+		if (bird.isLanded() || bird.state === SM.BIRD.HATCHING) return;
 		this._ccs.node.getChildByName("Particle_1").resetSystem();
 		var randomDirection = cc.p(cc.randomMinus1To1(),cc.randomMinus1To1());
 		bird.body.applyImpulse(cc.pMult(randomDirection, 1500), cp.vzero);
@@ -125,14 +126,14 @@ var Airplane = Obstacle.extend({
 	},
 	
 	onBirdEnter: function (bird) {
-		if (bird.isLanded()) {return}
+		if (bird.isLanded() || bird.state === SM.BIRD.HATCHING) return;
 		var randomDirection = cc.p(cc.randomMinus1To1(),cc.randomMinus1To1());
 		bird.body.applyImpulse(cc.pMult(randomDirection, 1000), cp.vzero);
 		bird.confuse();
 	},
 	
 	didReposition: function () {
-		this.setRotation((90-cc.radiansToDegrees(cc.pToAngle(this.body.getForce())))%360);
+		this.setRotation((90-cc.radiansToDegrees(cc.pToAngle(this.body.f)))%360);
 	}
 })
 
@@ -142,7 +143,7 @@ var Storm = Obstacle.extend({
 	},
 
 	onBirdEnter: function (bird) {
-		if (bird.isLanded()) {return}
+		if (bird.isLanded() || bird.state === SM.BIRD.HATCHING) return;
 		this.timeline.play("hit", false);
 		var randomDirection = cc.p(cc.randomMinus1To1(),cc.randomMinus1To1());
 		bird.body.applyImpulse(cc.pMult(randomDirection, 1500), cp.vzero);
