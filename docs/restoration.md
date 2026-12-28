@@ -16,6 +16,10 @@ At the original HTTP entry point, Chromium displayed the Hagao intro. The scene 
 
 These are private in-game screenshots, not footage from a phone release. The baseline image shows the actual failure at the end of the fade.
 
+The extracted Linux launcher at a simulated 1280 × 800 viewport keeps the original portrait playfield between controls and migration hints.
+
+![Linux lobby at 1280 × 800](screens/linux.png)
+
 ## Behavioral repairs
 
 - Browser scene and action APIs, velocity accessors, real shape constructors, spring stiffness, polygon coordinates, detached body positions and shape-data preload now match the tracked engine. One unnamed empty body in the PhysicsEditor plist has a harmless name so the HTML5 parser can read it.

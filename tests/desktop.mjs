@@ -29,6 +29,7 @@ try {
     await page.waitForFunction(()=>window.cc?.director?.getRunningScene()?.lobby);
     assert.equal(page.url(),"featherman://play/index.html");
     assert.equal(await page.evaluate(()=>typeof window.require),"undefined");
+    await page.setViewportSize({width:1280, height:800});
     await page.waitForTimeout(800);
     await page.screenshot({path:"evidence/linux-lobby.png"});
     await page.keyboard.press("Enter");
@@ -44,6 +45,11 @@ try {
     await page.reload();
     await page.waitForFunction(()=>window.cc?.director?.getRunningScene()?.lobby);
     await page.waitForTimeout(800);
+    const canvas=await page.locator("#gameCanvas").boundingBox();
+    const overlay=await page.locator("#overlay").boundingBox();
+    for (const property of ["x","y","width","height"]) {
+        assert.ok(Math.abs(canvas[property]-overlay[property])<2, "HUD alignment at 1280 × 800: "+property);
+    }
     await page.evaluate(fs.readFileSync("tests/seed.js","utf8"));
     await page.keyboard.press("Enter");
     await page.waitForFunction(()=>cc.director.getRunningScene().script);

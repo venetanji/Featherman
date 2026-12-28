@@ -172,7 +172,7 @@ var Controls = (function () {
                     show(chapters[FM.CURRENT_CHAPTER.N - 1] + " complete · " + Math.floor(FM.SCORE) + " points",
                         FM.CURRENT_CHAPTER.N === 4 ? "Play again or return home" : "Continue to " + chapters[FM.CURRENT_CHAPTER.N]);
                 } else if (ui && ui.featherStore.rootNode.visible) {
-                    show("Winter store · " + FM.COINS + " coins", "1 feather for 10  ·  3 for 25  ·  5 for 40");
+                    show("Winter store · " + FM.COINS + (FM.COINS === 1 ? " coin" : " coins"), "1 feather for 10  ·  3 for 25  ·  5 for 40");
                 } else if (ui && ui.pauseLayer.rootNode.visible) {
                     show("Slide and hold to fly · Tap to land", "Move with arrows or stick · A / Space to land or hatch");
                 } else if (ui && ui.revive.rootNode.visible) {
