@@ -21,7 +21,7 @@ app.whenReady().then(() => {
     session.defaultSession.webRequest.onBeforeRequest({urls:["http://*/*","https://*/*","ws://*/*","wss://*/*"]},
         (_, reply) => reply({cancel:true}));
     game = new BrowserWindow({
-        width: 1100, height: 800, minWidth: 360, minHeight: 540,
+        width: 1100, height: 800, icon: path.join(__dirname, "../../../artwork/icon.png"), minWidth: 360, minHeight: 540,
         backgroundColor: "#193745", title:"Featherman", autoHideMenuBar:true,
         fullscreen: process.argv.includes("--fullscreen") || !!process.env.SteamGameId,
         webPreferences: {sandbox:true, contextIsolation:true, nodeIntegration:false}

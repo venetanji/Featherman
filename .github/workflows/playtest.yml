@@ -15,6 +15,8 @@ jobs:
   verify:
     if: github.event.repository.private && github.repository == 'venetanji/Featherman'
     runs-on: ubuntu-22.04
+    env:
+      CHROME: /usr/bin/google-chrome
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -46,8 +48,6 @@ jobs:
       - name: Build offline distributions
         run: npm run linux
       - name: Test web migrations
-        env:
-          CHROME: /usr/bin/google-chrome
         run: npm test
       - name: Verify the extracted Linux launcher
         run: |

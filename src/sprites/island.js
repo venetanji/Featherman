@@ -34,15 +34,15 @@ var Island = cc.Sprite.extend({
 	},
 	
 	randomSet: function () {
-		return Math.ceil(cc.random0To1()*FM.ISLAND_SETS.length);
+		return Math.ceil(FM.random()*FM.ISLAND_SETS.length);
 	},
 	
 	randomIslandShape: function () {
-		return Math.ceil(cc.random0To1()*FM.ISLAND_SETS[this.set-1].ISLANDS);
+		return Math.ceil(FM.random()*FM.ISLAND_SETS[this.set-1].ISLANDS);
 	},
 	
 	randomTerrain: function () {
-		var codeIdx = Math.ceil(cc.random0To1()*FM.ISLAND_SETS[this.set-1].TERRAINS.length);
+		var codeIdx = Math.ceil(FM.random()*FM.ISLAND_SETS[this.set-1].TERRAINS.length);
 		return FM.ISLAND_SETS[this.set-1].TERRAINS[codeIdx-1];
 	}
 });
@@ -53,18 +53,18 @@ Island.generateWorld = function (world) {
 	while(y < world.mapHeightPx - 1800) {
 		var x = -100;
 		while (x < world.mapWidthPx-200) {
-			if (cc.random0To1()<0.2) {
-				x += cc.random0To1()*200;
+			if (FM.random()<0.2) {
+				x += FM.random()*200;
 				continue;
 			}
-			var island = new Island(world, cc.p(x, y + cc.randomMinus1To1()*200))
+			var island = new Island(world, cc.p(x, y + FM.randomSigned()*200))
 			world.islands.push(island);
-			x += cc.random0To1()*400 + island.width;
+			x += FM.random()*400 + island.width;
 		}
-		y += cc.random0To1()*400 + island.height;
+		y += FM.random()*400 + island.height;
 	}
 
-	var randOffset = parseInt(cc.random0To1()*2048);
+	var randOffset = parseInt(FM.random()*2048);
 	
 	for (i = 0; i <= world.mapWidthPx/2048 ; i++ ) {
 		var breeding  = new cc.Sprite(res.Breeding_png);
@@ -105,10 +105,10 @@ Island.generateWorld = function (world) {
 	var x = 0;
 	while (x < world.mapWidthPx) {
 
-		var cliffType = Math.ceil(cc.random0To1()*8);
+		var cliffType = Math.ceil(FM.random()*8);
 		var cliff = new cc.Sprite(res["Cliff_"+cliffType]);
-		var posX = x + cc.random0To1()*200;
-		var posY = world.mapHeightPx - 300 - cc.random0To1()*600;
+		var posX = x + FM.random()*200;
+		var posY = world.mapHeightPx - 300 - FM.random()*600;
 		var pos = cc.p(posX, posY);
 		var nestArea = {
 				type: "cliff",
@@ -117,7 +117,7 @@ Island.generateWorld = function (world) {
 				pos: pos
 		}
 		var body = world.sc.createBodyWithName("cliff"+cliffType, world.space, nestArea, pos);
-		x =  posX + cliff.width + cc.random0To1()*100;
+		x =  posX + cliff.width + FM.random()*100;
 		cliff.setAnchorPoint(world.sc.anchorPointForShape("cliff"+cliffType));
 		cliff.setPosition(pos);
 		world.cliffs.push(cliff);

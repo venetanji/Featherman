@@ -10,15 +10,43 @@
     @font-face { font-family: Vanilla; src: url(fonts/nunito.woff2) }
     @font-face { font-family: "Helvetica LT"; src: url(fonts/nunito.woff2) }
     @font-face { font-family: "Helvetica Textbook LT Bold"; src: url(fonts/nunito.woff2) }
-    body { margin: 0; background: #193745; touch-action: none; user-select: none }
+    body { margin: 0; background: linear-gradient(165deg,#193747,#1e5055 64%,#245f5c); touch-action: none; user-select: none }
     #overlay { pointer-events:none; position:fixed; z-index:100; inset:0; margin:auto; width:min(100vw,62.5vh); height:min(100vh,160vw); font: min(4vw,2.5vh)/1.2 Vanilla,sans-serif; text-align:center; color:#fff9eb }
     #focus { position:absolute; border: .18em solid #fff4ad; transform:translate(-50%,-50%); border-radius:2em; box-shadow:0 0 0 .11em #254e45 }
     #note { position:absolute; inset:auto 4% 1.4%; background:#123740ed; padding:.35em .5em; border-radius:1em; box-shadow:inset 0 0 0 .08em #afdfc9 }
     #status { font-size:.8em; color:#b3ead7; display:block }
     #arrow { position:absolute; top:.16em; right:.42em; font: bold 1.75em sans-serif; color:#ffe67f }
+    aside { display:none }
+    @media (min-aspect-ratio: 13/10) {
+      aside { display:block; pointer-events:none; position:fixed; z-index:2; width:30vh; top:50%; height:56vh;
+        transform:translate(-50%,-50%); text-align:center; font:2.08vh/1.35 Vanilla,sans-serif;
+        color:#c0e1dc; left:calc(25vw - 15.625vh) }
+      aside + aside { left:calc(75vw + 15.625vh) }
+      aside h2 { font-size:2.9vh; margin:.9em 0; color:#fff6da }
+      aside p { margin:2.4vh auto; min-height:7vh }
+      aside strong { font-weight:normal; color:#fff6da; font-size:2.2vh; display:block }
+      aside img { width:9vh; height:8vh; object-fit:contain }
+      #Cocos2dGameContainer { box-shadow:0 0 7vh #0b2838aa }
+    }
   </style>
 </head>
 <body>
+  <aside>
+    <img alt="" src="res/maps/tilesets/cliffs/cliff1.png">
+    <h2>Flight controls</h2>
+    <p><strong>Move &amp; steer</strong>Stick, arrows or WASD</p>
+    <p><strong>Land &amp; select</strong>A, Space or Enter</p>
+    <p><strong>Hatch</strong>Hold A or Space</p>
+    <p><strong>Pause &amp; back</strong>Start, B or Esc</p>
+  </aside>
+  <aside>
+    <img alt="" src="res/maps/tilesets/STORE.png">
+    <h2>Migration route</h2>
+    <p><strong>Fly north</strong>Follow the retreating snow.</p>
+    <p><strong>Stop on islands</strong>Rest and eat to refuel.</p>
+    <p><strong>Nest on a cliff</strong>Gather three sticks, land and hatch your eggs.</p>
+    <p><strong>Return south</strong>Land at the winter store with your flock.</p>
+  </aside>
   <div id="overlay"><div id="focus" hidden></div><div id="note" hidden><span></span><small id="status"></small><b id="arrow">↑</b></div></div>
   <canvas id="gameCanvas" width="800" height="1280"></canvas>
   <script src="frameworks/cocos2d-html5/CCBoot.js"></script>

@@ -7,7 +7,7 @@ var Shark = cc.Sprite.extend({
         this.runAction(this.timeline);
         this.space = world.space;
         this.world = world;
-        this.world._map.addChild(this, 150);
+        this.world._map.addChild(this, 50);
         this.setCascadeOpacityEnabled(true);
         this.setScale(0.8);
         this.baseMass = 1;
@@ -39,13 +39,13 @@ var Shark = cc.Sprite.extend({
   		this.body.resetForces();
         this.body.setVel(cp.vzero);
   		var birdPos = this.world.bird.body.p;
-  		var newPos = cc.pAdd(birdPos, cc.pMult(cc.pNormalize(cc.p(cc.randomMinus1To1(),cc.randomMinus1To1())), 1000 + cc.random0To1()*100));	
+        var newPos = cc.pAdd(birdPos, cc.pMult(cc.pNormalize(cc.p(FM.randomSigned(),FM.randomSigned())), 1000 + FM.random()*100));
   		var birdDirection = cc.pSub(birdPos,newPos);
   		this.body.p = newPos;
   		this.setPosition(newPos);
   		var popAction = cc.fadeIn(0.3);
   		this.runAction(popAction);
-  		this.body.applyForce(cc.pMult(birdDirection, this.speed+this.speed*cc.randomMinus1To1()*0.1), cp.vzero);
+        this.body.applyForce(cc.pMult(birdDirection, this.speed+this.speed*FM.randomSigned()*0.1), cp.vzero);
       this.setRotation((180-cc.radiansToDegrees(cc.pToAngle(this.body.f)))%360);
       this.timeline.play('sharkswim',true);
   	},

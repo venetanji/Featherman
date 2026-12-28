@@ -89,7 +89,9 @@
             tick(210);
         }
         // Keep pace with the receding snow and feed at actual islands.
+        const limit=time+60*240;
         while (player.y < w.mapHeightPx - 2000) {
+            if (time > limit) fail("northbound migration stalled");
             const stops = w.islands.map(a=>a.center).filter(p=>p.y > player.y+500 && p.y < player.y+2400);
             if (!stops.length) break;
             const target = nearest(stops.filter(p=>p.y>player.y+1300)) || nearest(stops);
@@ -110,6 +112,7 @@
             dismiss();
         }
         if (!w.incubating) fail("no nest");
+        if (w._map.y > 1500 - w.mapHeightPx) fail("camera did not follow the northbound flock");
     }
     function hatch() {
         const before = FM.FLOCK, sticks = FM.STICKS;
@@ -121,7 +124,9 @@
         dismiss();
     }
     function south() {
+        const limit=time+60*240;
         while (player.y > 3200 && w.islands.length) {
+            if (time > limit) fail("southbound migration stalled");
             const stops = w.islands.map(a=>a.center).filter(p=>p.y < player.y-1500 && p.y > player.y-3000);
             if (!stops.length) break;
             fly(nearest(stops));

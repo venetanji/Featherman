@@ -17,9 +17,9 @@ var Script = cc.Class.extend({
 			this.flock.push(npc);
 			this.world.addBird(npc);
 			if (i > Math.floor(FM.CURRENT_CHAPTER.FLOCK_START/2)-2 && i < Math.floor(FM.CURRENT_CHAPTER.FLOCK_START/2)+2) {
-				npc.setScale(0.3 + cc.random0To1()*.1);
+				npc.setScale(0.3 + FM.random()*.1);
 			} else {
-				npc.setScale(0.2 + cc.random0To1()*.1);
+				npc.setScale(0.2 + FM.random()*.1);
 			}
 
 			if (i > 0) {
@@ -49,18 +49,18 @@ var Script = cc.Class.extend({
 		var coinSpawning = this._map.getObjectGroup("coinSpawning").getObjects();
 		
 		this.spawnCoins = function () {
-			var areaIdx = Math.floor(coinSpawning.length*cc.random0To1());
+			var areaIdx = Math.floor(coinSpawning.length*FM.random());
 			var spawningArea = coinSpawning[areaIdx];
-			var x = cc.random0To1()*spawningArea.width  + spawningArea.x;
-			var y = cc.random0To1()*spawningArea.height + spawningArea.y;
+			var x = FM.random()*spawningArea.width  + spawningArea.x;
+			var y = FM.random()*spawningArea.height + spawningArea.y;
 			this.place(cc.p(x,y));
 		}
 		
 		this.spawnSticks = function () {
-			var areaIdx = Math.floor(stickSpawning.length*cc.random0To1());
+			var areaIdx = Math.floor(stickSpawning.length*FM.random());
 			var spawningArea = stickSpawning[areaIdx];
-			var x = cc.random0To1()*spawningArea.width  + spawningArea.x;
-			var y = cc.random0To1()*spawningArea.height + spawningArea.y;
+			var x = FM.random()*spawningArea.width  + spawningArea.x;
+			var y = FM.random()*spawningArea.height + spawningArea.y;
 			this.place(cc.p(x,y));
 		}
 		
@@ -239,6 +239,7 @@ var Script = cc.Class.extend({
 
 
 		this.tutorialHints = new cc.Node();
+		this.ui.tutorialHints = this.tutorialHints;
 		var tutorialHints = this.tutorialHints;
 		
 		this.hand = ccs.load(res.TutHand_json).node;
@@ -418,10 +419,10 @@ var Script = cc.Class.extend({
 	
 	tut6: function () {
 		this.nextTutArea = "egg";
-		this.hint.setString("HOLD your finger on the egg to hatch!");
+		this.hint.setString("Keep the egg warm!");
 		this.hint.setPosition(cc.p(cc.visibleRect.center.x,170));
 		this.hint.setVisible(true);
-		this.hand.setPosition(cc.p(cc.visibleRect.center.x,240));
+		this.hand.setPosition(cc.p(cc.visibleRect.center.x+205,275));
 		this.hand.setVisible(true);
 		this.hand.getChildByName('line').setVisible(false);
 		this.hand.getChildByName('line').stopAllActions();

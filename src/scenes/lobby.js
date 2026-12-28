@@ -1,9 +1,7 @@
 var LobbyLayer = cc.Layer.extend({
 	ctor:function () {
 		this._super();
-    cc.log('Loading intro')
 		this._ccs = ccs.load(res.Lobby_json);
-    cc.log('Loading level select')
 
 		this.levelSelect = ccs.load(res.LevelSelect_json).node;
 		this.levelSelect.setVisible(false);
@@ -128,7 +126,6 @@ var LobbyLayer = cc.Layer.extend({
 		}
 		var next = new GameScene();
 		
-		cc.log(button.getUserData());
 		var transition = new cc.TransitionFade(0.2, next , cc.color(255, 255, 255, 255));
 		cc.director.runScene(transition);
 	}

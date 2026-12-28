@@ -1,6 +1,10 @@
 var FM = FM || {};
 var SM = SM || {};
 
+// Keep simulation randomness independent of particles and rendering.
+FM.random = Math.random;
+FM.randomSigned = function () { return 2 * FM.random() - 1; };
+
 FM.STAMINA     = 10;
 FM.MAXSTAMINA    = 10;
 FM.MAXSPEED = 250;

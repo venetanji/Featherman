@@ -122,7 +122,7 @@ var Bird = cc.Sprite.extend({
 			FM.SCORE += FM.FLY_SCORE_MOD*dt;
 			if (this.flapCooldown <= 0 && this.canFlap) {
 				this.receiveImpulse();
-				this.flapCooldown = dt + (this.speed / (FM.MAXSPEED *3))*(1+cc.randomMinus1To1()*.2) ;
+				this.flapCooldown = dt + (this.speed / (FM.MAXSPEED *3))*(1+FM.randomSigned()*.2) ;
 				this.timeline.setTimeSpeed(1 - cc.clampf((this.speed - 200)/400, -0.3, 0.5) );
 			} else {
 				this.steer(dt);
@@ -237,6 +237,7 @@ var Bird = cc.Sprite.extend({
 	land: function () {
 		this.flapCooldown = 0;
 		this.moveAngle = 0;
+		this.setRotation(0);
 		this.timeline.setTimeSpeed(1);
 		//this.relaxJoints();
 		this.body.setVel(cp.vzero);
@@ -261,7 +262,8 @@ var Bird = cc.Sprite.extend({
 			cc.eventManager.dispatchCustomEvent("bird_area_land", {bird:this, area:cliff});
 			cc.eventManager.dispatchCustomEvent("bird_cliff_land", {bird:this, area:cliff});
 		}
-		if (store) {
+		if (store && !this.atStore) {
+			this.atStore = true;
 			if (FM.FLOCK >= FM.CURRENT_CHAPTER.FLOCK_GOAL) {
 				cc.eventManager.dispatchCustomEvent("goal_reached");
 			} else {
@@ -357,12 +359,8 @@ var Bird = cc.Sprite.extend({
 		
 		this.updateState(dt);
 		
-		if (!this.rotating && this.moveAngle != this.getRotation() && !this.isConfused()) {
-			var rotation = cc.rotateTo(dt,this.moveAngle, this.moveAngle);
-			this.runAction(rotation);
-			this.rotating = true;
-		} else {
-			this.rotating = false;
+		if (!this.isConfused() && this.moveAngle !== this.getRotation()) {
+			this.setRotation(this.moveAngle);
 		}
 	},
 	

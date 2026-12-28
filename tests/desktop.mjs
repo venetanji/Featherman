@@ -41,6 +41,27 @@ try {
     await page.waitForFunction(()=>cc.director.getRunningScene().uiLayer.questWindow.open);
     await page.waitForTimeout(800);
     await page.screenshot({path:"evidence/linux-landing.png"});
+    await page.reload();
+    await page.waitForFunction(()=>window.cc?.director?.getRunningScene()?.lobby);
+    await page.waitForTimeout(800);
+    await page.evaluate(fs.readFileSync("tests/seed.js","utf8"));
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(()=>cc.director.getRunningScene().script);
+    await page.evaluate(fs.readFileSync("tests/pilot.js","utf8"));
+    const result=await page.evaluate(()=>{
+        pilot.tutorial();
+        for (let i=0;i<3;i++) {
+            pilot.north();
+            pilot.hatch();
+            pilot.south();
+            if(i<2) pilot.shop();
+        }
+        return pilot.state();
+    });
+    assert.ok(result.victory && result.flock===5 && result.seasons>=4);
+    await page.waitForTimeout(500);
+    await page.screenshot({path:"evidence/linux-victory.png"});
+    console.log("Linux tutorial",result);
     assert.deepEqual(errors,[]);
     console.log("Linux launcher reached the wetland dialogue offline");
     await browser.close();

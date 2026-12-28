@@ -168,6 +168,16 @@ var NoFeathers = cc.Layer.extend({
 		var go = this.rootNode.getChildByName("ohh").getChildByName("go");
 		go.setVisible(false);
 		go.setTouchEnabled(false);
+		var panel = this.rootNode.getChildByName("ohh");
+		var strip = new cc.LayerColor(cc.color(237, 229, 218), 472, 62);
+		strip.setPosition(32, 250);
+		panel.addChild(strip, 10);
+		var message = new cc.LabelTTF("Rest on islands next time!", "Vanilla", 30);
+		message.setColor(cc.color(33, 75, 61));
+		message.setPosition(236, 31);
+		strip.addChild(message);
+		panel.getChildByName("home").x = 185;
+		panel.getChildByName("retry").x = 350;
 	},
 
 	show: function () {
@@ -372,16 +382,15 @@ var Pause = cc.Layer.extend({
 var SettingsToggle = function (node) {
 		// The panel artwork has a baked-in music label. Cover it in both
 		// original panels and use that switch for the route compass.
-		var on = node.getChildByName("m-on");
-		var plate = new cc.LayerColor(cc.color(179, 219, 207), 150, 55);
-		plate.setPosition(on.x - 177, on.y - 28);
-		node.addChild(plate, 10);
-		var title = new cc.LabelTTF("Guide", "Vanilla", 36);
-		title.setColor(cc.color(33, 75, 61));
-		title.setPosition(75, 28);
-		plate.addChild(title);
-		function bind(prefix, key) {
+		function bind(prefix, key, label) {
 			var yes = node.getChildByName(prefix + "-on");
+			var plate = new cc.LayerColor(cc.color(179, 219, 207), 156, 55);
+			plate.setPosition(yes.x - 183, yes.y - 28);
+			node.addChild(plate, 10);
+			var title = new cc.LabelTTF(label, "Vanilla", 36);
+			title.setColor(cc.color(33, 75, 61));
+			title.setPosition(75, 28);
+			plate.addChild(title);
 			var no = node.getChildByName(prefix + "-off");
 			function render() {
 				yes.setVisible(FM[key]);
@@ -399,8 +408,8 @@ var SettingsToggle = function (node) {
 			no.addTouchEventListener(toggle, no);
 			render();
 		}
-		bind("m", "GUIDE");
-		bind("s", "SOUND");
+		bind("m", "GUIDE", "Guide");
+		bind("s", "SOUND", "Sound");
 
 	};
 

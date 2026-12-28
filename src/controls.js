@@ -113,6 +113,9 @@ var Controls = (function () {
         if (world.incubating) return ["Hold the egg or A / Space to hatch"];
         if (bird.isConfused()) return ["Caught in a hazard · regain your bearings"];
         if (bird.inWinter) return ["Freezing! Fly south", world.storeTarget];
+        if (bird.modifiers && Object.keys(bird.modifiers).length) return ["Rain slows the flock · steer clear"];
+        if (FM.STAMINA < FM.MAXSTAMINA * 0.25 && !bird.currentArea("cliff"))
+            return [bird.isLanded() && bird.currentArea() ? "Rest here to recharge" : "Low energy · land on an island"];
         var lesson = script.nextTutArea;
         if (lesson === "rescue") return ["Fly to the stranded bird", script.rescue.body.p];
         if (/^tut[1-4]$/.test(lesson)) {
@@ -147,7 +150,6 @@ var Controls = (function () {
         var scene = cc.director.getRunningScene(), items = scene && menu(scene);
         var ui = scene && scene.uiLayer;
         focus.hidden = true;
-        show("");
         if (items) {
             if (ui && ui.questWindow.open) {
                 show("Tap or press A / Enter", "Featherman  ·  " + ui.questWindow.currentStep + " / " + ui.questWindow.lastStep);
@@ -177,7 +179,7 @@ var Controls = (function () {
                     show("Out of energy", "Use one feather to refill · " + FM.FEATHER_COUNT + " left");
                 } else if (ui && ui.nofeathers.rootNode.visible) {
                     show("Migration ended · " + Math.floor(FM.SCORE) + " points", "Try again or return home");
-                }
+                } else show("");
             }
         } else if (ui && scene.script) {
             if (!ui.world.incubating && !FM.GAME_PAUSED && (input || keyboardFlying))
@@ -190,7 +192,7 @@ var Controls = (function () {
             var season = FM.SEASON ? "Spring" : "Winter";
             show(text, season + "   ·   Flock " + FM.FLOCK + " / " + FM.CURRENT_CHAPTER.FLOCK_GOAL +
                 "   ·   " + Math.floor(FM.SCORE) + " pts", angle);
-        }
+        } else show("");
     }
 
     function init() {

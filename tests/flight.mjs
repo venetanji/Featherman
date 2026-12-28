@@ -1,3 +1,4 @@
+import {interactions} from "./checks.mjs";
 import {chromium} from 'playwright';
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -19,7 +20,10 @@ page.on('pageerror',e=>{errors.push(e.message); console.error(e.stack.slice(0,50
     .on('response',r=>{if(r.status()>=400) errors.push(r.url())});
 await page.addInitScript(()=>{let seed=123456; Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)});
 await page.goto('http://127.0.0.1:'+server.address().port+'/index.html');
-const shot = name=>page.screenshot({path:'evidence/'+name+'.png'});
+const shot = async name=>{
+    await page.waitForTimeout(350);
+    await page.screenshot({path:'evidence/'+name+'.png'});
+};
 const ready = ()=>page.waitForFunction(()=>window.cc?.director?.getRunningScene()?.lobby);
 const key = k=>page.keyboard.press(k);
 const pilot = async code=>{
@@ -28,7 +32,8 @@ const pilot = async code=>{
     return state;
 };
 try {
-    for(const mode of (process.argv.slice(2).length?process.argv.slice(2).map(Number):[0,1,2,3])) {
+    if(!process.argv[2] || process.argv[2]==="checks") await interactions(browser,page.url());
+    for(const mode of (process.argv.slice(2).length?process.argv.slice(2).filter(x=>x!=="checks").map(Number):[0,1,2,3])) {
         await ready();await page.waitForTimeout(800);
         await shot('lobby');
         if(mode) {
@@ -36,14 +41,10 @@ try {
             for(let i=1;i<mode;i++)await key("ArrowDown");
             await shot('levels');
         }
-        await page.evaluate(()=>{
-            let seed=414;
-            cc.random0To1=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-            cc.randomMinus1To1=()=>2*cc.random0To1()-1;
-        });
+        await page.evaluate(fs.readFileSync('tests/seed.js','utf8'));
         await key('Enter');
         await page.waitForFunction(()=>cc.director.getRunningScene().script);
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(150);
         assert.equal(await page.evaluate(()=>FM.CURRENT_CHAPTER.N),mode+1);
         await page.evaluate(fs.readFileSync('tests/pilot.js','utf8'));
         await pilot('state');

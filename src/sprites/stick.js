@@ -3,7 +3,7 @@ var Stick = cc.Sprite.extend({
 	ctor: function (world) {
 		this.world = world;
 		this.bird = world.bird;
-		var rand = Math.ceil(cc.random0To1()*3);
+		var rand = Math.ceil(FM.random()*3);
 		this._super("#spritesheets/nest/sticks"+rand+".png");
 		
 		this.world._map.addChild(this, 200);
@@ -32,8 +32,8 @@ var Stick = cc.Sprite.extend({
 	},
 
 	generatePosition: function () {
-		var newX = (this.world.mapWidthPx-200)*cc.random0To1()+100;
-		var newY = this.world.mapHeightPx-200-cc.random0To1()*600;
+		var newX = (this.world.mapWidthPx-200)*FM.random()+100;
+		var newY = this.world.mapHeightPx-200-FM.random()*600;
 		var newPos = cc.p(newX, newY);
 		for (var i = 0; i < this.world.cliffs.length; i++) {
 			if (cc.rectContainsPoint(this.world.cliffs[i].getBoundingBox(),newPos) ) {

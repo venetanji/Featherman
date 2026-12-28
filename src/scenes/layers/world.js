@@ -43,8 +43,8 @@ var WorldMapLayer = cc.Layer.extend({
     
     var i = 0;
     while (i < this.mapHeightPx) {
-      var gradient1height = cc.random0To1()*512+300;
-      var gradient2height = cc.random0To1()*512+400;
+      var gradient1height = FM.random()*512+300;
+      var gradient2height = FM.random()*512+400;
       var shade1 = new cc.LayerGradient(colorStart, colorEnd, cc.p(0, -1));
       var shade2 = new cc.LayerGradient(colorEnd, colorStart, cc.p(0, -1));
       shade1.setContentSize(this.mapWidthPx, gradient1height);
@@ -109,6 +109,7 @@ var WorldMapLayer = cc.Layer.extend({
     
     if (bird.currentAreas[area.name] == 0) {
       delete bird.currentAreas[area.name];
+      if (area.type === "store") bird.atStore = false;
       var event = new cc.EventCustom("exit_area");
       event.setUserData({bird: bird, area: area});
       cc.eventManager.dispatchEvent(event);
@@ -266,7 +267,7 @@ var WorldMapLayer = cc.Layer.extend({
     this.space.addCollisionHandler(FM.TAGS.BIRD, FM.TAGS.ENEMY, this.birdCollideEnemy.bind(this), null, null, null);
     
     
-    this._map.runAction(cc.follow(this.bird,cc.rect(0,0,this.mapWidthPx,this.mapHeightPx)));
+
     
     this.scheduleUpdate();      
 
@@ -277,11 +278,18 @@ var WorldMapLayer = cc.Layer.extend({
     dt = Math.min(dt, 0.1);
     var steps = Math.ceil(dt * 60);
     for (var i = 0; i < steps; i++) this.space.step(dt / steps);
+    // cc.Follow clears the Canvas dirty flag even with multiple updates
+    // between draws. Keep the final camera transform until it is rendered.
+    var size = cc.winSize;
+    this._map.setPosition(
+      cc.clampf(size.width/2 - this.bird.x, size.width - this.mapWidthPx, 0),
+      cc.clampf(size.height/2 - this.bird.y, size.height - this.mapHeightPx, 0)
+    );
   },
   
   randomPos: function (rect) {
     var boundaries = rect || this.mapRect;
-    return cc.p(boundaries.width*cc.random0To1(),boundaries.height*cc.random0To1());
+    return cc.p(boundaries.width*FM.random(),boundaries.height*FM.random());
   },
   
   onExit: function () {

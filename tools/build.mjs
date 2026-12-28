@@ -7,7 +7,7 @@ const json = file => JSON.parse(readFileSync(file, "utf8"));
 const config = json("project.json");
 const engine = "frameworks/cocos2d-html5";
 const files = new Set(["index.html", "main.js", "project.json", "fonts/nunito.woff2",
-    "fonts/OFL.txt", engine+"/CCBoot.js", engine+"/moduleConfig.json"]);
+    "fonts/OFL.txt", "res/maps/tilesets/cliffs/cliff1.png", "res/maps/tilesets/STORE.png", engine+"/CCBoot.js", engine+"/moduleConfig.json"]);
 const modules = json(engine+"/moduleConfig.json").module;
 const seen = new Set();
 function include(name) {

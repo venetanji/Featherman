@@ -3,7 +3,7 @@ var Collectible = cc.Sprite.extend({
 	ctor: function (type, spawnpoint, world) {
 		var pFrame = cc.spriteFrameCache.getSpriteFrame("spritesheets/collectibles/circle/circle__00000.png");
 		this._super(pFrame);
-		this.collectibleType = type[Math.floor(type.length*cc.random0To1())];
+		this.collectibleType = type[Math.floor(type.length*FM.random())];
 		this.setPosition(spawnpoint); 
 		this.bird = world.bird;
 		this.world = world;
@@ -43,7 +43,7 @@ var Collectible = cc.Sprite.extend({
 	},
 	
 	show: function () {
-		if (cc.random0To1() > 0.4) {this.hide(); return}
+		if (FM.random() > 0.4) {this.hide(); return}
 		this.stopAllActions();
 		this.food.stopAllActions();
 		this.setVisible(true);

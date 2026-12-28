@@ -14,4 +14,5 @@ chmodSync(dir+"/Featherman",0o755);
 mkdirSync(app, {recursive:true});
 for (const file of ["main.cjs","package.json"]) cpSync("desktop/"+file,app+"/"+file);
 cpSync("dist/web", app+"/web", {recursive:true});
+await import("./steam.mjs");
 execFileSync("tar",["-czf","dist/Featherman-linux-x86_64.tar.gz","-C","dist","Featherman"]);

@@ -35,21 +35,21 @@ var Obstacle = cc.Sprite.extend({
 	},
 	
 	setMagnitude: function () {
-		this.magnitude = 1+cc.randomMinus1To1()*0.3;
+		this.magnitude = 1+FM.randomSigned()*0.3;
 	},
 	
 	reposition: function () {
 		this.body.resetForces();
 		this.body.setVel(cp.vzero);
 		var birdPos = this.world.bird.body.p;
-		var newPos = cc.pAdd(birdPos, cc.pMult(cc.pNormalize(cc.p(cc.randomMinus1To1(),cc.randomMinus1To1())), 500 + cc.random0To1()*1000));	
-		var randomDirection = cc.p(cc.randomMinus1To1(),cc.randomMinus1To1());
+		var newPos = cc.pAdd(birdPos, cc.pMult(cc.pNormalize(cc.p(FM.randomSigned(),FM.randomSigned())), 500 + FM.random()*1000));
+		var randomDirection = cc.p(FM.randomSigned(),FM.randomSigned());
 		this.setScale(0.1);
 		this.body.p = newPos;
 		this.setPosition(newPos);
 		var popAction = cc.scaleTo(0.3,this.magnitude);
 		this.runAction(popAction);
-		this.body.applyForce(cc.pMult(randomDirection, this.speed+this.speed*cc.randomMinus1To1()*0.1), cp.vzero);
+		this.body.applyForce(cc.pMult(randomDirection, this.speed+this.speed*FM.randomSigned()*0.1), cp.vzero);
 		this.didReposition();
 	},
 	
@@ -89,7 +89,7 @@ var Typhoon = Obstacle.extend({
 	onBirdEnter: function (bird) {
 		this.timeline.play("hit", false);
 		if (bird.isLanded() || bird.state === SM.BIRD.HATCHING) return;
-		var randomDirection = cc.p(cc.randomMinus1To1(),cc.randomMinus1To1());
+		var randomDirection = cc.p(FM.randomSigned(),FM.randomSigned());
 		bird.body.applyImpulse(cc.pMult(randomDirection, 1000), cp.vzero);
 		FM.STAMINA -= .30*bird.stamina;
 		bird.confuse();
@@ -106,7 +106,7 @@ var Spaceship = Obstacle.extend({
 	onBirdEnter: function (bird) {
 		if (bird.isLanded() || bird.state === SM.BIRD.HATCHING) return;
 		this._ccs.node.getChildByName("Particle_1").resetSystem();
-		var randomDirection = cc.p(cc.randomMinus1To1(),cc.randomMinus1To1());
+		var randomDirection = cc.p(FM.randomSigned(),FM.randomSigned());
 		bird.body.applyImpulse(cc.pMult(randomDirection, 1500), cp.vzero);
 		FM.STAMINA -= .40*bird.stamina;
 		bird.confuse();
@@ -127,7 +127,7 @@ var Airplane = Obstacle.extend({
 	
 	onBirdEnter: function (bird) {
 		if (bird.isLanded() || bird.state === SM.BIRD.HATCHING) return;
-		var randomDirection = cc.p(cc.randomMinus1To1(),cc.randomMinus1To1());
+		var randomDirection = cc.p(FM.randomSigned(),FM.randomSigned());
 		bird.body.applyImpulse(cc.pMult(randomDirection, 1000), cp.vzero);
 		bird.confuse();
 	},
@@ -145,7 +145,7 @@ var Storm = Obstacle.extend({
 	onBirdEnter: function (bird) {
 		if (bird.isLanded() || bird.state === SM.BIRD.HATCHING) return;
 		this.timeline.play("hit", false);
-		var randomDirection = cc.p(cc.randomMinus1To1(),cc.randomMinus1To1());
+		var randomDirection = cc.p(FM.randomSigned(),FM.randomSigned());
 		bird.body.applyImpulse(cc.pMult(randomDirection, 1500), cp.vzero);
 		FM.STAMINA -= .20*bird.stamina;
 		bird.confuse();

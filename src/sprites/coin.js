@@ -29,8 +29,8 @@ var Coin = cc.Sprite.extend({
 	},
 
 	generatePosition: function () {
-		var newX = (this.world.mapWidthPx-200)*cc.random0To1()+100;
-		var newY = this.world.mapHeightPx-1500-cc.random0To1()*(this.world.mapHeightPx-3000);
+		var newX = (this.world.mapWidthPx-200)*FM.random()+100;
+		var newY = this.world.mapHeightPx-1500-FM.random()*(this.world.mapHeightPx-3000);
 		var newPos = cc.p(newX, newY);
 		for (var i = 0; i < this.world.islands.length; i++) {
 			if (cc.rectContainsPoint(this.world.islands[i].getBoundingBox(),newPos) ) {

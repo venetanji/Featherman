@@ -10,10 +10,6 @@ var UILayer = cc.Layer.extend({
 		this.gameUi.setPosition(cc.visibleRect.topLeft);
 		
 		this.featherCount = this.gameUi.getChildByName("featherCount");
-		this.flockSize = this.gameUi.getChildByName('flockSize');
-		this.staminaBar = this.gameUi.getChildByName('staminaBar');
-		 
-		this.featherCount = this.gameUi.getChildByName("featherCount");
 		this.flockSize = this.gameUi.getChildByName('flockUi').getChildByName('flocksize');
 		this.staminaBar = this.gameUi.getChildByName('staminaBar');
 		this.coinCount = this.gameUi.getChildByName("coinCount");
@@ -37,23 +33,14 @@ var UILayer = cc.Layer.extend({
 		var purchase = this.gameUi.getChildByName("purchase");
 		purchase.setTouchEnabled(false);
 		purchase.setVisible(false);
-		cc.log("Loading Game UI...");
 		this.addChild(this.gameUi, 6000);
-    cc.log("Loading Pause Button...");
 		this.addChild(this.pauseButton, 7001);
-    cc.log("Loading Pause Layer...");
 		this.addChild(this.pauseLayer, 7000);
-    cc.log("Loading Quest Window...");
 		this.addChild(this.questWindow,6600);
-    cc.log("Loading Revive...");
 		this.addChild(this.revive,6500);
-    cc.log("Loading No Feathers...");
 		this.addChild(this.nofeathers,6500);
-    cc.log("Loading Hatching UI...");
 		this.addChild(this.hatchingUi,5400);
-    cc.log("Loading Victory...");
 		this.addChild(this.victory,6500);
-    cc.log("Loading Feather Store...");
 		this.addChild(this.featherStore, 6500);
 		this.coinUpdate();
 		this.scheduleUpdate();
@@ -136,6 +123,7 @@ var UILayer = cc.Layer.extend({
 			callback: function (event) {
 				if (event.getUserData().area.type !== "store") return;
 				// Let the tutorial guide finish before opening the coin exchange.
+				this.world.freeze(true);
 				this.scheduleOnce(function () {
 					if (this.questWindow.open) this.questWindow.onClose = this.featherStore.show.bind(this.featherStore);
 					else this.featherStore.show();
@@ -185,6 +173,7 @@ var UILayer = cc.Layer.extend({
 	},
 	
 	update: function (dt) {
+		if (this.tutorialHints) this.tutorialHints.setVisible(!FM.GAME_PAUSED);
 		this.staminaDisplay += Math.min(1, dt * 5) * (FM.STAMINA - this.staminaDisplay);
 		if (FM.STAMINA < 0.3*FM.MAXSTAMINA && !this.staminaBlinking) {
 			this.staminaBlinking = true;
@@ -203,7 +192,6 @@ var UILayer = cc.Layer.extend({
 			this.staminaBar.stopAllActions();
 		}
 
-		this.mileage.setString(parseInt(FM.TOTAL_FLAPS));
 		this.staminaBar.setPercent(this.staminaDisplay*100/FM.MAXSTAMINA);    	
 		this.flockSize.setString(parseInt(FM.FLOCK));
 		this.featherCount.setString(parseInt(FM.FEATHER_COUNT));
