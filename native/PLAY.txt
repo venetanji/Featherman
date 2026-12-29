@@ -1,9 +1,13 @@
-FEATHERMAN   /   Native Linux edition   /   0.1.0
+FEATHERMAN   /   Native desktop edition   /   0.1.0
 
-Extract the entire archive. Run ./featherman in this folder.
-For fullscreen use ./featherman --fullscreen or press F11.
-Requires x86_64 Linux, X11 or XWayland, a Vulkan-capable graphics driver,
-ALSA and udev. Use --silent to skip audio initialization.
+Extract the archive before playing. F11 toggles fullscreen.
+On Windows x64 open Featherman.exe. On macOS open Featherman.app.
+On Linux x86_64 run ./launch.sh or ./featherman. Use a working graphics
+driver, X11 or XWayland, ALSA and udev. Use --silent to skip audio.
+For Steam Deck, add launch.sh as a non-Steam game in Desktop Mode.
+Set Start In to the extracted folder, leave compatibility tools off and
+use the Gamepad layout. Steam launches fullscreen. Optional library art
+is in steam/. Extract updates into the same location with the game closed.
 
 Choose Tutorial for flying lessons or Arcade for the East Asian route.
 Tap a direction to flap, hold to sustain flight and release to glide.

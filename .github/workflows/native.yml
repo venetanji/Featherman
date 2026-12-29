@@ -1,0 +1,56 @@
+name: Desktop builds
+on:
+  push:
+    branches: [master]
+    paths: ['native/**', 'res/**', 'fonts/**', 'cocosstudio/**', '.github/workflows/native.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-2022, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash
+    env:
+      MACOSX_DEPLOYMENT_TARGET: '11.0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Install Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libasound2-dev libudev-dev pkg-config
+      - name: Install pinned toolchain
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
+          rustup default 1.100.1
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            rustup target add x86_64-apple-darwin
+          fi
+      - name: Check source and play through migrations
+        working-directory: native
+        run: |
+          cargo fmt --check
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            cargo clippy --locked --release --all-targets -- -D warnings
+          fi
+          cargo test --locked --release
+      - name: Package game
+        run: python3 native/package.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: Featherman-${{ runner.os }}
+          path: dist/Featherman-*
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
