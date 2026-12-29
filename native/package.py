@@ -53,7 +53,7 @@ def mac_app(game, target, release, version):
     (app / "Resources").mkdir()
     subprocess.run(["lipo", "-create", target / "x86_64-apple-darwin/release/featherman",
                     release / "featherman", "-output", app / "MacOS/featherman"], check=True)
-    subprocess.run(["lipo", "-verify_arch", "arm64", "x86_64", app / "MacOS/featherman"], check=True)
+    subprocess.run(["lipo", app / "MacOS/featherman", "-verify_arch", "arm64", "x86_64"], check=True)
     iconset = game.parent / "Featherman.iconset"
     iconset.mkdir()
     for size in (16, 32, 128, 256, 512):
