@@ -1,0 +1,83 @@
+name: Mobile builds
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['native/src/**', 'native/android/**', 'native/ios/**', 'native/Cargo.*', '.github/workflows/mobile.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/master'
+    environment: android-signing
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build native ARM64 APK
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --target aarch64-linux-android
+          rustup default 1.100.1
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" "build-tools;36.0.0" "platforms;android-36"
+          native/android/build.sh
+      - name: Sign and verify the APK
+        env:
+          KEY: ${{ secrets.ANDROID_KEYSTORE }}
+          PASS: ${{ secrets.ANDROID_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          export PATH="$ANDROID_HOME/build-tools/36.0.0:$PATH"
+          file="$RUNNER_TEMP/android.p12"
+          trap 'rm -f "$file"' EXIT
+          printf %s "$KEY" | base64 -d > "$file"
+          apk=Featherman-Android-arm64.apk
+          apksigner sign --ks "$file" --ks-key-alias featherman --ks-pass env:PASS --out "$apk" native/target/android-stage/aligned.apk
+          apksigner verify --verbose "$apk"
+          zipalign -c -P 16 4 "$apk"
+          aapt2 dump badging "$apk" > badging.txt
+          grep -E 'package:|launchable-activity:|native-code:' badging.txt
+          sha256sum "$apk" > "$apk.sha256"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Featherman-Android
+          path: |
+            Featherman-Android-arm64.apk
+            Featherman-Android-arm64.apk.sha256
+          if-no-files-found: error
+          compression-level: 0
+  ios:
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [simulator, device]
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build native iOS app
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
+          command -v xcodegen || brew install xcodegen
+          native/ios/build.sh ${{ matrix.platform }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Featherman-iOS-${{ matrix.platform }}
+          path: ${{ runner.temp }}/ios-${{ matrix.platform }}/products/Featherman-iOS-*.zip
+          if-no-files-found: error
+          compression-level: 0
+      - name: Launch in iPhone Simulator and check first frame
+        if: matrix.platform == 'simulator'
+        run: native/ios/smoke.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: matrix.platform == 'simulator' && always()
+        with:
+          name: iPhone-smoke
+          path: ${{ runner.temp }}/ios-simulator/smoke

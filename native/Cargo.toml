@@ -3,6 +3,11 @@ name="featherman"
 version="0.1.0"
 edition="2021"
 publish=false
+[lib]
+crate-type = ["cdylib", "staticlib"]
+test = false
+doctest = false
+
 [dependencies]
 gilrs="0.11"
 wgpu="24"

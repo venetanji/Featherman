@@ -716,8 +716,15 @@ impl Gpu {
         let fullscreen = std::env::args().any(|a| a == "--fullscreen");
         let attributes = Window::default_attributes()
             .with_title("Featherman")
-            .with_inner_size(winit::dpi::PhysicalSize::new(1280, 800))
             .with_fullscreen(fullscreen.then_some(Fullscreen::Borderless(None)));
+        #[cfg(not(any(target_os = "android", target_os = "ios")))]
+        let attributes = attributes.with_inner_size(winit::dpi::PhysicalSize::new(1280,800));
+        #[cfg(target_os = "ios")]
+        let attributes = {
+            use winit::platform::ios::{ValidOrientations, WindowAttributesExtIOS};
+            attributes.with_valid_orientations(ValidOrientations::Landscape)
+                .with_prefers_status_bar_hidden(true)
+        };
         let window = Arc::new(el.create_window(attributes).unwrap());
         let instance = wgpu::Instance::new(&wgpu::InstanceDescriptor::from_env_or_default());
         let surface = instance.create_surface(window.clone()).unwrap();
@@ -913,6 +920,11 @@ impl Gpu {
         self.queue.submit([encoder.finish()]);
         self.window.pre_present_notify();
         frame.present();
+        #[cfg(target_os = "ios")]
+        {
+            static FIRST: std::sync::Once = std::sync::Once::new();
+            FIRST.call_once(|| eprintln!("Featherman presented first frame {}x{} px",self.config.width,self.config.height));
+        }
         true
     }
 }
