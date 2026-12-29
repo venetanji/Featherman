@@ -1,0 +1,1014 @@
+// Native surface and instanced drawing adapted from Tetrilaunch native-bay 94b1fc1.
+// A texture array replaces the bay's procedural glyphs and shape-only material.
+use crate::{v, V};
+use ab_glyph::{Font, FontRef, ScaleFont};
+use std::{collections::HashMap, io::Cursor, sync::Arc};
+use wgpu::*;
+use winit::{
+    event_loop::ActiveEventLoop,
+    window::{Fullscreen, Window},
+};
+const W: u32 = 4096;
+const H: u32 = 4096;
+const MAX: usize = 131072;
+const ART: &[(&str, &[u8])] = include!(concat!(env!("OUT_DIR"), "/assets.rs"));
+#[derive(Clone, Copy)]
+struct Region {
+    xy: V,
+    size: V,
+    page: f32,
+}
+#[derive(Clone, Copy)]
+struct Letter {
+    region: Region,
+    offset: V,
+    advance: f32,
+}
+#[repr(C)]
+#[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
+struct Sprite {
+    rect: [f32; 4],
+    uv: [f32; 4],
+    rgba: [f32; 4],
+    style: [f32; 4],
+}
+pub struct Draw {
+    pub light: crate::light::Light,
+    images: HashMap<&'static str, Region>,
+    reliefs: HashMap<&'static str, Relief>,
+    collectibles: HashMap<&'static str, Vec<Region>>,
+    letters: HashMap<char, Letter>,
+    batch: Vec<Sprite>,
+    pub size: V,
+}
+struct Image {
+    w: u32,
+    h: u32,
+    pixels: Vec<u8>,
+}
+fn decode(bytes: &[u8]) -> Image {
+    if bytes[0] == 255 {
+        let mut jpg = zune_jpeg::JpegDecoder::new(bytes);
+        let pixels = jpg.decode().unwrap();
+        let info = jpg.info().unwrap();
+        return Image {
+            w: info.width.into(),
+            h: info.height.into(),
+            pixels: pixels
+                .as_chunks::<3>()
+                .0
+                .iter()
+                .flat_map(|p| [p[0], p[1], p[2], 255])
+                .collect(),
+        };
+    }
+    let mut dec = png::Decoder::new(Cursor::new(bytes));
+    dec.set_transformations(png::Transformations::normalize_to_color8());
+    let mut reader = dec.read_info().unwrap();
+    let mut buf = vec![0; reader.output_buffer_size().unwrap()];
+    let info = reader.next_frame(&mut buf).unwrap();
+    let pixels = match info.color_type {
+        png::ColorType::Rgba => buf,
+        png::ColorType::Rgb => buf
+            .as_chunks::<3>()
+            .0
+            .iter()
+            .flat_map(|b| [b[0], b[1], b[2], 255])
+            .collect(),
+        png::ColorType::GrayscaleAlpha => buf
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .flat_map(|b| [b[0], b[0], b[0], b[1]])
+            .collect(),
+        png::ColorType::Grayscale => buf.iter().flat_map(|b| [*b, *b, *b, 255]).collect(),
+        _ => unreachable!(),
+    };
+    Image {
+        w: info.width,
+        h: info.height,
+        pixels,
+    }
+}
+// Both tutorial sheets contain painted water. Near the coast blue excess
+// distinguishes water from sand. Offshore the sea turns green, so compare
+// against the row's median colour to retain painted waves and islands.
+fn mask_tutorial_water(img: &mut Image, y0: u32) {
+    const WATER: u8 = 32;
+    let width = img.w as usize;
+    let mut samples = Vec::with_capacity(width.div_ceil(32));
+    for (i, row) in img.pixels.chunks_exact_mut(4 * width).enumerate() {
+        let y = y0 + i as u32;
+        let depth = y.min(2 * img.h - 1 - y);
+        if depth < 640 {
+            continue;
+        }
+        // Crossfade in open water on both sheets, outside the island art.
+        let t = ((depth as f32 - 896.) / 128.).clamp(0., 1.);
+        let offshore = t * t * (3. - 2. * t);
+        let pixels = row.as_chunks_mut::<4>().0;
+        let bg = if offshore > 0. {
+            samples.clear();
+            samples.extend(pixels.iter().step_by(32).map(|p| [p[0], p[1], p[2]]));
+            let mid = samples.len() / 2;
+            *samples.select_nth_unstable(mid).1
+        } else {
+            [0; 3]
+        };
+        // Both skyline silhouettes extend above the tutorial polygons.
+        // Restore the surrounding row's ocean beneath the new 3D buildings.
+        let skyline = match y {
+            1885..2098 => 205..314,
+            1048..1230 => 1540..1646,
+            _ => 0..0,
+        };
+        for p in &mut pixels[skyline] {
+            p[..3].copy_from_slice(&bg);
+        }
+        for p in pixels {
+            let blue = p[2].saturating_sub(p[0]);
+            let coast = 255u8
+                .saturating_sub(blue.saturating_sub(32).saturating_mul(6))
+                .max(WATER);
+            // Ignore small gradient and compression differences between rows.
+            let delta = (0..3).map(|j| p[j].abs_diff(bg[j])).max().unwrap();
+            let ocean = WATER.saturating_add(delta.saturating_sub(8).saturating_mul(8));
+            p[3] = (coast as f32 + offshore * (ocean as f32 - coast as f32)).round() as u8;
+        }
+    }
+    // Turquoise stripes on the tutorial islands can match the sea exactly.
+    // Protect the interior of each landing polygon, even across sheets.
+    let tutorial = crate::routes::Map::new(0, &mut crate::routes::Rng(0));
+    let pixels = img.pixels.as_chunks_mut::<4>().0;
+    for area in tutorial
+        .areas
+        .iter()
+        .filter(|a| matches!(a.kind.as_str(), "mountain" | "forest" | "wetland"))
+    {
+        let bounds = area.bounds();
+        let first_y = (bounds.0.y as u32).saturating_sub(y0);
+        let last_y = (bounds.1.y as u32).saturating_sub(y0).min(img.h);
+        for y in first_y..last_y {
+            for x in bounds.0.x as usize..(bounds.1.x as usize).min(width) {
+                let p = &mut pixels[y as usize * width + x];
+                if p[3] < 255 && area.near(v(x as f32, (y + y0) as f32), 0.01) {
+                    p[3] = 255;
+                }
+            }
+        }
+    }
+}
+
+// Build one reusable height field per piece of map art. The same texels
+// supply both the silhouette and the paint on the sloping faces.
+struct Relief {
+    cols: usize,
+    step: V,
+    heights: Vec<f32>,
+    material: f32,
+}
+impl Relief {
+    fn from_art(name: &str, img: &Image) -> Option<Self> {
+        let (material, pitch, height) = match name {
+            "chapter1_0" => (2., 24, 38.),
+            "chapter1_1" => (3., 24, 38.),
+            n if n.starts_with("cliff") => (6., 13, 31.),
+            n if n.starts_with("set") && n.contains("island") => (6., 23, 13.),
+            n if n.starts_with("set") => (6., 14, 42.),
+            _ => return None,
+        };
+        let (w, h) = (img.w as usize, img.h as usize);
+        let (cols, rows) = (w.div_ceil(pitch), h.div_ceil(pitch));
+        let step = v(w as f32 / cols as f32, h as f32 / rows as f32);
+        let mut heights = vec![0.; (cols + 1) * (rows + 1)];
+        for j in 1..rows {
+            for i in 1..cols {
+                let (x, y) = ((step.x * i as f32) as usize, (step.y * j as f32) as usize);
+                let mut mass = 0.;
+                // Integrate coverage over a patch, smoothing thin details such
+                // as trunks while preserving their colour in the texture.
+                for dy in -2..=2 {
+                    for dx in -2..=2 {
+                        let u = x.saturating_add_signed(dx * pitch as isize / 3).min(w - 1);
+                        let v = y.saturating_add_signed(dy * pitch as isize / 3).min(h - 1);
+                        let [r, g, b, a] = img.pixels.as_chunks::<4>().0[v * w + u];
+                        let pigment = if material == 6. {
+                            1. - (r as f32 + g as f32 + b as f32) / 1800.
+                        } else if (material == 2. && v < 810) || (material == 3. && v > 1200) {
+                            // Sandstone and its ochre spots rise out of the
+                            // pale, striped northern plateau.
+                            (204. - g as f32).clamp(0., 64.) / 64.
+                        } else {
+                            (0.37 + (215. - g as f32) / 225.).clamp(0., 1.)
+                        };
+                        mass += pigment * (a as f32 - 32.).max(0.) / 223.;
+                    }
+                }
+                heights[j * (cols + 1) + i] = mass * height / 25.;
+            }
+        }
+        Some(Self {
+            cols,
+            step,
+            heights,
+            material,
+        })
+    }
+}
+fn atlas(device: &Device, queue: &Queue) -> (Draw, TextureView) {
+    let mut data: Vec<_> = ART
+        .iter()
+        .map(|&(k, b)| {
+            let mut img = decode(b);
+            if k.ends_with("feathermanbg.jpg") {
+                let width = img.w as usize;
+                for (i, px) in img.pixels.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+                    let edge = (i % width).min(width - 1 - i % width);
+                    px[3] = (edge as f32 * 2.45).min(255.) as u8;
+                }
+            }
+            if k.starts_with("chapter1_") {
+                let y0 = if k.ends_with('1') { img.h } else { 0 };
+                mask_tutorial_water(&mut img, y0);
+            }
+            (k, img)
+        })
+        .collect();
+    data.sort_by_key(|(_, img)| std::cmp::Reverse(img.h));
+    let mut x = 0;
+    let mut y = 0;
+    let mut row = 0;
+    let mut page = 0;
+    let mut allocate = |w: u32, h: u32| {
+        assert!(w <= W && h <= H);
+        if x + w > W {
+            x = 0;
+            y += row + 2;
+            row = 0
+        }
+        if y + h > H {
+            x = 0;
+            y = 0;
+            row = 0;
+            page += 1
+        }
+        let r = Region {
+            xy: v(x as f32, y as f32),
+            size: v(w as f32, h as f32),
+            page: page as f32,
+        };
+        x += w + 2;
+        row = row.max(h);
+        r
+    };
+    let mut images = HashMap::new();
+    let mut reliefs = HashMap::new();
+    let mut uploads = Vec::new();
+    for (name, img) in data {
+        let region = allocate(img.w, img.h);
+        if let Some(relief) = Relief::from_art(name, &img) {
+            reliefs.insert(name, relief);
+        }
+        images.insert(name, region);
+        uploads.push((region, img.pixels));
+    }
+    let mut collectibles = HashMap::new();
+    for (&name, &region) in &images {
+        if let Some((key, idx)) = name.split_once('/') {
+            if let Ok(i) = idx.parse::<usize>() {
+                let seq = collectibles.entry(key).or_insert_with(Vec::new);
+                if seq.len() <= i {
+                    seq.resize(i + 1, region);
+                }
+                seq[i] = region;
+            }
+        }
+    }
+    let font = FontRef::try_from_slice(include_bytes!("../../fonts/nunito.ttf")).unwrap();
+    let scaled = font.as_scaled(160.);
+    let mut letters = HashMap::new();
+    for c in ' '..='~' {
+        let g = scaled.scaled_glyph(c);
+        let advance = scaled.h_advance(g.id);
+        let Some(outline) = font.outline_glyph(g) else {
+            continue;
+        };
+        let bounds = outline.px_bounds();
+        let (w, h) = (bounds.width() as u32 + 2, bounds.height() as u32 + 2);
+        let region = allocate(w, h);
+        let mut buf = vec![255; (w * h * 4) as usize];
+        for a in buf.iter_mut().skip(3).step_by(4) {
+            *a = 0
+        }
+        outline.draw(|x, y, c| buf[(((y + 1) * w + x + 1) * 4 + 3) as usize] = (255. * c) as u8);
+        uploads.push((region, buf));
+        letters.insert(
+            c,
+            Letter {
+                region,
+                advance,
+                offset: v(bounds.min.x - 1., bounds.min.y - 1. + 40.) + region.size * 0.5,
+            },
+        );
+    }
+    let tex = device.create_texture(&TextureDescriptor {
+        label: Some("Featherman atlas"),
+        size: Extent3d {
+            width: W,
+            height: H,
+            depth_or_array_layers: page + 1,
+        },
+        mip_level_count: 1,
+        sample_count: 1,
+        dimension: TextureDimension::D2,
+        format: TextureFormat::Rgba8UnormSrgb,
+        usage: TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST,
+        view_formats: &[],
+    });
+    for (r, buf) in uploads {
+        let width = r.size.x as u32;
+        queue.write_texture(
+            TexelCopyTextureInfo {
+                texture: &tex,
+                mip_level: 0,
+                origin: Origin3d {
+                    x: r.xy.x as u32,
+                    y: r.xy.y as u32,
+                    z: r.page as u32,
+                },
+                aspect: TextureAspect::All,
+            },
+            &buf,
+            TexelCopyBufferLayout {
+                offset: 0,
+                bytes_per_row: Some(width * 4),
+                rows_per_image: None,
+            },
+            Extent3d {
+                width,
+                height: r.size.y as u32,
+                depth_or_array_layers: 1,
+            },
+        );
+    }
+    (
+        Draw {
+            light: Default::default(),
+            images,
+            reliefs,
+            collectibles,
+            letters,
+            batch: Vec::with_capacity(MAX),
+            size: V::zeros(),
+        },
+        tex.create_view(&Default::default()),
+    )
+}
+pub const WHITE: u32 = 0xffffff;
+fn rgba(color: u32, alpha: f32) -> [f32; 4] {
+    let [_, r, g, b] = color.to_be_bytes();
+    [r as f32 / 255., g as f32 / 255., b as f32 / 255., alpha]
+}
+// Time is sampled at presentation, independently of the physics step.
+fn loop_pose(time: f32, count: usize) -> (usize, usize, f32) {
+    let f = (time * 25.).rem_euclid(count as f32);
+    let i = f as usize % count;
+    (i, (i + 1) % count, f.fract())
+}
+
+fn coin_turn(time: f32) -> f32 {
+    let turn = time * std::f32::consts::TAU / 1.45;
+    turn - 0.29 * (turn * 2.).sin()
+}
+impl Draw {
+    fn stamp(&mut self, pos: V, size: V, r: Region, angle: f32, tint: [f32; 4], radius: f32) {
+        let bound = size.x.abs() + size.y.abs();
+        if pos.x < -bound
+            || pos.y < -bound
+            || pos.x > self.size.x + bound
+            || pos.y > self.size.y + bound
+            || tint[3] <= 0.
+        {
+            return;
+        }
+        self.batch.push(Sprite {
+            rect: [pos.x, pos.y, size.x, size.y],
+            uv: [r.xy.x, r.xy.y, r.size.x, r.size.y],
+            rgba: tint,
+            style: [angle, r.page, radius, 0.],
+        })
+    }
+    // Shop faces have already been projected onto a local isometric basis.
+    // Use the otherwise unused fourth component of each vertex for atlas U.
+    pub fn shop_face(&mut self, mut pts: [[f32; 4]; 3], paint: u32, texels: Option<[V; 3]>) {
+        let mut attr = rgba(paint, 1.);
+        if let Some(texels) = texels {
+            let r = self.images["STORE"];
+            attr[3] = r.page;
+            for (i, uv) in texels.into_iter().enumerate() {
+                pts[i][3] = -2. - (r.xy.x + uv.x) / W as f32;
+                attr[i] = (r.xy.y + uv.y) / H as f32;
+            }
+        } else {
+            pts[2][3] = -1.25;
+        }
+        self.batch.push(Sprite {
+            rect: pts[0],
+            uv: pts[1],
+            style: pts[2],
+            rgba: attr,
+        });
+    }
+    // Shore cells carry the distances to land at all four corners. Reuse
+    // the quad pipeline so water shading and UI stay in the same pass.
+    pub fn geo_cell(
+        &mut self,
+        p: V,
+        size: V,
+        zoom: f32,
+        heights: [f32; 4],
+        shore: [f32; 4],
+        sunlight: [f32; 4],
+    ) {
+        // Four six-bit samples fit exactly in one float's significand.
+        let packed = sunlight
+            .into_iter()
+            .rev()
+            .fold(0_u32, |bits, f| (bits << 6) | (f * 63.).round() as u32);
+        self.batch.push(Sprite {
+            rect: [p.x, p.y, size.x, size.y],
+            uv: heights,
+            rgba: shore,
+            style: [zoom, -15., packed as f32, 1.],
+        });
+    }
+    pub fn shore_cell(&mut self, p: V, info: crate::island::Cell, zoom: f32, t: f32, fill: bool) {
+        let size = crate::island::STEP * zoom;
+        self.batch.push(Sprite {
+            rect: [p.x, p.y, size, size],
+            uv: info.distance,
+            rgba: [info.pos.x, info.pos.y, t, fill as u8 as f32],
+            style: [0., -11., crate::island::STEP, 0.],
+        });
+    }
+    fn field(&mut self, page: f32, p: V, half: V, data: [f32; 4]) {
+        self.batch.push(Sprite {
+            rect: [p.x - half.x, p.y - half.y, half.x * 2., half.y * 2.],
+            uv: data,
+            rgba: [0.; 4],
+            style: [0., page, 0., 0.],
+        });
+    }
+    pub fn soft_shadow(&mut self, p: V, radius: V, offset: V) {
+        let half = radius * 1.55 + offset.abs() * 0.5;
+        self.field(
+            -12.,
+            p + offset * 0.5,
+            half,
+            [offset.x, offset.y, radius.x, radius.y],
+        );
+    }
+    pub fn breaker(&mut self, p: V, r: f32, t: f32) {
+        self.field(-13., p, V::repeat(r * 3.6), [t, 0., 0., 0.]);
+    }
+    pub fn rainbow(&mut self, p: V, r: f32, alpha: f32, tilt: f32) {
+        self.field(-14., p, v(r * 1.24, r * 0.82), [alpha, tilt, 0., 0.]);
+    }
+    pub fn ground_complete(&mut self) {
+        for sprite in &mut self.batch {
+            sprite.style[3] = 1.;
+        }
+    }
+    pub fn face(&mut self, points: [[f32; 4]; 3], color: u32) {
+        let [mut rect, uv, mut style] = points;
+        // The high byte identifies windows (1), painted slopes (2) and caps (3).
+        rect[3] = (color >> 24) as f32;
+        style[3] = -1.;
+        self.batch.push(Sprite {
+            rect,
+            uv,
+            style,
+            rgba: rgba(color, 1.),
+        });
+    }
+    pub fn terrain_tile(&mut self, name: &str, p: V, zoom: f32, origin: V) {
+        let r = self.images[name];
+        if ((p - self.size * 0.5).abs() - (self.size + r.size * zoom) * 0.5).max() > 64. {
+            return;
+        }
+        let Some(mesh) = self.reliefs.get(name) else {
+            let material = if name == "breeding" { 4. } else { 5. };
+            self.stamp(
+                p,
+                r.size * zoom,
+                r,
+                0.,
+                [origin.x, origin.y, 0., 1.],
+                material,
+            );
+            return;
+        };
+        let start = p - r.size * (zoom * 0.5);
+        let stride = mesh.cols + 1;
+        let cells = mesh.heights.len() / stride - 1;
+        let size = mesh.step * zoom;
+        let lo = (-start - V::repeat(60.)).component_div(&size);
+        let hi = (self.size - start + V::repeat(60.)).component_div(&size);
+        for y in lo.y as usize..(hi.y.ceil() as usize).min(cells) {
+            for x in lo.x as usize..(hi.x.ceil() as usize).min(mesh.cols) {
+                let idx = y * stride + x;
+                let heights =
+                    [idx, idx + 1, idx + stride, idx + stride + 1].map(|i| mesh.heights[i] * zoom);
+                let xy = mesh.step.component_mul(&v(x as f32, y as f32));
+                let q = start + xy * zoom;
+                let tile = origin - r.size * 0.5 + xy;
+                self.batch.push(Sprite {
+                    rect: [q.x, q.y, size.x, size.y],
+                    uv: [r.xy.x + xy.x, r.xy.y + xy.y, tile.x, tile.y],
+                    rgba: heights,
+                    style: [zoom, r.page, mesh.material, 1.],
+                });
+            }
+        }
+    }
+    pub fn archipelago(&mut self, island: V, scale: f32, time: f32) {
+        let sky = self.images["horizon"];
+        self.batch.push(Sprite {
+            rect: [island.x, island.y, scale, time],
+            uv: [sky.xy.x, sky.xy.y, sky.size.x, sky.size.y],
+            rgba: [sky.page, 0., 0., 1.],
+            style: [0., -10., 0., 0.],
+        });
+    }
+    // Pack both sides of the coin, or adjacent drawings for a food loop.
+    // Local coordinates cover the whole solid including its bevel and glow.
+    pub fn pickup(&mut self, art: &str, p: V, radius: f32, time: f32) {
+        let coin = art == "gold";
+        let (a, b, phase) = if coin {
+            (
+                self.images["spritesheets/collectibles/gold/gold4a.png"],
+                self.images["spritesheets/collectibles/gold/gold4b.png"],
+                coin_turn(time),
+            )
+        } else {
+            let frames = &self.collectibles[art];
+            let (i, j, mix) = loop_pose(time, frames.len());
+            (frames[i], frames[j], mix)
+        };
+        let size = radius * 2.75;
+        self.batch.push(Sprite {
+            rect: [p.x, p.y, size, size],
+            uv: [a.xy.x, a.xy.y, b.xy.x, b.xy.y],
+            rgba: [a.page, b.page, phase, time],
+            style: [0., if coin { -8. } else { -9. }, 0., 0.],
+        });
+    }
+    pub fn warning_edges(&mut self, critical: bool, pulse: f32) {
+        self.stamp(
+            self.size * 0.5,
+            self.size,
+            Region {
+                xy: V::zeros(),
+                size: v(1., 0.),
+                page: -7.,
+            },
+            0.,
+            [critical as u8 as f32, pulse, 0., 1.],
+            0.,
+        );
+    }
+    pub fn squall(&mut self, p: V, radius: f32, kind: usize, time: f32, flash: f32) {
+        self.stamp(
+            p,
+            V::repeat(radius * 2.24),
+            Region {
+                xy: V::zeros(),
+                size: v(radius, time),
+                page: -5.,
+            },
+            0.,
+            [kind as f32, flash, 0., 1.],
+            0.,
+        );
+    }
+    pub fn cloud(&mut self, p: V, radius: f32, storm: bool, flash: f32, gap: f32) {
+        self.stamp(
+            p,
+            V::repeat(radius * 2.),
+            Region {
+                xy: V::zeros(),
+                size: v(radius, 0.),
+                page: -6.,
+            },
+            0.,
+            [storm as u8 as f32, flash, gap, 1.],
+            0.,
+        );
+    }
+    pub fn weather(&mut self, camera: V, zoom: f32, time: f32, levels: [f32; 2], atmosphere: bool) {
+        let map = Region {
+            xy: camera,
+            size: v(zoom, time),
+            page: if atmosphere { -3. } else { -2. },
+        };
+        self.stamp(
+            self.size * 0.5,
+            self.size,
+            map,
+            0.,
+            [levels[0], levels[1], 0., 1.],
+            0.,
+        );
+    }
+    pub fn panel(&mut self, p: V, s: V, r: f32, c: u32, a: f32) {
+        self.stamp(
+            p,
+            s,
+            Region {
+                xy: V::zeros(),
+                size: V::zeros(),
+                page: -1.,
+            },
+            0.,
+            rgba(c, a),
+            r,
+        )
+    }
+    pub fn dot(&mut self, p: V, r: f32, c: u32, a: f32) {
+        self.panel(p, v(2. * r, 2. * r), r, c, a)
+    }
+    pub fn line(&mut self, p: V, q: V, width: f32, c: u32, a: f32) {
+        let d = q - p;
+        self.stamp(
+            (p + q) * 0.5,
+            v(d.norm() + width, width),
+            Region {
+                xy: V::zeros(),
+                size: V::zeros(),
+                page: -1.,
+            },
+            d.y.atan2(d.x),
+            rgba(c, a),
+            width * 0.5,
+        )
+    }
+    pub fn tinted(&mut self, name: &str, p: V, size: V, angle: f32, alpha: f32, color: u32) {
+        let interface = name.starts_with("spritesheets/nonGameUi/") && !name.ends_with(".jpg")
+            || name.starts_with("spritesheets/inGameUi/");
+        self.stamp(
+            p,
+            size,
+            self.images[name],
+            angle,
+            rgba(color, alpha),
+            if interface { -1. } else { 0. },
+        );
+    }
+    pub fn pic(&mut self, name: &str, p: V, w: f32, angle: f32, a: f32) {
+        let r = self.images[name];
+        self.tinted(name, p, r.size * (w / r.size.x), angle, a, WHITE)
+    }
+    pub fn bird(&mut self, p: V, w: f32, angle: f32, frame: usize, c: u32, a: f32) {
+        let mut r = self.images["flight"];
+        r.size = v(256., 256.);
+        r.xy += v((frame % 8) as f32, (frame / 8) as f32) * 256.;
+        self.stamp(p, v(w, w), r, angle, rgba(c, a), 0.)
+    }
+    pub fn label(&mut self, s: &str, p: V, height: f32, color: u32) {
+        let scale = height / 160.;
+        let len: f32 = s
+            .chars()
+            .map(|c| self.letters.get(&c).map_or(32., |l| l.advance))
+            .sum();
+        let mut x = p.x - len * scale * 0.5;
+        for c in s.chars() {
+            if let Some(&l) = self.letters.get(&c) {
+                self.stamp(
+                    v(x, p.y) + l.offset * scale,
+                    l.region.size * scale,
+                    l.region,
+                    0.,
+                    rgba(color, 1.),
+                    0.,
+                );
+                x += l.advance * scale
+            } else {
+                x += 32. * scale
+            }
+        }
+    }
+}
+pub struct Gpu {
+    pub window: Arc<Window>,
+    surface: Surface<'static>,
+    device: Device,
+    queue: Queue,
+    config: SurfaceConfiguration,
+    pipeline: RenderPipeline,
+    bind: BindGroup,
+    buf: Buffer,
+    screen: Buffer,
+    depth: Option<TextureView>,
+    pub draw: Draw,
+}
+impl Gpu {
+    pub async fn new(el: &ActiveEventLoop) -> Self {
+        let fullscreen = std::env::args().any(|a| a == "--fullscreen");
+        let attributes = Window::default_attributes()
+            .with_title("Featherman")
+            .with_inner_size(winit::dpi::PhysicalSize::new(1280, 800))
+            .with_fullscreen(fullscreen.then_some(Fullscreen::Borderless(None)));
+        let window = Arc::new(el.create_window(attributes).unwrap());
+        let instance = wgpu::Instance::new(&wgpu::InstanceDescriptor::from_env_or_default());
+        let surface = instance.create_surface(window.clone()).unwrap();
+        let adapter = instance
+            .request_adapter(&wgpu::RequestAdapterOptions {
+                compatible_surface: Some(&surface),
+                power_preference: wgpu::PowerPreference::HighPerformance,
+                ..Default::default()
+            })
+            .await
+            .expect("No compatible native graphics adapter");
+        let (device, queue) = adapter
+            .request_device(&Default::default(), None)
+            .await
+            .unwrap();
+        #[cfg(target_os = "ios")]
+        let size = window.outer_size();
+        #[cfg(not(target_os = "ios"))]
+        let size = window.inner_size();
+        let mut config = surface
+            .get_default_config(&adapter, size.width.max(1), size.height.max(1))
+            .unwrap();
+        let caps = surface.get_capabilities(&adapter);
+        config.format = caps
+            .formats
+            .into_iter()
+            .find(|f| f.is_srgb())
+            .unwrap_or(config.format);
+        use wgpu::PresentMode::*;
+        config.present_mode = if std::env::args().any(|s| s == "--uncapped") {
+            [Immediate, Mailbox, Fifo]
+                .into_iter()
+                .find(|m| caps.present_modes.contains(m))
+                .unwrap()
+        } else {
+            Fifo
+        };
+        println!(
+            "{:?} {:?} {:?} refresh_mHz={:?}",
+            adapter.get_info(),
+            size,
+            config.present_mode,
+            window
+                .current_monitor()
+                .and_then(|m| m.refresh_rate_millihertz())
+        );
+        surface.configure(&device, &config);
+        let (draw, view) = atlas(&device, &queue);
+        let sampler = device.create_sampler(&SamplerDescriptor {
+            mag_filter: FilterMode::Linear,
+            min_filter: FilterMode::Linear,
+            ..Default::default()
+        });
+        let shader = device.create_shader_module(include_wgsl!("sprite.wgsl"));
+        let pipeline=device.create_render_pipeline(&RenderPipelineDescriptor{label:None,layout:None,
+ vertex:VertexState{module:&shader,entry_point:Some("vs"),buffers:&[VertexBufferLayout{array_stride:64,step_mode:VertexStepMode::Instance,attributes:&vertex_attr_array![0=>Float32x4,1=>Float32x4,2=>Float32x4,3=>Float32x4]}],compilation_options:Default::default()},
+ fragment:Some(FragmentState{module:&shader,entry_point:Some("fs"),targets:&[Some(ColorTargetState{format:config.format,blend:Some(BlendState::ALPHA_BLENDING),write_mask:ColorWrites::ALL})],compilation_options:Default::default()}),
+ primitive:Default::default(),depth_stencil:Some(DepthStencilState{
+ format:TextureFormat::Depth32Float,depth_write_enabled:true,depth_compare:CompareFunction::LessEqual,stencil:Default::default(),bias:Default::default()}),multisample:Default::default(),multiview:None,cache:None});
+        let buffer = |size, usage| {
+            device.create_buffer(&BufferDescriptor {
+                label: None,
+                size,
+                usage: usage | BufferUsages::COPY_DST,
+                mapped_at_creation: false,
+            })
+        };
+        let screen = buffer(
+            16 + std::mem::size_of::<crate::light::Light>() as u64,
+            BufferUsages::UNIFORM,
+        );
+        let buf = buffer((64 * MAX) as u64, BufferUsages::VERTEX);
+        let bind = device.create_bind_group(&BindGroupDescriptor {
+            label: None,
+            layout: &pipeline.get_bind_group_layout(0),
+            entries: &[
+                BindGroupEntry {
+                    binding: 0,
+                    resource: BindingResource::TextureView(&view),
+                },
+                BindGroupEntry {
+                    binding: 1,
+                    resource: BindingResource::Sampler(&sampler),
+                },
+                BindGroupEntry {
+                    binding: 2,
+                    resource: screen.as_entire_binding(),
+                },
+            ],
+        });
+        let mut gpu = Self {
+            window,
+            surface,
+            device,
+            queue,
+            config,
+            pipeline,
+            bind,
+            buf,
+            screen,
+            depth: None,
+            draw,
+        };
+        gpu.resize(size.width, size.height);
+        gpu
+    }
+    pub fn resize(&mut self, w: u32, h: u32) {
+        if w == 0 || h == 0 {
+            return;
+        }
+        self.depth = Some(
+            self.device
+                .create_texture(&TextureDescriptor {
+                    label: Some("Terrain depth"),
+                    size: Extent3d {
+                        width: w,
+                        height: h,
+                        depth_or_array_layers: 1,
+                    },
+                    mip_level_count: 1,
+                    sample_count: 1,
+                    dimension: TextureDimension::D2,
+                    format: TextureFormat::Depth32Float,
+                    usage: TextureUsages::RENDER_ATTACHMENT,
+                    view_formats: &[],
+                })
+                .create_view(&Default::default()),
+        );
+        self.config.width = w;
+        self.config.height = h;
+        self.draw.size = v(w as f32, h as f32) / self.scale();
+        self.surface.configure(&self.device, &self.config);
+        self.queue.write_buffer(
+            &self.screen,
+            0,
+            bytemuck::cast_slice(&[self.draw.size.x, self.draw.size.y, W as f32, H as f32]),
+        );
+    }
+    pub fn scale(&self) -> f32 {
+        (self.config.width as f32 / 1040.).min(self.config.height as f32 / 800.)
+    }
+    pub fn present(&mut self) -> bool {
+        self.queue
+            .write_buffer(&self.screen, 16, bytemuck::bytes_of(&self.draw.light));
+        let data = &mut self.draw.batch;
+        let frame = match self.surface.get_current_texture() {
+            Ok(f) => f,
+            Err(e) => {
+                data.clear();
+                if matches!(e, SurfaceError::Lost | SurfaceError::Outdated) {
+                    self.surface.configure(&self.device, &self.config)
+                }
+                return false;
+            }
+        };
+        let target = frame.texture.create_view(&Default::default());
+        let mut encoder = self.device.create_command_encoder(&Default::default());
+        self.queue
+            .write_buffer(&self.buf, 0, bytemuck::cast_slice(data));
+        {
+            let mut pass = encoder.begin_render_pass(&RenderPassDescriptor {
+                label: None,
+                color_attachments: &[Some(RenderPassColorAttachment {
+                    view: &target,
+                    resolve_target: None,
+                    ops: Operations {
+                        load: LoadOp::Clear(Color {
+                            r: 0.027,
+                            g: 0.31,
+                            b: 0.40,
+                            a: 1.,
+                        }),
+                        store: StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: Some(RenderPassDepthStencilAttachment {
+                    view: self.depth.as_ref().unwrap(),
+                    depth_ops: Some(Operations {
+                        load: LoadOp::Clear(1.),
+                        store: StoreOp::Discard,
+                    }),
+                    stencil_ops: None,
+                }),
+                timestamp_writes: None,
+                occlusion_query_set: None,
+            });
+            pass.set_pipeline(&self.pipeline);
+            pass.set_bind_group(0, &self.bind, &[]);
+            pass.set_vertex_buffer(0, self.buf.slice(..));
+            pass.draw(0..6, 0..data.len() as u32);
+        }
+        data.clear();
+        self.queue.submit([encoder.finish()]);
+        self.window.pre_present_notify();
+        frame.present();
+        true
+    }
+}
+#[test]
+fn flight_atlas() {
+    use std::collections::HashSet;
+    let atlas = decode(include_bytes!("../flight.png"));
+    assert_eq!((atlas.w, atlas.h), (2048, 3840));
+    let mut poses = HashSet::new();
+    for index in 0..120 {
+        let mut alpha = Vec::with_capacity(256 * 256);
+        for y in 0..256 {
+            let offset = ((index / 8 * 256 + y) * 2048 + index % 8 * 256) * 4;
+            let row = &atlas.pixels[offset..offset + 1024];
+            assert_eq!((row[3], row[1023]), (0, 0));
+            alpha.extend(row.iter().skip(3).step_by(4).copied());
+        }
+        assert!(alpha[..256]
+            .iter()
+            .chain(&alpha[255 * 256..])
+            .all(|a| *a == 0));
+        assert!(alpha.iter().filter(|a| **a > 127).count() > 4000);
+        assert!(poses.insert(alpha), "duplicate silhouette at pose {index}");
+    }
+}
+
+#[test]
+fn tutorial_water_has_no_horizontal_mask_seams() {
+    let mut alpha = Vec::new();
+    for (name, y0) in [("chapter1_0", 0), ("chapter1_1", 2048)] {
+        let mut img = decode(ART.iter().find(|(key, _)| *key == name).unwrap().1);
+        mask_tutorial_water(&mut img, y0);
+        alpha.extend(img.pixels.as_chunks::<4>().0.iter().map(|p| p[3]));
+    }
+    let rows = alpha.as_chunks::<2048>().0;
+    assert_eq!(rows[2480][638], 255, "painted mountain island");
+    // Former mask boundaries and the actual join between the map sheets.
+    for y in [850, 2048, 3150] {
+        let jump: usize = rows[y]
+            .iter()
+            .zip(&rows[y - 1])
+            .map(|(a, b)| a.abs_diff(*b) as usize)
+            .sum();
+        assert!(jump < rows[y].len() * 2, "opacity seam at map row {y}");
+        assert!(rows[y].contains(&32));
+    }
+}
+
+#[test]
+fn relief_matches_source_bounds() {
+    for name in ["set3m", "set3c", "set3f", "set3w", "set3island1", "cliff4"] {
+        let image = decode(ART.iter().find(|(key, _)| *key == name).unwrap().1);
+        let mesh = Relief::from_art(name, &image).unwrap();
+        let stride = mesh.cols + 1;
+        assert!(mesh.heights.iter().any(|h| *h > 6.));
+        assert!(mesh
+            .heights
+            .chunks_exact(stride)
+            .all(|row| row[0] == 0. && row[mesh.cols] == 0.));
+        let full = mesh.step.component_mul(&v(
+            mesh.cols as f32,
+            (mesh.heights.len() / stride - 1) as f32,
+        ));
+        assert!((full - v(image.w as f32, image.h as f32)).norm() < 0.01);
+    }
+}
+
+#[test]
+fn pickup_animation_at_144_hz() {
+    for (name, count) in [
+        ("fish", 32),
+        ("shrimp", 31),
+        ("insect", 32),
+        ("crab", 30),
+        ("feather", 33),
+    ] {
+        for i in 0..count {
+            let key = format!("{name}/{i}");
+            let img = decode(ART.iter().find(|(k, _)| *k == key).unwrap().1);
+            assert_eq!((img.w, img.h), (90, 90), "{key}");
+        }
+        let dt = 1. / 144.;
+        for frame in 0..288 {
+            let t = frame as f32 * dt;
+            let (i, j, a) = loop_pose(t, count);
+            assert_eq!(j, (i + 1) % count);
+            let (next, _, b) = loop_pose(t + dt, count);
+            let advance = ((next + count - i) % count) as f32 + b - a;
+            assert!((advance - 25. * dt).abs() < 0.00002);
+            assert!(coin_turn(t + dt) > coin_turn(t));
+        }
+    }
+    assert!((coin_turn(1.45) - std::f32::consts::TAU).abs() < 0.00001);
+    for side in ["a", "b"] {
+        let key = format!("spritesheets/collectibles/gold/gold4{side}.png");
+        let img = decode(ART.iter().find(|(k, _)| *k == key).unwrap().1);
+        assert_eq!((img.w, img.h), (200, 200));
+    }
+}

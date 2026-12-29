@@ -1,0 +1,27 @@
+FEATHERMAN   /   Native Linux edition   /   0.1.0
+
+Extract the entire archive. Run ./featherman in this folder.
+For fullscreen use ./featherman --fullscreen or press F11.
+Requires x86_64 Linux, X11 or XWayland, a Vulkan-capable graphics driver,
+ALSA and udev. Use --silent to skip audio initialization.
+
+Choose Tutorial for flying lessons or Arcade for the East Asian route.
+Tap a direction to flap, hold to sustain flight and release to glide.
+Use WASD or arrows to steer, X to flap and Space to land.
+Rest on land to restore energy. Gather three sticks, land at the cliffs
+and hold Space to hatch. Follow the coast south to the winter store.
+Tab opens the route map in Arcade. Esc pauses. M toggles music, F effects,
+G the guide and F6 the lighting preview. A game controller also works.
+
+Original game and artwork by Hagao Studio, 2015.
+Music   Northbound, an instrumental cover of Sunday created using Suno.
+Font    Nunito. The SIL Open Font License is in OFL.txt.
+Additional component notices and source links are in THIRD-PARTY.txt.
+
+The migration route is illustrative. Elevations are resampled from
+Mapzen Terrain Tiles using Terrarium data, accessed 29 December 2026.
+Global ETOPO1 terrain data courtesy of the U.S. National Oceanic and
+Atmospheric Administration. Global GMTED2010 and SRTM terrain data
+courtesy of the U.S. Geological Survey.
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
