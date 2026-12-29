@@ -1,0 +1,92 @@
+name: Export signed iOS app
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: App Store version higher than the previous release (x.y.z)
+        required: true
+        type: string
+      build:
+        description: Unused numeric build number for this version
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  export:
+    if: github.ref == 'refs/heads/master' && github.repository == 'venetanji/Featherman'
+    runs-on: macos-15
+    timeout-minutes: 40
+    environment: ios-signing
+    env:
+      IOS_BUNDLE_ID: ${{ vars.IOS_BUNDLE_ID }}
+      VERSION: ${{ inputs.version }}
+      BUILD: ${{ inputs.build }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the transferred app and its App Store profile
+        env:
+          PROFILE: ${{ secrets.IOS_APP_STORE_PROFILE }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$BUILD" =~ ^[1-9][0-9]*$ ]]
+          : "${IOS_BUNDLE_ID:?Set the transferred bundle ID in ios-signing}"
+          : "${PROFILE:?Missing App Store profile in ios-signing}"
+          cd "$RUNNER_TEMP"
+          printf %s "$PROFILE" | base64 -D > app.mobileprovision
+          security cms -D -i app.mobileprovision > profile.plist
+          python3 "$GITHUB_WORKSPACE/.github/scripts/ios-export.py"
+      - name: Build and check the device target
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal
+          rustup default 1.100.1
+          command -v xcodegen || brew install xcodegen
+          native/ios/build.sh device
+      - name: Archive with Apple Distribution and export locally
+        env:
+          CERT: ${{ secrets.IOS_DIST_CERT_P12 }}
+          PASS: ${{ secrets.IOS_DIST_CERT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP"
+          team=$(plutil -extract teamID raw export.plist)
+          uuid=$(plutil -extract UUID raw profile.plist)
+          [[ "$uuid" =~ ^[0-9A-Fa-f-]{36}$ ]]
+          profiles="$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"
+          mkdir -p "$profiles"
+          keychain="$RUNNER_TEMP/distribution.keychain-db"
+          keypass=$(openssl rand -hex 24)
+          trap 'security delete-keychain "$keychain" || true; rm -f "$profiles/$uuid.mobileprovision" signing.p12' EXIT
+          cp app.mobileprovision "$profiles/$uuid.mobileprovision"
+          printf %s "$CERT" | base64 -D > signing.p12
+          security create-keychain -p "$keypass" "$keychain"
+          security unlock-keychain -p "$keypass" "$keychain"
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          security import signing.p12 -k "$keychain" -P "$PASS" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keypass" "$keychain" >/dev/null
+          unset PASS CERT
+          xcodebuild archive -project ios-device/Featherman.xcodeproj -scheme Featherman \
+            -configuration Release -destination "generic/platform=iOS" -archivePath Featherman.xcarchive \
+            PRODUCT_BUNDLE_IDENTIFIER="$IOS_BUNDLE_ID" DEVELOPMENT_TEAM="$team" \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Apple Distribution" PROVISIONING_PROFILE="$uuid"
+          xcodebuild -exportArchive -archivePath Featherman.xcarchive -exportOptionsPlist export.plist -exportPath export
+          ditto -x -k export/Featherman.ipa verify
+          app=verify/Payload/Featherman.app
+          codesign --verify --strict --verbose=2 "$app"
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = "$IOS_BUNDLE_ID"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "$VERSION"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "$BUILD"
+          plutil -lint "$app/PrivacyInfo.xcprivacy"
+          xcrun lipo "$app/Featherman" -verify_arch arm64
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Featherman-iOS-AppStore
+          path: ${{ runner.temp }}/export/Featherman.ipa
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

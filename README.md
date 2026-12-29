@@ -63,6 +63,14 @@ Run `python3 native/package.py` from the repository root to package a desktop bu
 
 The [desktop workflow](.github/workflows/native.yml) tests all three systems. The [notarization workflow](.github/workflows/notarize.yml) accepts a successful desktop run ID, signs the universal app with Developer ID and checks the stapled Apple ticket. Use the notarized archive for release. The [mobile workflow](.github/workflows/mobile.yml) packages an ARM64 Android APK, checks its signature and page alignment, and builds separate iPhone and simulator apps. Signing credentials belong only in branch-restricted GitHub environments. No store upload runs on push.
 
+The public APK is a separate install signed with its own key. Keep that key for future updates. The simulator and unsigned device builds use a development bundle ID.
+
+### Export an iOS update
+
+After an app transfer, use the bundle ID from the existing App Store Connect app and an App Store distribution profile issued by the receiving team. In the `ios-signing` GitHub environment, set `IOS_BUNDLE_ID` as a variable and store the base64-encoded profile and Apple Distribution PKCS#12 as `IOS_APP_STORE_PROFILE` and `IOS_DIST_CERT_P12`. Store the password in `IOS_DIST_CERT_PASSWORD`. Keep these files outside source control.
+
+Run [Export signed iOS app](.github/workflows/ios-export.yml) on master with the next store version and build number. It checks the profile, overrides the development bundle ID, archives the app, verifies the signature and saves an IPA in Actions for 14 days. TestFlight delivery is a separate step.
+
 Mobile startup adapts Tetrilaunch native-bay at `076b5e7`. The stable Linux launcher and Steam artwork follow the installation layout of Mosslight at `c966562` and FRACTURED at `3f30616`.
 
 The benchmark flies a seeded Aviator run for 60 warmup frames and 720 measured frames. It reports presentation throughput with vertical sync. Add `--uncapped` for a renderer throughput test. The simulation runs at 120 Hz. Rendering interpolates positions and samples animation at 144 poses per second. Tests steer all four migrations across three seeds and check egg and store progression, exhaustion, the guide, the audio bank and every wingbeat silhouette.

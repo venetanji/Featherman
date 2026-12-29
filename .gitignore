@@ -13,6 +13,10 @@
 /native/target/
 **/__pycache__/
 .DS_Store
+*.mobileprovision
+*.provisionprofile
+*.pfx
+*.pass
 *.keystore
 *.p12
 *.p8
