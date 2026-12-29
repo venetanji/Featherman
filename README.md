@@ -1,15 +1,20 @@
 # Featherman
 
-Lead a flock of black-faced spoonbills from Deep Bay to Gyeonggi Bay, hatch chicks and guide them home. This native Rust edition of Hagao Studio’s 2015 game runs offline on Linux x86_64.
+[![Featherman](native/steam/grid.png)](https://venetanji.github.io/Featherman/)
 
-**[Download the latest Linux build](https://github.com/venetanji/Featherman/releases/latest/download/Featherman-linux-x86_64.tar.xz)** · [Release notes and checksum](https://github.com/venetanji/Featherman/releases/latest) · [Native builds](https://github.com/venetanji/Featherman/actions/workflows/native.yml)
+**[Download Featherman](https://venetanji.github.io/Featherman/)** · [Release notes and checksums](https://github.com/venetanji/Featherman/releases/latest) · [Desktop builds](https://github.com/venetanji/Featherman/actions/workflows/native.yml) · [Mobile builds](https://github.com/venetanji/Featherman/actions/workflows/mobile.yml)
 
-Extract the archive and launch the executable from its folder.
+Lead a flock of black-faced spoonbills from Deep Bay to Gyeonggi Bay, hatch chicks and guide them home. This Rust edition of Hagao Studio’s 2015 game runs offline.
 
-```sh
-tar -xJf Featherman-linux-x86_64.tar.xz
-./Featherman/featherman
-```
+| Download | Getting started |
+| --- | --- |
+| [Windows x64](https://github.com/venetanji/Featherman/releases/latest/download/Featherman-Windows-x86_64.zip) | Extract the ZIP and open `Featherman.exe`. |
+| [Linux x86_64 and Steam Deck](https://github.com/venetanji/Featherman/releases/latest/download/Featherman-linux-x86_64.tar.xz) | Extract the archive and run `./launch.sh`. |
+| [macOS Apple Silicon and Intel](https://github.com/venetanji/Featherman/releases/latest/download/Featherman-macOS-universal.zip) | Extract the ZIP and open `Featherman.app`. |
+| [Android ARM64](https://github.com/venetanji/Featherman/releases/latest/download/Featherman-Android-arm64.apk) | Install the signed APK on a compatible 64-bit Android device. |
+| [iOS Simulator](https://github.com/venetanji/Featherman/releases/latest/download/Featherman-iOS-simulator.zip) | Extract the ZIP on an Apple Silicon Mac and drag the app into a running Xcode simulator. This build cannot be installed on an iPhone. |
+
+For Steam Deck, use Desktop Mode to add `Featherman/launch.sh` as a non-Steam game. Set **Start In** to the Featherman folder. Leave compatibility tools off and select the Gamepad layout. The launcher starts fullscreen in Steam. The five library images are in `steam/`. Keep the same install path when replacing an older version. The launcher runs offline and never downloads an update.
 
 Use **Tutorial** for the original practice map or **Arcade** for a 2,490 km one-way migration on the East Asian coast. All three Arcade difficulties share the same terrain.
 
@@ -54,7 +59,11 @@ cargo clippy --locked --release --all-targets -- -D warnings
 ./target/release/featherman --benchmark --fullscreen
 ```
 
-Run `python3 native/package.py` from the repository root to build a stripped Linux archive and a SHA-256 checksum in `dist/`. Packaging uses Python 3 and binutils. The native workflow builds on Ubuntu 22.04 using a sparse checkout of the game and runtime assets.
+Run `python3 native/package.py` from the repository root to package a desktop build and SHA-256 checksum in `dist/`. The Linux package needs binutils. macOS packaging runs on Apple Silicon with Xcode and the additional `x86_64-apple-darwin` Rust target. Windows uses the x64 MSVC toolchain.
+
+The [desktop workflow](.github/workflows/native.yml) tests all three systems. The [notarization workflow](.github/workflows/notarize.yml) accepts a successful desktop run ID, signs the universal app with Developer ID and checks the stapled Apple ticket. Use the notarized archive for release. The [mobile workflow](.github/workflows/mobile.yml) packages an ARM64 Android APK, checks its signature and page alignment, and builds separate iPhone and simulator apps. Signing credentials belong only in branch-restricted GitHub environments. No store upload runs on push.
+
+Mobile startup adapts Tetrilaunch native-bay at `076b5e7`. The stable Linux launcher and Steam artwork follow the installation layout of Mosslight at `c966562` and FRACTURED at `3f30616`.
 
 The benchmark flies a seeded Aviator run for 60 warmup frames and 720 measured frames. It reports presentation throughput with vertical sync. Add `--uncapped` for a renderer throughput test. The simulation runs at 120 Hz. Rendering interpolates positions and samples animation at 144 poses per second. Tests steer all four migrations across three seeds and check egg and store progression, exhaustion, the guide, the audio bank and every wingbeat silhouette.
 

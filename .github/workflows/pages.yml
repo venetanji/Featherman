@@ -1,0 +1,47 @@
+name: Download site
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['site/**', '.github/workflows/pages.yml']
+  release:
+    types: [published]
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: master
+          persist-credentials: false
+      - name: Stage page and check every advertised package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          site/stage.sh
+          gh release view --json assets --jq '.assets[].name' > "$RUNNER_TEMP/files"
+          grep -oE 'latest/download/[^"]+' dist/pages/index.html | cut -d/ -f3 | while read -r asset; do
+            grep -Fx "$asset" "$RUNNER_TEMP/files"
+          done
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: dist/pages
+  deploy:
+    needs: site
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    steps:
+      - name: Deploy
+        id: publish
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
