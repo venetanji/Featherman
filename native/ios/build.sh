@@ -10,7 +10,8 @@ out="${RUNNER_TEMP:-$PWD/target}/ios-$1"
 mkdir -p "$out"
 export IPHONEOS_DEPLOYMENT_TARGET=15.0
 rustup target add "$target"
-cargo build --release --locked --lib --target "$target" --target-dir target
+# Xcode links the UIKit callbacks in main.m. Only Android needs a cdylib.
+cargo rustc --release --locked --lib --crate-type staticlib --target "$target" --target-dir target
 cp "target/$target/release/libfeatherman.a" ios/{main.m,project.yml} "$out"
 python3 ios/resources.py "$out"
 version=$(sed -n 's/^version="\(.*\)"/\1/p' Cargo.toml)
