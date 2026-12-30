@@ -67,7 +67,12 @@ function sync(i, level, pos, slot) {
   const now=ctx.currentTime;
   const at=pos ?? t.cursor;
   // The score runs on the audio clock. Only Foley seeks or stops at cuts.
-  if (t.source && i===4 && (slot!==t.slot || Math.abs(now-t.started-at)>.2)) stop(t);
+  // While a new clip downloads, Rust still reports the last presented
+  // frame. Do not keep seeking back to that same fraction of a second.
+  if (i===4 && t.lastFrame!==pos) {
+    if (t.source && (slot!==t.slot || Math.abs(now-t.started-at)>.2)) stop(t);
+    t.lastFrame=pos;
+  }
   if (!t.source) {
     const s=ctx.createBufferSource();
     s.buffer=t.buffer;
