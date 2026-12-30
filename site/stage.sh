@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 out=dist/pages
 mkdir -p "$out"
+cp -R site/{marketing,support,privacy,site.css,info.css} "$out/"
 cp site/index.html site/*.webp native/steam/{icon,logo,grid}.png native/horizon.png fonts/{nunito.ttf,OFL.txt,Vanilla.txt} cocosstudio/fonts/Vanilla.ttf "$out"
 cp cocosstudio/spritesheets/nonGameUi/lobby/{bird.png,featherman.png,feathermanbg.jpg} "$out"
 # Pack loading.csd into a static sheet. The downloaded byte count selects

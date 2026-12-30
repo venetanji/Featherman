@@ -413,6 +413,7 @@ impl Game {
         self.story.reel = None;
         self.mode = Mode::Menu
     }
+    pub const INFO_LINK: bool = cfg!(any(target_os = "ios", target_arch = "wasm32"));
     pub fn choices(&self) -> usize {
         match self.mode {
             Mode::Menu => 5,
@@ -422,7 +423,7 @@ impl Game {
             Mode::Pause => 5,
             Mode::Arcade => 4,
             Mode::Settings => 3,
-            Mode::Info => 1,
+            Mode::Info => 1 + usize::from(Self::INFO_LINK),
             Mode::Won => 2,
             Mode::Fly => 0,
         }
@@ -455,6 +456,24 @@ impl Game {
                     self.start(self.select + 1)
                 } else {
                     self.menu()
+                }
+            }
+            Mode::Info if self.select == 1 => {
+                #[cfg(target_os = "ios")]
+                {
+                    unsafe extern "C" {
+                        fn featherman_open_privacy();
+                    }
+                    // SAFETY: menu input runs on the main UIKit event loop.
+                    unsafe { featherman_open_privacy() };
+                }
+                #[cfg(target_arch = "wasm32")]
+                if let Some(window) = web_sys::window() {
+                    let _ = window.open_with_url_and_target_and_features(
+                        "../privacy/",
+                        "_blank",
+                        "noopener,noreferrer",
+                    );
                 }
             }
             Mode::Info => self.menu(),

@@ -9,37 +9,16 @@
 <meta property="og:title" content="Featherman · Hagao Studio">
 <meta property="og:image" content="https://venetanji.github.io/Featherman/grid.png">
 <link rel="icon" href="icon.png">
+<link rel="stylesheet" href="site.css">
 <style>
-@font-face{font-family:Vanilla;src:url(Vanilla.ttf);font-weight:800;font-display:swap}
-@font-face{font-family:Nunito;src:url(nunito.ttf);font-weight:800;font-display:swap}
-*{box-sizing:border-box}
-:root{--ink:#123e48;--paper:#fff9e8;--sun:#ffce54;scrollbar-color:#589795 var(--paper)}
-body{margin:0;color:var(--ink);font:800 18px/1.5 Nunito,sans-serif;background:var(--paper)}
-a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.5px}
-a:hover{text-decoration-thickness:3px}
-a:focus-visible,button:focus-visible{outline:4px solid #ba4215;outline-offset:5px}
-::selection{background:var(--sun);color:var(--ink)}
-.wrap{width:min(1120px,88%);margin-inline:auto}
-header{background:#244b62 url(horizon.png) center/100% 100% no-repeat;position:relative;isolation:isolate;overflow:hidden}
-header::after{content:"";position:absolute;bottom:-41px;left:-4%;width:108%;height:70px;background:var(--paper);border-radius:50% 50% 0 0/70% 70% 0 0;z-index:1;pointer-events:none}
-nav,nav a,.brand,footer,.links,.builds,.meta,.play,figcaption{display:flex;align-items:center}
-nav,footer,figcaption{justify-content:space-between}
-nav{padding:26px 0;position:relative;z-index:2;color:#fffbed;font-size:17px}
-nav a,.brand{gap:10px;text-decoration:none}
-nav a:hover{text-decoration:underline}
-.brand{font-size:21px;letter-spacing:-.03em}
-.brand img{width:43px;height:43px}
-.links{gap:32px}
 svg{width:1.15em;height:1.15em;flex:none;fill:currentColor}
 .hero{position:relative;display:flex;align-items:center;min-height:clamp(375px,34vw,506px);padding:25px 0 85px}
 .intro{width:51%}.intro h1,.intro p{position:relative;z-index:1}
 h1,h2,p,figure{margin:0}
 h1 img{display:block;width:104%;margin-left:-3%;filter:drop-shadow(0 7px 3px #1b52462b)}
 .intro p{max-width:430px;width:95%;margin:12px auto 0;text-wrap:balance;text-align:center;font-size:clamp(19px,1.7vw,24px);line-height:1.34;letter-spacing:-.02em;color:#103744}
-.launch,h2{font-family:Vanilla,Nunito,sans-serif}
-.launch{display:flex;position:relative;z-index:2;align-items:center;gap:12px;width:fit-content;margin:22px auto 0;background:var(--sun);padding:13px 30px;border-radius:40px;border:3px solid #103e41;color:#103e41;text-decoration:none;font-size:clamp(23px,2.3vw,28px);line-height:1.15;box-shadow:inset 0 4px #fff5ac,0 5px #103e41,0 10px 15px #153f4e26}
-.launch:hover{background:#ffe190;transform:translateY(-2px)}
-.launch:active{transform:translateY(3px);box-shadow:inset 0 4px #fff5ac,0 2px #103e41}
+.builds,.meta,.play,figcaption{display:flex;align-items:center}
+figcaption{justify-content:space-between}
 .launch svg{width:.95em}
 .cast{position:absolute;left:51%;width:52%;top:43%;transform:translateY(-50%);aspect-ratio:1;pointer-events:none}
 .cast img{position:absolute;width:116%;left:-11%;top:-4%}
@@ -66,15 +45,13 @@ button:hover{background:var(--sun)}
 .play p{margin:16px 0;line-height:1.6}
 details{padding:14px 0;border-top:1px solid #b6cabc;font-size:16px}
 summary{cursor:pointer;color:#096054}
-footer{border-top:2px solid #d9e1cd;gap:16px;padding:26px 0 36px;font-size:15px}
 @media(max-width:1060px){.builds{max-width:620px}.builds a{width:46%}}
 @media(max-width:880px){.play{align-items:start}.cast{top:44%}.hero{min-height:330px}}
 @media(max-width:690px){
-.wrap{width:90%}nav{font-size:14px;padding:16px 0}.brand{font-size:16px;gap:6px}.brand img{width:32px;height:32px}.links{gap:16px}nav a{gap:4px}
-header{background-size:auto 100%}.hero{display:block;padding:0 0 55px}.intro{width:100%;display:contents}h1 img{width:min(94%,420px);margin:12px auto 0}
+.hero{display:block;padding:0 0 55px}.intro{width:100%;display:contents}h1 img{width:min(94%,420px);margin:12px auto 0}
 .cast{position:relative;left:0;top:auto;transform:none;width:min(83%,363px);margin:-6% auto -10%;z-index:-1}
-.intro p{font-size:19px;max-width:350px}.builds{gap:10px;margin:18px 0}.builds a{padding:14px 10px;min-width:0;width:calc(50% - 5px);gap:8px;border-radius:13px}.builds a>svg{width:22px}.builds a>svg:last-child{display:none}.builds span{font-size:17px}small{font-size:12px}.meta{gap:10px;font-size:14px}.play,footer{flex-direction:column}.play{padding:32px 0;gap:24px}figure{width:100%}.download{padding:12px 0 30px}footer{text-align:center}}
-@media(max-width:365px){.brand img,.links svg{display:none}.builds a>svg{width:18px}.builds span{font-size:15px}.builds a{gap:5px}}
+.intro p{font-size:19px;max-width:350px}.builds{gap:10px;margin:18px 0}.builds a{padding:14px 10px;min-width:0;width:calc(50% - 5px);gap:8px;border-radius:13px}.builds a>svg{width:22px}.builds a>svg:last-child{display:none}.builds span{font-size:17px}small{font-size:12px}.meta{gap:10px;font-size:14px}.play{flex-direction:column;padding:32px 0;gap:24px}figure{width:100%}.download{padding:12px 0 30px}}
+@media(max-width:365px){.builds a>svg{width:18px}.builds span{font-size:15px}.builds a{gap:5px}}
 @media(prefers-reduced-motion:reduce){.cast .bird{animation:none}.builds a{transition:none}}
 </style>
 </head>
@@ -84,7 +61,8 @@ header{background-size:auto 100%}.hero{display:block;padding:0 0 55px}.intro{wid
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 </defs></svg>
 <header>
-<nav class="wrap"><div class="brand"><img src="icon.png" alt="">Hagao Studio</div><div class="links"><a href="#flight">How to play</a><a href="https://github.com/venetanji/Featherman">GitHub <svg aria-hidden="true" style="transform:rotate(-45deg)"><use href="#arrow"/></svg></a></div></nav>
+<nav class="wrap"><div class="brand"><img src="icon.png" alt="">Hagao Studio</div>
+<div class="links"><a href="marketing/">About</a><a href="support/">Support</a><a href="privacy/">Privacy</a></div></nav>
 <div class="hero wrap">
 <div class="intro"><h1><img src="logo.png" alt="Featherman" width="622" style="height:auto"></h1>
 <div class="cast" aria-hidden="true"><img class="island" src="feathermanbg.jpg" alt=""><img class="bird" src="bird.png" alt=""><img src="featherman.png" alt=""></div>
@@ -100,7 +78,7 @@ header{background-size:auto 100%}.hero{display:block;padding:0 0 55px}.intro{wid
 <a href="https://github.com/venetanji/Featherman/releases/latest/download/Featherman-macOS-universal.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.9.7c.2 2.4-2.1 5.2-4.6 5.1C12 3.6 14.3.9 16.9.7ZM20.9 8c-3.8 2.4-3.5 7.3.6 9.1-.8 2.2-3.2 6.2-5.4 6.2-1.6 0-2.1-1-4.1-1s-2.8 1-4.1 1C5.4 23.3 2 17.6 2 12.6c0-4.1 2.7-6.4 5.9-6.4 1.5 0 3.1 1.1 4.2 1.1 1 0 2.6-1.2 4.6-1.2A5.5 5.5 0 0 1 20.9 8Z"/></svg><span>macOS<small>Apple Silicon + Intel</small></span><svg aria-hidden="true"><use href="#down"/></svg></a>
 <a href="https://github.com/venetanji/Featherman/releases/latest/download/Featherman-Android-arm64.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" d="M7.6 8 5 3.8M16.4 8 19 3.8"/><path fill-rule="evenodd" d="M1 18a11 11 0 0 1 22 0ZM6 13a1.2 1.2 0 1 0 2.4 0A1.2 1.2 0 0 0 6 13Zm9.6 0a1.2 1.2 0 1 0 2.4 0 1.2 1.2 0 0 0-2.4 0Z"/></svg><span>Android<small>ARM64 · APK</small></span><svg aria-hidden="true"><use href="#down"/></svg></a>
 </div>
-<div class="meta"><span>v0.1.0</span><a href="https://github.com/venetanji/Featherman/releases/latest">Release notes &amp; checksums</a><a href="#steam">Steam setup</a></div>
+<div class="meta"><span>v0.1.0</span><a href="https://github.com/venetanji/Featherman/releases/latest">Release notes &amp; checksums</a><a href="#flight">How to play</a><a href="#steam">Steam setup</a></div>
 </section>
 <section class="play" id="flight">
 <figure><img id="still" src="bay.webp" alt="The flock flying above Deep Bay in spring">
@@ -111,7 +89,7 @@ header{background-size:auto 100%}.hero{display:block;padding:0 0 55px}.intro{wid
 <details id="steam"><summary>Steam Deck setup</summary><p>In Desktop Mode, extract the Linux archive and add <b>launch.sh</b> as a non-Steam game. Set <b>Start In</b> to the Featherman folder. Leave compatibility tools off and choose the Gamepad layout. Library artwork is in the <b>steam</b> folder.</p></details>
 </div></section>
 </main>
-<footer class="wrap"><span>Hagao Studio · Original game from 2015</span><a href="https://github.com/venetanji/Featherman#geography-and-credits">Artwork, music &amp; terrain credits</a><a href="play/THIRD-PARTY.txt">Open source notices</a><a href="Vanilla.txt">Vanilla</a><a href="OFL.txt">Nunito</a></footer>
+<footer class="wrap"><span>Hagao Studio · Original game from 2015</span><a href="https://github.com/venetanji/Featherman">GitHub</a><a href="https://github.com/venetanji/Featherman#geography-and-credits">Artwork, music &amp; terrain credits</a><a href="play/THIRD-PARTY.txt">Open source notices</a><a href="Vanilla.txt">Vanilla</a><a href="OFL.txt">Nunito</a></footer>
 <script>
 const shots=[['bay','Leaving Deep Bay','The flock flying above Deep Bay in spring'],['peaks','Crossing the mountains','Spoonbills gliding above snow-capped peaks'],['storm','Flying through a storm','Rain falling on the snowy foothills']];
 let current=0;

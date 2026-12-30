@@ -48,8 +48,8 @@ fn layout(s: V, mode: Mode, t: f32) -> impl Iterator<Item = Part> {
             if mode == Mode::Menu {
                 crate::title::Layout::new(s).place(s, &mut part);
             }
-            // The old credits reserved a tall gap for a retired support
-            // button. Lay out the original text groups around the logo.
+            // Reuse the old support button beside the credits on platforms
+            // where the policy can open in the system browser.
             if mode == Mode::Info {
                 let k = (s.y / 800.).min(s.x / 760.);
                 let y = match part.name {
@@ -64,6 +64,16 @@ fn layout(s: V, mode: Mode, t: f32) -> impl Iterator<Item = Part> {
                 };
                 part.p = c + v(0., y) * k;
                 part.size *= k;
+                if Game::INFO_LINK {
+                    match part.name {
+                        "coco" => part.p = c + v(-149., 300.) * k,
+                        "support" => {
+                            part.p = c + v(140., 300.) * k;
+                            part.size = v(284., 80.) * k;
+                        }
+                        _ => (),
+                    }
+                }
             }
             if part.name == "back" {
                 part.p = v(64., 64.);
@@ -74,6 +84,7 @@ fn layout(s: V, mode: Mode, t: f32) -> impl Iterator<Item = Part> {
 fn action(mode: Mode, name: &str) -> Option<usize> {
     let actions: &[&str] = match mode {
         Mode::Menu => BUTTONS,
+        Mode::Info if Game::INFO_LINK => &["back", "support"],
         Mode::Info => &["back"],
         Mode::Arcade => &["hatching", "juvenile", "aviator", "close"],
         Mode::Shop => &["close", "feather1", "feather2", "feather3"],
@@ -181,7 +192,7 @@ pub fn overlay(d: &mut Draw, g: &Game, age: f32) {
     for part in layout(d.size, g.mode, tick) {
         let n = part.name;
         let p = part.p;
-        if n == "support" {
+        if n == "support" && !Game::INFO_LINK {
             continue;
         }
         if let Some(index) = action(g.mode, n) {
@@ -196,6 +207,7 @@ pub fn overlay(d: &mut Draw, g: &Game, age: f32) {
                     };
                     controls::toggle(d, p, size, enabled.load(Relaxed), selected);
                 }
+                "support" => controls::button(d, p, size, "Privacy Policy", selected),
                 "feather1" | "feather2" | "feather3" => {
                     controls::feather_pack(d, p, size, DEALS[index - 1], selected)
                 }
