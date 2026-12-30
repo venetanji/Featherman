@@ -2,7 +2,7 @@
 from pathlib import Path
 import json
 import plistlib
-import subprocess
+import struct
 import sys
 
 out = Path(sys.argv[1])
@@ -15,10 +15,12 @@ icons.mkdir(parents=True, exist_ok=True)
     "images": [{"filename": "Icon.png", "idiom": "universal", "platform": "ios", "size": "1024x1024"}],
     "info": {"author": "xcode", "version": 1}
 }))
-subprocess.run(["sips", "-s", "format", "jpeg", "-z", "1024", "1024",
-                "steam/icon.png", "--out", out / "icon.jpg"], check=True)
-subprocess.run(["sips", "-s", "format", "png", out / "icon.jpg",
-                "--out", icons / "Icon.png"], check=True)
+# The shared icon is already the opaque App Store master. Do not re-encode it.
+icon = Path("steam/icon.png").read_bytes()
+if (not icon.startswith(b"\x89PNG\r\n\x1a\n") or
+        struct.unpack_from(">IIBB", icon, 16) != (1024, 1024, 8, 2)):
+    raise ValueError("Expected a 1024x1024 RGB PNG at steam/icon.png")
+(icons / "Icon.png").write_bytes(icon)
 info = dict(CFBundleExecutable="$(EXECUTABLE_NAME)", CFBundleIdentifier="$(PRODUCT_BUNDLE_IDENTIFIER)",
             CFBundleName="Featherman", CFBundlePackageType="APPL", CFBundleInfoDictionaryVersion="6.0",
             CFBundleShortVersionString="$(MARKETING_VERSION)", CFBundleVersion="$(CURRENT_PROJECT_VERSION)",

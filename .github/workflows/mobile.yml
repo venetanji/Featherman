@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [master]
-    paths: ['native/src/**', 'native/android/**', 'native/ios/**', 'native/Cargo.*', '.github/workflows/mobile.yml']
+    paths: ['native/steam/icon.png', 'native/src/**', 'native/android/**', 'native/ios/**', 'native/Cargo.*', '.github/workflows/mobile.yml']
 
 permissions:
   contents: read
