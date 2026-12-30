@@ -11,6 +11,10 @@ if [[ ${1:-} != --movies ]]; then
   gzip -nf -6 "$web/featherman_bg.wasm"
   mv "$web/featherman_bg.wasm.gz" "$web/featherman.pack"
   cp ../site/play/* "$web/"
+  # Keep cached JS bindings and game data paired across Pages deployments.
+  revision=$(sha256sum "$web/featherman.pack" "$web"/*.js | sha256sum | cut -c1-12)
+  sed -i "s/play.js/play.js?v=$revision/" "$web/index.html"
+  sed -i -E "s/(featherman.pack|featherman.js|film.js|sound.js)'/\1?v=$revision'/g" "$web/play.js"
   cp northbound.mp3 moonrise.mp3 homeward.mp3 story/{crossing,foley}.mp3 "$web/"
   python3 -B - "$web" <<'PY'
 from package import notices

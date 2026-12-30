@@ -13,7 +13,7 @@ export CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS='-C link-arg=-Wl,-z,defs,-z,
 cargo build --release --locked --lib --target aarch64-linux-android --target-dir target
 stage=target/android-stage
 install -Dm644 target/aarch64-linux-android/release/libfeatherman.so "$stage/jniLibs/arm64-v8a/libfeatherman.so"
-install -Dm644 ../fonts/OFL.txt "$stage/assets/OFL.txt"
+install -Dm644 -t "$stage/assets" ../fonts/{OFL,Vanilla}.txt
 install -Dm644 steam/icon.png "$stage/res/drawable-nodpi/icon.png"
 cp PLAY.txt "$stage/assets/"
 version=$(sed -n 's/^version="\(.*\)"/\1/p' Cargo.toml)

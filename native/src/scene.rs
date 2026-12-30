@@ -228,6 +228,30 @@ pub fn sample(key: &str, t: f32, origin: V, scale: f32, angle: f32) -> impl Iter
         ..*a
     })
 }
+pub fn loading(d: &mut Draw, seconds: f32) {
+    let center = d.size * 0.5;
+    let scale = (d.size.x / 780.).min(d.size.y / 510.).min(1.25);
+    d.panel(center, d.size, 0., 0xede5da, 1.);
+    for part in sample("loading", (seconds * 60.).floor(), center, scale, 0.) {
+        if part.size.min() > 0. {
+            part.paint(d);
+        }
+    }
+}
+
+#[test]
+fn original_loading_timeline() {
+    for frame in 0..=40 {
+        let parts: Vec<_> = sample("loading", frame as f32, V::zeros(), 1., 0.).collect();
+        assert_eq!(
+            parts[0].art,
+            format!("spritesheets/loading/loading_{frame:05}.png")
+        );
+        assert_eq!(parts[1].art, "spritesheets/loading/loading_000201.png");
+        assert_eq!(parts[1].size.x > 0., frame >= 20);
+    }
+}
+
 struct Action {
     key: &'static str,
     name: String,

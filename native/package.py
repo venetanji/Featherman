@@ -104,7 +104,8 @@ def main():
             subprocess.run(["strip", "--strip-unneeded", game / "featherman"], check=True)
             shutil.copy2("launch.sh", game / "launch.sh")
         shutil.copytree("steam", game / "steam")
-        shutil.copyfile("../fonts/OFL.txt", game / "OFL.txt")
+        for notice in ("OFL.txt", "Vanilla.txt"):
+            shutil.copyfile(Path("../fonts") / notice, game / notice)
         (game / "THIRD-PARTY.txt").write_text(notices(metadata["packages"]), encoding="utf-8")
         shutil.copyfile("PLAY.txt", game / "PLAY.txt")
         if mac:

@@ -10,6 +10,7 @@
 <meta property="og:image" content="https://venetanji.github.io/Featherman/grid.png">
 <link rel="icon" href="icon.png">
 <style>
+@font-face{font-family:Vanilla;src:url(Vanilla.ttf);font-weight:800;font-display:swap}
 @font-face{font-family:Nunito;src:url(nunito.ttf);font-weight:800;font-display:swap}
 *{box-sizing:border-box}
 :root{--ink:#123e48;--paper:#fff9e8;--sun:#ffce54;scrollbar-color:#589795 var(--paper)}
@@ -35,7 +36,8 @@ svg{width:1.15em;height:1.15em;flex:none;fill:currentColor}
 h1,h2,p,figure{margin:0}
 h1 img{display:block;width:104%;margin-left:-3%;filter:drop-shadow(0 7px 3px #1b52462b)}
 .intro p{max-width:430px;width:95%;margin:12px auto 0;text-wrap:balance;text-align:center;font-size:clamp(19px,1.7vw,24px);line-height:1.34;letter-spacing:-.02em;color:#103744}
-.launch{display:flex;position:relative;z-index:2;align-items:center;gap:12px;width:fit-content;margin:22px auto 0;background:var(--sun);padding:13px 30px;border-radius:40px;border:3px solid #103e41;color:#103e41;text-decoration:none;font-size:clamp(19px,2vw,23px);box-shadow:inset 0 4px #fff5ac,0 5px #103e41,0 10px 15px #153f4e26}
+.launch,h2{font-family:Vanilla,Nunito,sans-serif}
+.launch{display:flex;position:relative;z-index:2;align-items:center;gap:12px;width:fit-content;margin:22px auto 0;background:var(--sun);padding:13px 30px;border-radius:40px;border:3px solid #103e41;color:#103e41;text-decoration:none;font-size:clamp(23px,2.3vw,28px);line-height:1.15;box-shadow:inset 0 4px #fff5ac,0 5px #103e41,0 10px 15px #153f4e26}
 .launch:hover{background:#ffe190;transform:translateY(-2px)}
 .launch:active{transform:translateY(3px);box-shadow:inset 0 4px #fff5ac,0 2px #103e41}
 .launch svg{width:.95em}
@@ -109,7 +111,7 @@ header{background-size:auto 100%}.hero{display:block;padding:0 0 55px}.intro{wid
 <details id="steam"><summary>Steam Deck setup</summary><p>In Desktop Mode, extract the Linux archive and add <b>launch.sh</b> as a non-Steam game. Set <b>Start In</b> to the Featherman folder. Leave compatibility tools off and choose the Gamepad layout. Library artwork is in the <b>steam</b> folder.</p></details>
 </div></section>
 </main>
-<footer class="wrap"><span>Hagao Studio · Original game from 2015</span><a href="https://github.com/venetanji/Featherman#geography-and-credits">Artwork, music &amp; terrain credits</a><a href="play/THIRD-PARTY.txt">Open source notices</a><a href="OFL.txt">Font license</a></footer>
+<footer class="wrap"><span>Hagao Studio · Original game from 2015</span><a href="https://github.com/venetanji/Featherman#geography-and-credits">Artwork, music &amp; terrain credits</a><a href="play/THIRD-PARTY.txt">Open source notices</a><a href="Vanilla.txt">Vanilla</a><a href="OFL.txt">Nunito</a></footer>
 <script>
 const shots=[['bay','Leaving Deep Bay','The flock flying above Deep Bay in spring'],['peaks','Crossing the mountains','Spoonbills gliding above snow-capped peaks'],['storm','Flying through a storm','Rain falling on the snowy foothills']];
 let current=0;

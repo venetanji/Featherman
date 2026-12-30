@@ -6,6 +6,8 @@ import subprocess
 import sys
 
 out = Path(sys.argv[1])
+for notice in ("OFL.txt", "Vanilla.txt"):
+    (out / notice).write_bytes((Path("../fonts") / notice).read_bytes())
 icons = out / "Assets.xcassets/AppIcon.appiconset"
 icons.mkdir(parents=True, exist_ok=True)
 (icons.parent / "Contents.json").write_text('{"info":{"author":"xcode","version":1}}')

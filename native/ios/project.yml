@@ -10,6 +10,10 @@ targets:
       - path: main.m
       - path: Assets.xcassets
         buildPhase: resources
+      - path: Vanilla.txt
+        buildPhase: resources
+      - path: OFL.txt
+        buildPhase: resources
       - path: PrivacyInfo.xcprivacy
         buildPhase: resources
     settings:

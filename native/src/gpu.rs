@@ -320,29 +320,33 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, Texture) {
             }
         }
     }
-    // Private installs can keep the original faces beside the executable.
-    // Public packages embed only Nunito.
-    let installed_fonts = std::env::current_exe()
-        .ok()
-        .and_then(|exe| exe.parent().map(|dir| dir.join("fonts")));
-    let source_fonts =
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../cocosstudio/fonts");
+    // Every build uses the original title, story and HUD face. Only the
+    // two optional credits faces need a local production directory.
+    let vanilla = include_bytes!("../../cocosstudio/fonts/Vanilla.ttf");
+    let nunito = include_bytes!("../../fonts/nunito.ttf");
+    let credit_font = |name: &str| {
+        std::env::current_exe()
+            .ok()
+            .and_then(|exe| std::fs::read(exe.parent()?.join("fonts").join(name)).ok())
+            .or_else(|| {
+                std::fs::read(
+                    std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                        .join("../cocosstudio/fonts")
+                        .join(name),
+                )
+                .ok()
+            })
+    };
+    let helvetica = credit_font("Helvetica LT.ttf");
+    let textbook = credit_font("Helvetica Textbook LT Bold.ttf");
     let letters = [
-        "Vanilla.ttf",
-        "Helvetica LT.ttf",
-        "Helvetica Textbook LT Bold.ttf",
+        FontRef::try_from_slice(vanilla).expect("invalid bundled Vanilla font"),
+        FontRef::try_from_slice(helvetica.as_deref().unwrap_or(nunito))
+            .unwrap_or_else(|_| FontRef::try_from_slice(nunito).unwrap()),
+        FontRef::try_from_slice(textbook.as_deref().unwrap_or(nunito))
+            .unwrap_or_else(|_| FontRef::try_from_slice(nunito).unwrap()),
     ]
-    .map(|name| {
-        let data = installed_fonts
-            .as_ref()
-            .and_then(|dir| std::fs::read(dir.join(name)).ok())
-            .or_else(|| std::fs::read(source_fonts.join(name)).ok());
-        let font = data
-            .as_deref()
-            .and_then(|bytes| FontRef::try_from_slice(bytes).ok())
-            .unwrap_or_else(|| {
-                FontRef::try_from_slice(include_bytes!("../../fonts/nunito.ttf")).unwrap()
-            });
+    .map(|font| {
         // Match actual cap heights, since these faces have different em metrics.
         let cap = font
             .outline_glyph(font.as_scaled(160.).scaled_glyph('H'))
@@ -819,7 +823,8 @@ impl Draw {
     }
     pub fn tinted(&mut self, name: &str, p: V, size: V, angle: f32, alpha: f32, color: u32) {
         let interface = name.starts_with("spritesheets/nonGameUi/") && !name.ends_with(".jpg")
-            || name.starts_with("spritesheets/inGameUi/");
+            || name.starts_with("spritesheets/inGameUi/")
+            || name.starts_with("spritesheets/loading/");
         self.stamp(
             p,
             size,
