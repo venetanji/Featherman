@@ -91,11 +91,15 @@ impl Bird {
         }
     }
     fn turn(&mut self, dt: f32) {
-        if self.velocity.norm_squared() > 16. * 16. {
-            let delta = self.velocity.x.atan2(-self.velocity.y) - self.facing;
-            self.facing += (delta.sin().atan2(delta.cos()) * 12.).clamp(-7., 7.) * dt;
-        }
+        self.facing = flight_heading(self.facing, self.velocity, dt);
     }
+}
+pub fn flight_heading(facing: f32, velocity: V, dt: f32) -> f32 {
+    if velocity.norm_squared() <= 16. * 16. {
+        return facing;
+    }
+    let delta = velocity.x.atan2(-velocity.y) - facing;
+    facing + (delta.sin().atan2(delta.cos()) * 12.).clamp(-7., 7.) * dt
 }
 // Alternating entries form two chains. Shorter links between the smaller
 // followers keep the outer rows in view without locking the V to the camera.
@@ -585,7 +589,7 @@ impl Game {
         }
     }
     fn land(&mut self) {
-        if self.hatch.is_some() {
+        if self.hatch.is_some() || self.story.arriving() {
             return;
         }
         if !self.resting {
@@ -1105,6 +1109,10 @@ impl Game {
             a.velocity *= 0.98;
         }
         self.particles.retain(|a| a.life > 0.);
+        if self.story.arriving() {
+            self.finish_arrival(dt);
+            return;
+        }
         self.leaving.retain_mut(|out| {
             let b = &mut out.bird;
             b.last = b.p;
@@ -1374,7 +1382,11 @@ mod tests {
                     game.objective()
                 ),
             }
-            if game.tumble > 0. || game.hatch.is_some() || game.at_store && game.south {
+            if game.story.arriving()
+                || game.tumble > 0.
+                || game.hatch.is_some()
+                || game.at_store && game.south
+            {
                 game.tick(V::zeros(), true);
                 continue;
             }

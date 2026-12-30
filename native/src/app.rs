@@ -316,15 +316,7 @@ impl App {
             self.menu_time += dt;
         }
         self.title_time += dt;
-        // The Cocos game ran loading.csd before handing control to the
-        // player. Keep the flight and energy clocks stopped until frame 40.
-        let loading = !self.bench
-            && self.game.mode == Mode::Fly
-            && self.game.time == 0.
-            && self.menu_time < 41. / 60.
-            && !self.game.track.open;
-        if !loading
-            && self.gallery.is_none()
+        if self.gallery.is_none()
             && !self.game.track.open
             && (self.focused || self.game.mode != Mode::Story)
         {
@@ -347,8 +339,6 @@ impl App {
         let gpu = self.gpu.as_mut().unwrap();
         if let Some(i) = self.gallery {
             scene::preview(&mut gpu.draw, i, self.menu_time as f32);
-        } else if loading {
-            scene::loading(&mut gpu.draw, self.menu_time as f32);
         } else if self.intro < 2. {
             let d = &mut gpu.draw;
             let c = d.size * 0.5;
@@ -382,11 +372,7 @@ impl App {
             if !self.focused || self.gallery.is_some() {
                 g.sound.quiet();
             } else if let Some(t) = gpu.draw.film_time(g.story.age) {
-                g.sound.scene(
-                    g.story.sound_slot(),
-                    t,
-                    g.select == 0 && g.story.auto_turn(),
-                );
+                g.sound.scene(g.story.sound_slot(), t);
             }
         } else {
             let on_route = matches!(g.mode, Mode::Fly | Mode::Shop | Mode::Pause | Mode::Won);

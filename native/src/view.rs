@@ -1,7 +1,9 @@
 use crate::{
     game::*,
     gpu::{Draw, Shadow, WHITE},
-    scene, ui, v, V,
+    scene,
+    story::Escort,
+    ui, v, V,
 };
 
 const INK: u32 = 0x102f40;
@@ -238,6 +240,64 @@ fn standing_shadow(d: &mut Draw, feet: V, height: f32, opacity: f32) {
         d.light.shadow() * height * 0.85,
         Shadow::Tapered,
         0.65 * opacity,
+    );
+}
+// Both generations of the guide land as a spoonbill. Keep the toes of
+// landinggeneral (66, 111) on Featherman's pivot throughout the change.
+fn transform_guide(d: &mut Draw, feet: V, zoom: f32, time: f32, age: f32, wet: f32) {
+    let phase = ((age - 0.16) / (Escort::CHANGE - 0.16)).clamp(0., 1.);
+    let change = phase * phase * (3. - 2. * phase);
+    let height = zoom * (0.50 + 0.27 * change);
+    standing_shadow(d, feet, 135. * height, 1.);
+    if change < 1. {
+        let scale = 71. * zoom / 128.;
+        let center = feet - v(2., 47.) * scale;
+        for mut part in scene::sample("bird", 424. + age * 60., center, scale, 0.) {
+            part.alpha *= 1. - change;
+            part.color = damp(part.color, wet);
+            part.paint(d);
+        }
+        if phase > 0. {
+            crate::storybook::sparks(d, feet - v(0., 30.) * zoom, zoom * 0.75, phase);
+        }
+    }
+    if change > 0. {
+        crate::storybook::guide(d, feet, height, time, change);
+    }
+}
+fn water_shadow(d: &mut Draw, p: V, w: f32) {
+    d.soft_shadow(
+        p + v(0.03, 0.26) * w,
+        v(0.26, 0.105) * w,
+        V::zeros(),
+        Shadow::Contact,
+        0.78,
+    );
+}
+fn float_bird(d: &mut Draw, p: V, w: f32, age: f32, i: usize, plumage: u32) {
+    // Both the approach and the exit drawings have legs. Stay in
+    // the original seated track and move the body into the water.
+    let phase = age * 4.8 + i as f32 * 1.7;
+    let dip = -(age * 19.).cos() * (-age * 7.).exp() * 0.16;
+    let bob = dip + phase.sin() * 0.026;
+    let surface = p + v(0.03, 0.26) * w;
+    if age < 0.65 {
+        wake(d, surface, w * 1.45, age / 0.65);
+    }
+    for mut part in scene::sample("bird", 311. + (age * 60.) % 102., p, w * 0.79 / 128., 0.) {
+        if part.name == "bird" {
+            part.color = plumage;
+            part.p.y += bob * w;
+            part.angle = phase.cos() * 0.047;
+        }
+        part.paint(d);
+    }
+    d.line(
+        surface - v(w * 0.09, 0.),
+        surface + v(w * 0.14, 0.),
+        w * 0.027,
+        0xaaf6ff,
+        0.88,
     );
 }
 fn recovery_plus(d: &mut Draw, q: V, arm: f32, alpha: f32) {
@@ -510,49 +570,75 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
         let p = screen(a.pos + a.velocity * (alpha - 1.) * STEP as f32);
         d.dot(p, 4. * a.life + 1.4, a.tint, a.life.min(1.))
     }
-    // The guide points down the next leg. His own golden trail makes a
-    // moving silhouette distinct from the young player's white bird.
+    let since = (t - g.last_beat).max(0.);
+    let wing_frame = |i: usize| {
+        if g.soaring {
+            let f = pose(g.last_beat + 0.117 * i as f64);
+            (f as f64 + (120 - f) as f64 * (since / 0.26).min(1.)).floor() as usize % 120
+        } else {
+            pose(t + 0.117 * i as f64)
+        }
+    };
     if g.story.solo() && g.guide {
         let guide = g.story.escort(alpha);
-        let q = lead + guide.offset(time) * zoom;
-        let grounded = guide.grounded();
-        let air = 1. - grounded;
-        if air > 0. {
-            let dir = v(guide.angle.sin(), -guide.angle.cos());
-            let frame = pose(t + 0.2);
-            d.bird_shadow(
-                q + (v(0., 20.) + shadow * 48.) * zoom,
-                92. * zoom,
-                guide.angle,
-                frame,
-                0.43 * air,
-            );
-            // A fine ink edge keeps the gold bird legible over sand and roofs.
-            for offset in [v(-1., 0.), v(1., 0.), v(0., -1.), v(0., 1.)] {
-                d.bird(
-                    q + offset * 1.7 * zoom,
-                    97. * zoom,
-                    guide.angle,
-                    frame,
-                    INK,
-                    0.62 * air,
-                );
-            }
-            d.bird(
+        let q = lead + guide.offset * zoom;
+        if guide.landed > 0. && guide.floating {
+            water_shadow(d, q, 97. * zoom);
+            float_bird(
+                d,
                 q,
                 97. * zoom,
+                guide.landed,
+                1,
+                damp(0xffe1a0, g.story.guide_wet),
+            );
+        } else if guide.landed > 0. {
+            let feet = q + v(0., Escort::FEET) * zoom;
+            transform_guide(d, feet, zoom, time, guide.landed, g.story.guide_wet);
+        } else {
+            let dir = v(guide.angle.sin(), -guide.angle.cos());
+            let frame = wing_frame(1);
+            let width = 97. * zoom;
+            d.bird_shadow(
+                q + (v(0., 22.) + shadow * 47.) * zoom,
+                width * 0.92,
                 guide.angle,
                 frame,
-                damp(0xffe1a0, g.story.guide_wet),
-                air,
+                0.48 - 0.16 * light.ambient[3],
             );
-            trail(d, q, dir, 97. * zoom, time, air);
-        }
-        droplets(d, q, guide.angle, 97. * zoom, time, g.story.guide_wet);
-        if grounded > 0. {
-            let feet = q + v(0., crate::story::Escort::FEET) * zoom;
-            standing_shadow(d, feet, zoom * 0.77 * 135., grounded);
-            crate::storybook::guide(d, feet, zoom * 0.77, time, grounded);
+            trail(d, q, dir, width, time, 1.);
+            if g.classic {
+                let tick = if g.soaring {
+                    11.
+                } else {
+                    (since as f32 * 60.).min(11.)
+                };
+                for mut part in scene::sample("bird", tick, q, width / 128., guide.angle) {
+                    part.color = damp(0xffe1a0, g.story.guide_wet);
+                    part.paint(d);
+                }
+            } else {
+                // Keep the gold bird legible over sand and roofs.
+                for offset in [v(-1., 0.), v(1., 0.), v(0., -1.), v(0., 1.)] {
+                    d.bird(
+                        q + offset * 1.7 * zoom,
+                        width,
+                        guide.angle,
+                        frame,
+                        INK,
+                        0.62,
+                    );
+                }
+                d.bird(
+                    q,
+                    width,
+                    guide.angle,
+                    frame,
+                    damp(0xffe1a0, g.story.guide_wet),
+                    1.,
+                );
+            }
+            droplets(d, q, guide.angle, width, time, g.story.guide_wet);
         }
     }
     let warning = g.warning.filter(|_| g.mode == Mode::Fly);
@@ -647,31 +733,16 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
         }
     }
     let age = (t - g.landed_at).max(0.) as f32;
-    let rise = if g.landed_at < 0. {
-        1.
-    } else {
-        (age / 0.42).min(1.)
-    };
-    let guide_scale = zoom * (0.38 + rise * 0.38);
     let lift = if g.tumble > 0. {
         (g.tumble * 5.24).sin() * 48.
     } else {
         0.
     };
-    let since = (t - g.last_beat).max(0.);
     let flock = g.birds.iter().enumerate().map(|(i, b)| {
         let p = screen(b.last.lerp(&b.p, alpha));
         let w = if i == 0 && !g.story.solo() { 124. } else { 77. } * zoom;
         (i, b, p, w, if i == 0 { heading } else { b.heading(alpha) })
     });
-    let wing_frame = |i: usize| {
-        if g.soaring {
-            let f = pose(g.last_beat + 0.117 * i as f64);
-            (f as f64 + (120 - f) as f64 * (since / 0.26).min(1.)).floor() as usize % 120
-        } else {
-            pose(t + 0.117 * i as f64)
-        }
-    };
     // Draw every shadow before the flock so neighbours never shade each other.
     for (i, b, p, w, heading) in flock.clone() {
         if !g.resting {
@@ -683,16 +754,8 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
                 0.48 - 0.16 * light.ambient[3],
             );
         } else if g.floating(b.p) {
-            d.soft_shadow(
-                p + v(0.03, 0.26) * w,
-                v(0.26, 0.105) * w,
-                V::zeros(),
-                Shadow::Contact,
-                0.78,
-            );
-        } else if i == 0 && g.story.leader() {
-            standing_shadow(d, p + v(0., 38.) * zoom, 135. * guide_scale, 1.);
-        } else {
+            water_shadow(d, p, w);
+        } else if !(i == 0 && g.story.leader()) {
             // The toes in the original 128px landing track sit at (66,111).
             standing_shadow(d, p + v(2., 47.) * (w * 0.73 / 128.), w * 0.60, 1.);
         }
@@ -710,11 +773,6 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
             }
         }
         if g.floating(b.p) {
-            // Both the approach and the exit drawings have legs. Stay in
-            // the original seated track and move the body into the water.
-            let phase = age * 4.8 + i as f32 * 1.7;
-            let dip = -(age * 19.).cos() * (-age * 7.).exp() * 0.16;
-            let bob = dip + phase.sin() * 0.026;
             let surface = p + v(0.03, 0.26) * w;
             if g.recovery.is_some() && b.velocity.norm() > 1. {
                 let back = -b.velocity.normalize();
@@ -728,30 +786,14 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
                     }
                 }
             }
-            if age < 0.65 {
-                wake(d, surface, w * 1.45, age / 0.65);
-            }
-            for mut part in scene::sample("bird", 311. + (age * 60.) % 102., p, w * 0.79 / 128., 0.)
-            {
-                if part.name == "bird" {
-                    part.color = damp(part.color, b.wet);
-                    part.p.y += bob * w;
-                    part.angle = phase.cos() * 0.047;
-                }
-                part.paint(d);
-            }
-            d.line(
-                surface - v(w * 0.09, 0.),
-                surface + v(w * 0.14, 0.),
-                w * 0.027,
-                0xaaf6ff,
-                0.88,
-            );
+            float_bird(d, p, w, age, i, plumage);
         } else if g.resting && leader {
-            crate::storybook::guide(d, p + v(0., 38.) * zoom, guide_scale, time, 1.);
-            if rise < 1. {
-                crate::storybook::sparks(d, p, zoom, rise);
-            }
+            let elapsed = if g.landed_at < 0. {
+                Escort::CHANGE
+            } else {
+                age
+            };
+            transform_guide(d, p + v(0., 38.) * zoom, zoom, time, elapsed, b.wet);
         } else if g.resting {
             let rest = 424. + (((t - g.landed_at).max(0.) * 60.) as f32 + i as f32 * 13.) % 100.;
             for mut part in scene::sample("bird", rest, p, w * 0.73 / 128., 0.) {

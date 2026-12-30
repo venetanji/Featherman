@@ -66,11 +66,12 @@ function sync(i, level, pos, slot) {
   if (!t.buffer) return;
   const now=ctx.currentTime;
   const at=pos ?? t.cursor;
-  if (t.source && pos!=null && (slot!==t.slot || Math.abs(now-t.started-at)>.2)) stop(t);
+  // The score runs on the audio clock. Only Foley seeks or stops at cuts.
+  if (t.source && i===4 && (slot!==t.slot || Math.abs(now-t.started-at)>.2)) stop(t);
   if (!t.source) {
     const s=ctx.createBufferSource();
     s.buffer=t.buffer;
-    s.loop=i<3;
+    s.loop=i!==4;
     s.connect(t.gain);
     t.source=s;
     t.started=now-at;
@@ -83,16 +84,15 @@ function sync(i, level, pos, slot) {
     t.gain.gain.setTargetAtTime(level,now,.06);
   }
 }
-export function audio(cmd,music,effects) {
+export function audio(route,music,effects) {
   if (!ctx || ctx.state!=='running') return 0;
   if (effectsOn && !effects) for (const v of voices) v.stop();
   effectsOn=effects;
-  const route=cmd & 0x7fffffff;
   const danger=[...voices].some(v=>v.warning);
   for(let i=0;i<3;i++) sync(i,music && route===i ? (danger ? .155 : .24) : 0);
   const pos=(route-4)/1000, slot=Math.floor((route-4)/5600);
   const fade=route<4 || route%5600===3 ? 0 : Math.max(0,Math.min(1,((slot+1)*5.6-pos)/.28));
-  sync(3,music ? .32*fade : 0,pos,slot);
+  sync(3,music && route>=4 ? .32 : 0,pos);
   sync(4,effects ? .65*fade : 0,pos,slot);
   if (!music || route>=3) return 0;
   meter.getByteFrequencyData(bands);

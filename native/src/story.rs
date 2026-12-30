@@ -92,48 +92,56 @@ impl Checkpoint {
     }
 }
 
-// Keep the guide in player-relative coordinates. A waypoint handoff
-// changes his bearing, never his form or his distance from the player.
+// Fly towards a point ahead of the player, but face the direction of
+// travel. A bearing to a waypoint is not the bird's own heading.
 #[derive(Clone, Copy, Default)]
 pub struct Escort {
     pub angle: f32,
-    approach: f32,
+    pub offset: V,
+    velocity: V,
+    pub landed: f32,
+    pub floating: bool,
 }
 
 impl Escort {
     pub const FEET: f32 = 27.;
-    // Only reveal the standing figure once the bird reaches the landing spot.
-    pub fn grounded(self) -> f32 {
-        ((self.approach - 0.5) * 2.).clamp(0., 1.)
-    }
-    pub fn offset(self, time: f32) -> V {
-        let dir = v(self.angle.sin(), -self.angle.cos());
-        let air = (1. - 2. * self.approach).max(0.);
-        dir * (93. + 82. * air) + v(-dir.y, dir.x) * (time * 1.5).sin() * 18. * air
-    }
-    fn perch(player: V) -> Option<Self> {
-        // Check both feet on the actual shoreline, favouring a side-by-side
-        // pose. On tiny islands without room for two, keep flying.
+    pub const CHANGE: f32 = 0.48;
+    fn perch(player: V, from: V) -> (V, bool) {
+        // Favour the near side of the player. Never stand on open water.
+        let mut nearest = None;
+        let mut water = None;
+        let mut distance = f32::MAX;
+        let mut swim_distance = f32::MAX;
         for step in [0., -1., 1., -2., 2., -3., 3.] {
             for side in [-1., 1.] {
-                let pose = Self {
-                    angle: side * std::f32::consts::FRAC_PI_2 + step * std::f32::consts::PI / 8.,
-                    approach: 1.,
-                };
-                let feet = player + pose.offset(0.) + v(0., Self::FEET);
-                if [-9., 0., 9.].into_iter().all(|x| {
-                    let p = feet + v(x, 0.);
-                    p.x >= 0.
-                        && p.y >= 0.
-                        && p.x < flyway::WIDTH
-                        && p.y < flyway::HEIGHT
-                        && flyway::land(p)
-                }) {
-                    return Some(pose);
+                let angle = side * std::f32::consts::FRAC_PI_2 + step * std::f32::consts::PI / 8.;
+                let offset = v(angle.sin(), -angle.cos()) * 93.;
+                let feet = player + offset + v(0., Self::FEET);
+                let gap = (offset - from).norm_squared();
+                let surface = player + offset + v(0., 25.);
+                if gap < swim_distance && !flyway::land(surface) {
+                    water = Some(offset);
+                    swim_distance = gap;
+                }
+                if gap < distance
+                    && [-9., 0., 9.].into_iter().all(|x| {
+                        let p = feet + v(x, 0.);
+                        p.x >= 0.
+                            && p.y >= 0.
+                            && p.x < flyway::WIDTH
+                            && p.y < flyway::HEIGHT
+                            && flyway::land(p)
+                    })
+                {
+                    nearest = Some(offset);
+                    distance = gap;
                 }
             }
         }
-        None
+        match nearest {
+            Some(spot) => (spot, false),
+            None => (water.unwrap_or(from), true),
+        }
     }
 }
 #[derive(Default)]
@@ -147,17 +155,23 @@ pub struct Story {
     pub page: usize,
     pub age: f32,
     pub saved: bool,
+    arrival: Option<Stage>,
+    perch: Option<V>,
     escort: Escort,
     last_escort: Escort,
     pub guide_wet: f32,
     pub lifted_at: Option<f64>,
 }
 impl Story {
+    pub fn arriving(&self) -> bool {
+        self.active && self.arrival.is_some()
+    }
     pub fn escort(&self, alpha: f32) -> Escort {
         let prev = self.last_escort;
         Escort {
             angle: prev.angle + (self.escort.angle - prev.angle) * alpha,
-            approach: prev.approach + (self.escort.approach - prev.approach) * alpha,
+            offset: prev.offset.lerp(&self.escort.offset, alpha),
+            ..self.escort
         }
     }
 
@@ -321,6 +335,7 @@ impl Game {
         let stage = mark.stage;
         self.start(if matches!(stage, Lead | Home) { 2 } else { 1 });
         self.story.active = true;
+        self.story.arrival = None;
         self.story.lifted_at = None;
         self.story.guide_wet = 0.;
         self.year = if self.story.solo() { 1 } else { 2 };
@@ -343,7 +358,15 @@ impl Game {
             self.last_snow = self.snow;
         }
         if self.story.solo() {
-            self.story.escort = Escort::perch(self.pos()).unwrap_or_default();
+            let (offset, floating) = Escort::perch(self.pos(), v(-93., 0.));
+            self.story.perch = Some(offset);
+            self.story.escort = Escort {
+                offset,
+                floating,
+                angle: self.angle,
+                landed: 1.,
+                ..Escort::default()
+            };
             self.story.last_escort = self.story.escort;
         }
         let n = match stage {
@@ -376,37 +399,81 @@ impl Game {
     }
 
     pub fn update_escort(&mut self, dt: f32) {
-        let settled = self.resting
-            && self.time - self.landed_at >= 0.15
-            && self.recovery.is_none()
-            && self.land_rate() > 0.;
-        let perch = if settled {
-            Escort::perch(self.pos())
-        } else {
-            None
-        };
-        let delta = self.objective().1 - self.pos();
+        let player = self.pos();
+        let drift = self.birds[0].velocity;
+        if !self.resting || self.recovery.is_some() {
+            self.story.perch = None;
+        } else if self.story.perch.is_none() {
+            let (spot, floating) = Escort::perch(player, self.story.escort.offset);
+            self.story.perch = Some(spot);
+            self.story.escort.floating = floating;
+        }
+        let perch = self.story.perch;
+        let forward = (self.objective().1 - player)
+            .try_normalize(20.)
+            .unwrap_or_else(|| v(self.angle.sin(), -self.angle.cos()));
+        let target = perch.unwrap_or(forward * 175.);
         let guide = &mut self.story.escort;
         self.story.last_escort = *guide;
-        let target = if let Some(spot) = perch {
-            spot.angle
-        } else if delta.norm_squared() > 20. * 20. {
-            delta.x.atan2(-delta.y)
+        let gap = target - guide.offset;
+        if perch.is_some() && gap.norm_squared() <= 1. {
+            guide.offset = target;
+            guide.velocity = V::zeros();
+            guide.landed += dt;
         } else {
-            guide.angle
-        };
-        // Take the short arc even across +/- pi. Keep the feet planted
-        // during the transformation, then bank out toward the next stop.
-        let turn = target - guide.angle;
-        let arc = turn.sin().atan2(turn.cos());
-        if guide.approach <= 0.5 {
-            guide.angle += arc.clamp(-4. * dt, 4. * dt);
+            // Lift off on the first beat. Brake over the perch without
+            // overshooting it or dragging the standing figure along the ground.
+            let desired = (gap * 14.).cap_magnitude(420.);
+            guide.velocity += (desired - guide.velocity) * (dt * 26.);
+            let mut next = guide.offset + guide.velocity * dt;
+            if next.norm_squared() < 72. * 72. {
+                // Bank around the player on a reversal.
+                let normal = guide.offset.normalize();
+                let tangent = v(-normal.y, normal.x);
+                let side = if tangent.dot(&gap) < 0. { -1. } else { 1. };
+                next = (normal * 72. + tangent * (side * 320. * dt)).normalize() * 72.;
+                guide.velocity = (next - guide.offset) / dt;
+            }
+            let motion = drift + guide.velocity;
+            guide.angle = if guide.landed > 0. {
+                motion.x.atan2(-motion.y)
+            } else {
+                crate::game::flight_heading(guide.angle, motion, dt)
+            };
+            guide.landed = 0.;
+            guide.offset = next;
         }
-        let land = perch.is_some() && arc.abs() <= 4. * dt;
-        guide.approach = (guide.approach + dt * if land { 2. } else { -2.8 }).clamp(0., 1.);
-        let offset = guide.offset(self.time as f32);
-        self.story.guide_wet =
-            crate::game::wetness(self.story.guide_wet, self.pos() + offset, &self.hazards, dt);
+        self.story.guide_wet = crate::game::wetness(
+            self.story.guide_wet,
+            player + guide.offset,
+            &self.hazards,
+            dt,
+        );
+    }
+
+    // Keep the landing visible at the end of a leg before opening the book.
+    fn arrive(&mut self, next: Stage) {
+        self.story.arrival = Some(next);
+        self.landed_at = self.time;
+        self.sound.play(Cue::Land);
+    }
+    pub fn finish_arrival(&mut self, dt: f32) {
+        let elapsed = (self.time - self.landed_at) as f32;
+        if self.story.solo() {
+            self.update_escort(dt);
+            if self.guide
+                && self.story.perch.is_some()
+                && self.story.escort.landed < Escort::CHANGE + 0.15
+                && elapsed < 1.6
+            {
+                return;
+            }
+        }
+        if elapsed >= Escort::CHANGE + 0.18 {
+            if let Some(next) = self.story.arrival.take() {
+                self.milestone(next);
+            }
+        }
     }
 
     pub fn story_objective(&self) -> Option<(&'static str, V)> {
@@ -440,11 +507,11 @@ impl Game {
         }
         let end = flyway::END;
         match self.story.stage() {
-            First if self.on("cliff") && self.track.next == end => self.milestone(Return),
-            Return if self.on("store") && self.track.next == 0 => self.milestone(Gift),
+            First if self.on("cliff") && self.track.next == end => self.arrive(Return),
+            Return if self.on("store") && self.track.next == 0 => self.arrive(Gift),
             Home | Lead if self.south && self.on("store") && self.track.next == 0 => {
                 if self.birds.len() >= KEEP {
-                    self.milestone(Legacy)
+                    self.arrive(Legacy)
                 } else {
                     self.at_store = true;
                     self.message = ("Gather more chicks next spring", 3.);
@@ -453,7 +520,7 @@ impl Game {
                 }
             }
             Legacy if (self.pos() - flyway::stop(1)).norm() < 82. && self.land_rate() > 0. => {
-                self.milestone(Ending)
+                self.arrive(Ending)
             }
             Lead | Home if !self.south && self.on("store") => {
                 self.mode = Mode::Shop;
@@ -554,13 +621,13 @@ mod tests {
                 for _ in 0..180 {
                     g.tick(dir, false);
                     let guide = g.story.escort(1.);
-                    let before = g.story.escort(0.).offset(g.time as f32);
-                    let after = guide.offset(g.time as f32);
+                    let before = g.story.escort(0.).offset;
+                    let after = guide.offset;
                     assert!((after - before).norm() < 9., "guide jumped at {city}");
                     let distance = (g.pos() - goal).norm();
                     if distance < 202. {
                         approach |= distance > 142.;
-                        assert_eq!(guide.grounded(), 0.);
+                        assert_eq!(guide.landed, 0.);
                     }
                     if distance < 3. {
                         passed = true;
@@ -573,18 +640,94 @@ mod tests {
                 assert!(g.resting && g.land_rate() > 0.);
                 for _ in 0..12 {
                     g.tick(V::zeros(), false);
-                    assert_eq!(g.story.escort(1.).grounded(), 0.);
+                    assert_eq!(g.story.escort(1.).landed, 0.);
                 }
                 for _ in 0..180 {
                     g.tick(V::zeros(), false);
                 }
                 let landed = g.story.escort(1.);
-                assert_eq!(landed.grounded(), 1.);
-                assert!(flyway::land(goal + landed.offset(0.) + v(0., Escort::FEET)));
+                assert!(landed.landed >= Escort::CHANGE);
+                assert!(flyway::land(goal + landed.offset + v(0., Escort::FEET)));
             }
         }
     }
 
+    #[test]
+    fn guide_flies_on_first_beat_and_finishes_changing_before_the_cut() {
+        let mut g = Game::new(0, 745, crate::audio::Sound::new());
+        for (stage, end, next) in [(First, flyway::END, Return), (Return, 0, Gift)] {
+            g.story.mark.stage = stage;
+            g.story_flight();
+            g.hazards.clear();
+            let start = g.story.escort(1.);
+            assert!(
+                start.landed >= Escort::CHANGE && !start.floating,
+                "{stage:?}"
+            );
+            let dir = v(0., if g.south { 1. } else { -1. });
+            g.tick(dir, false);
+            let air = g.story.escort(1.);
+            assert_eq!(air.landed, 0.);
+            let motion = g.birds[0].velocity + air.velocity;
+            assert!(
+                motion
+                    .normalize()
+                    .dot(&v(air.angle.sin(), -air.angle.cos()))
+                    > 0.99
+            );
+            for _ in 0..90 {
+                g.tick(dir, false);
+            }
+            g.track.next = end;
+            g.birds[0].p = if end == 0 {
+                g.map.store
+            } else {
+                flyway::stop(end)
+            };
+            g.activate();
+            assert!(g.story.arriving());
+            let mut planted = None;
+            let mut standing_frames = 0;
+            for _ in 0..210 {
+                g.tick(dir, false);
+                if g.mode == Mode::Story {
+                    break;
+                }
+                let guide = g.story.escort(1.);
+                if guide.landed > 0. {
+                    assert_eq!(guide.offset, *planted.get_or_insert(guide.offset));
+                    if guide.landed <= 0.16 {
+                        standing_frames += 1;
+                    }
+                }
+            }
+            assert!(standing_frames >= 18, "{stage:?} skipped touchdown");
+            assert!(g.story.escort(1.).landed >= Escort::CHANGE);
+            assert!(!g.story.escort(1.).floating);
+            assert_eq!((g.mode, g.story.stage()), (Mode::Story, next));
+        }
+    }
+    #[test]
+    fn guide_chooses_its_own_surface() {
+        let mut g = Game::new(0, 745, crate::audio::Sound::new());
+        g.story_flight();
+        for (p, floating) in [(flyway::project(124., 30.), true), (flyway::stop(2), false)] {
+            g.resting = false;
+            g.update_escort(crate::game::STEP as f32);
+            g.birds[0].p = p;
+            g.resting = true;
+            for _ in 0..180 {
+                g.update_escort(crate::game::STEP as f32);
+            }
+            let guide = g.story.escort(1.);
+            assert!(guide.landed >= Escort::CHANGE);
+            assert_eq!(guide.floating, floating);
+            assert_ne!(
+                flyway::land(p + guide.offset + v(0., Escort::FEET)),
+                floating
+            );
+        }
+    }
     #[test]
     fn screening_preserves_the_saved_journey() {
         let mut game = Game::new(0, 745, crate::audio::Sound::new());

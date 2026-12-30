@@ -6,7 +6,6 @@ use std::sync::atomic::Ordering::Relaxed;
 pub(super) const QUIET: u32 = 3;
 const STORY: u32 = 4;
 const SLOT_MS: u32 = 5600;
-const CONTINUE: u32 = 1 << 31;
 impl Sound {
     pub fn world(&self, night: bool, south: bool) {
         self.transport.store(
@@ -23,11 +22,10 @@ impl Sound {
     pub fn quiet(&self) {
         self.transport.store(QUIET, Relaxed);
     }
-    pub fn scene(&self, slot: usize, seconds: f32, auto: bool) {
+    pub fn scene(&self, slot: usize, seconds: f32) {
         let ms = ((seconds * 1000.) as u32).min(SLOT_MS - 1);
         let pos = STORY + slot as u32 * SLOT_MS + ms;
-        self.transport
-            .store(if auto { pos | CONTINUE } else { pos }, Relaxed);
+        self.transport.store(pos, Relaxed);
     }
 }
 #[cfg(not(target_arch = "wasm32"))]
@@ -74,6 +72,8 @@ mod mixer {
     pub(crate) struct Score {
         flight: [Loop; 3],
         music: Clip,
+        music_pos: u64,
+        music_gain: f32,
         effects: Clip,
         current: Head,
         previous: Head,
@@ -91,6 +91,8 @@ mod mixer {
                     Loop::new(Clip::decode(include_bytes!("../../homeward.mp3"))?),
                 ],
                 music: Clip::decode(include_bytes!("../../story/crossing.mp3"))?,
+                music_pos: 0,
+                music_gain: 0.,
                 effects: Clip::decode(include_bytes!("../../story/foley.mp3"))?,
                 current: Head::default(),
                 previous: Head::default(),
@@ -110,25 +112,23 @@ mod mixer {
                 return;
             }
             self.last_cmd = cmd;
-            self.route = (cmd & !CONTINUE).min(STORY);
+            self.route = cmd.min(STORY);
             if self.route != STORY {
                 if self.slot.take().is_some() {
                     self.previous = std::mem::take(&mut self.current);
                 }
                 return;
             }
-            let ms = (cmd & !CONTINUE) - STORY;
+            let ms = cmd - STORY;
             let slot = ms / SLOT_MS;
             let frame = |t: u32| u64::from(t) * u64::from(self.rate) / 1000;
             let pos = frame(ms);
-            let cut = frame((slot + 1) * SLOT_MS);
-            // A choice can hold for any length of time. Let its sound die away
-            // before the next shot. Allow a short decoder handoff on auto cuts.
-            let limit = if cmd & CONTINUE != 0 {
-                cut + frame(420)
-            } else {
-                cut
-            };
+            // Join the score at this chapter once. Decoder stalls, page turns
+            // and choices only affect the scene-specific Foley below.
+            if self.slot.is_none() {
+                self.music_pos = pos;
+            }
+            let limit = frame((slot + 1) * SLOT_MS);
             let delta = self.current.pos.abs_diff(pos);
             let stalled = ms % SLOT_MS < 5040 && delta > frame(180);
             if self.slot.is_none() || (self.slot != Some(slot) && delta > frame(85)) || stalled {
@@ -167,15 +167,23 @@ mod mixer {
                     }
                 }
             }
+            let target = if self.route == STORY { 1. } else { 0. };
+            self.music_gain += (target - self.music_gain).clamp(-step, step);
+            if self.music_gain > 0. {
+                let m = self.music.sample(self.music_pos, rate);
+                self.music_pos = (self.music_pos + 1) % self.music.length(rate);
+                for j in 0..2 {
+                    out[j] += m[j] * gain * self.music_gain;
+                }
+            }
             for (head, target) in [(&mut self.current, 1.), (&mut self.previous, 0.)] {
                 if target == 0. && head.gain == 0. {
                     continue;
                 }
-                if head.gain > 0. {
-                    let m = self.music.sample(head.pos, rate);
+                if fx && head.gain > 0. {
                     let e = self.effects.sample(head.pos, rate);
                     for j in 0..2 {
-                        out[j] += head.gain * (m[j] * gain + if fx { e[j] * 0.69 } else { 0. });
+                        out[j] += head.gain * (e[j] * 0.69);
                     }
                 }
                 head.step(target, 15. / rate as f32, rate);
@@ -212,9 +220,13 @@ mod mixer {
             for slot in 0..15 {
                 let mut power = [0_f64; 2];
                 for block in 0..560 {
-                    sound.scene(slot, block as f32 / 100., true);
+                    sound.scene(slot, block as f32 / 100.);
                     score.sync(&sound);
                     assert_eq!(score.current.pos, (slot * 560 + block) as u64 * 480);
+                    assert_eq!(score.music_pos, score.current.pos);
+                    if slot > 0 {
+                        assert_eq!(score.music_gain, 1.);
+                    }
                     for _ in 0..480 {
                         let pos = score.current.pos;
                         let [l, r] = score.sample(0.24, true);
@@ -227,15 +239,18 @@ mod mixer {
             }
             assert!((0.12..0.94).contains(&peak));
             // Enter the aircraft shot out of order. M and F must each leave
-            // the other stem running, and a held choice must stay silent.
-            sound.scene(10, 1.8, false);
+            // the other stem running. A held choice should only stop Foley.
+            let pos = score.music_pos;
+            sound.scene(10, 1.8);
             score.sync(&sound);
+            assert_eq!(score.music_pos, pos);
+            assert_eq!(score.music_gain, 1.);
             for _ in 0..4800 {
                 score.sample(0.24, true);
             }
             for (gain, fx) in [(0., true), (0.24, false), (0., false)] {
                 let pos = score.current.pos;
-                let music = score.music.sample(pos, 48000);
+                let music = score.music.sample(score.music_pos, 48000);
                 let effects = score.effects.sample(pos, 48000);
                 let mixed = score.sample(gain, fx);
                 for j in 0..2 {
@@ -248,7 +263,14 @@ mod mixer {
             for _ in 0..48000 * 4 {
                 score.sample(0.24, true);
             }
-            assert_eq!(score.sample(0.24, true), [0.; 2]);
+            assert_eq!(score.current.gain, 0.);
+            let expected = score.music.sample(score.music_pos, 48000);
+            assert_eq!(score.sample(0.24, true), expected.map(|x| x * 0.24));
+            let pos = score.music_pos;
+            sound.scene(11, 0.);
+            score.sync(&sound);
+            assert_eq!(score.music_pos, pos);
+            assert_eq!(score.current.pos, 11 * 5600 * 48);
             sound.quiet();
             score.sync(&sound);
             for (night, south, idx) in [(false, false, 0), (true, false, 1), (false, true, 2)] {
