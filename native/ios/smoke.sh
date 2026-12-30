@@ -4,13 +4,16 @@ cd "$(dirname "$0")/.."
 out=${RUNNER_TEMP:-"$PWD/target"}/ios-simulator
 mkdir -p "$out/smoke"
 udid=$(xcrun simctl list devices available -j | python3 -c '
-import json,sys
+import json,re,sys
 devices = json.load(sys.stdin)["devices"]
-phones = [(tuple(map(int, os.split("iOS-")[1].split("-"))), d["udid"])
-          for os, group in devices.items() if "iOS-" in os
+# Xcode 27 may append a device family such as iPhone19 to the runtime.
+phones = [(tuple(map(int, version[1].split("-"))), d["udid"])
+          for runtime, group in devices.items()
+          if (version := re.search(r"iOS-([0-9]+(?:-[0-9]+)*)", runtime))
+          if int(version[1].split("-")[0]) >= 27
           for d in group if d["name"].startswith("iPhone")]
 if not phones:
-    sys.exit("No iPhone simulator installed")
+    sys.exit("No iOS 27 or newer iPhone simulator installed")
 print(max(phones)[1])')
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl install "$udid" "$out/products/Featherman.app"
@@ -19,7 +22,8 @@ xcrun simctl launch --console "$udid" com.hagaostudio.featherman.flight >"$log" 
 console=$!
 trap 'xcrun simctl terminate "$udid" com.hagaostudio.featherman.flight || true' EXIT
 for ((i=0; i<90; i++)); do
-    if grep -Fq 'Featherman presented first frame' "$log"; then
+    if grep -Fq 'Featherman window attached to UIKit scene' "$log" &&
+       grep -Fq 'Featherman presented first frame' "$log"; then
         sleep 3
         kill -0 "$console"
         xcrun simctl io "$udid" screenshot "$out/smoke/first-frame.png"

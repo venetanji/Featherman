@@ -26,7 +26,7 @@ concurrency:
 jobs:
   export:
     if: inputs.build_run == '' && github.ref == 'refs/heads/master' && github.repository == 'venetanji/Featherman'
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 40
     environment: ios-signing
     env:
@@ -50,17 +50,15 @@ jobs:
           printf %s "$PROFILE" | base64 -D > app.mobileprovision
           security cms -D -i app.mobileprovision > profile.plist
           python3 "$GITHUB_WORKSPACE/.github/scripts/ios-export.py"
-      # macos-15 defaults to Xcode 16, which Apple rejects for new uploads.
       - &select-xcode
-        name: Select the newest stable Xcode and verify the iOS SDK
+        name: Verify the Xcode 27 runner and iOS SDK
         run: |
           set -euo pipefail
-          xcode=$(printf '%s\n' /Applications/Xcode_*.app | grep -E '/Xcode_[0-9]+(\.[0-9]+)*\.app$' | sort -V | tail -1)
-          sudo xcode-select -s "$xcode/Contents/Developer"
+          sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
           xcodebuild -version
           sdk=$(xcrun --sdk iphoneos --show-sdk-version)
           echo "iOS SDK $sdk"
-          [[ "${sdk%%.*}" -ge 26 ]]
+          [[ "${sdk%%.*}" -ge 27 ]]
       - name: Build and check the device target
         run: |
           rustup toolchain install 1.100.1 --profile minimal
@@ -119,7 +117,7 @@ jobs:
       !cancelled() && inputs.upload && github.ref == 'refs/heads/master' &&
       github.repository == 'venetanji/Featherman' &&
       (needs.export.result == 'success' || (needs.export.result == 'skipped' && inputs.build_run != ''))
-    runs-on: macos-15
+    runs-on: xcode-27
     # Reuse the App Store Connect key already used for notarization.
     environment: mac-signing
     timeout-minutes: 30
@@ -150,7 +148,7 @@ jobs:
           codesign --verify --strict --verbose=2 "$app"
           sdk=$(plutil -extract DTSDKName raw "$app/Info.plist")
           echo "Archived SDK $sdk"
-          [[ "$sdk" =~ ^iphoneos([0-9]+) && "${BASH_REMATCH[1]}" -ge 26 ]]
+          [[ "$sdk" =~ ^iphoneos([0-9]+) && "${BASH_REMATCH[1]}" -ge 27 ]]
           test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = com.hagaostudio.featherman
           test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "$VERSION"
           test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "$BUILD"

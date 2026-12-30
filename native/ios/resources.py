@@ -23,6 +23,13 @@ info = dict(CFBundleExecutable="$(EXECUTABLE_NAME)", CFBundleIdentifier="$(PRODU
             CFBundleName="Featherman", CFBundlePackageType="APPL", CFBundleInfoDictionaryVersion="6.0",
             CFBundleShortVersionString="$(MARKETING_VERSION)", CFBundleVersion="$(CURRENT_PROJECT_VERSION)",
             LSRequiresIPhoneOS=True, UILaunchScreen={}, UIRequiresFullScreen=True,
+            UIApplicationSceneManifest={
+                "UIApplicationSupportsMultipleScenes": False,
+                "UISceneConfigurations": {"UIWindowSceneSessionRoleApplication": [{
+                    "UISceneConfigurationName": "Featherman",
+                    "UISceneDelegateClassName": "FeathermanSceneDelegate",
+                }]},
+            },
             UIStatusBarHidden=True, UISupportedInterfaceOrientations=[
                 "UIInterfaceOrientationLandscapeLeft", "UIInterfaceOrientationLandscapeRight"])
 (out / "Info.plist").write_bytes(plistlib.dumps(info))

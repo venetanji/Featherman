@@ -28,6 +28,13 @@ app="$out/products/Featherman.app"
 test -x "$app/Featherman"
 test -s "$app/Assets.car"
 plutil -lint "$app/PrivacyInfo.xcprivacy"
+packaged=$(plutil -extract DTSDKName raw "$app/Info.plist")
+echo "Packaged SDK $packaged"
+[[ "$packaged" == "$sdk"* ]]
+version="${packaged#"$sdk"}"
+[[ "${version%%.*}" -ge 27 ]]
+scene=UIApplicationSceneManifest.UISceneConfigurations.UIWindowSceneSessionRoleApplication.0
+test "$(plutil -extract "$scene.UISceneDelegateClassName" raw "$app/Info.plist")" = FeathermanSceneDelegate
 xcrun lipo "$app/Featherman" -verify_arch arm64
 cd "$out/products"
 ditto -c -k --keepParent Featherman.app "Featherman-iOS-$1.zip"

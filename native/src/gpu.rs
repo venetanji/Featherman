@@ -1073,7 +1073,21 @@ impl Gpu {
                 .with_valid_orientations(ValidOrientations::Landscape)
                 .with_prefers_status_bar_hidden(true)
         };
-        Arc::new(el.create_window(attributes).unwrap())
+        let window = Arc::new(el.create_window(attributes).unwrap());
+        #[cfg(target_os = "ios")]
+        {
+            use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
+            unsafe extern "C" {
+                fn featherman_attach_view(view: *mut std::ffi::c_void);
+            }
+            let RawWindowHandle::UiKit(handle) = window.window_handle().unwrap().as_raw() else {
+                unreachable!("iOS requires a UIKit window");
+            };
+            // SAFETY: the window holds this UIView on the main thread throughout
+            // the call. Bind it to the scene before sizing the Metal surface.
+            unsafe { featherman_attach_view(handle.ui_view.as_ptr()) };
+        }
+        window
     }
     pub async fn new(window: Arc<Window>) -> Self {
         let descriptor = wgpu::InstanceDescriptor::from_env_or_default();
