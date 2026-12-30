@@ -1,0 +1,65 @@
+import {scene, frame, closeScene} from './film.js';
+import { audio, play, register } from './sound.js';
+
+const game = document.querySelector('#game');
+const loading = document.querySelector('#loading');
+const status = document.querySelector('#status');
+const progress = document.querySelector('progress');
+const tools = document.querySelector('#tools');
+const expand = document.querySelector('#expand');
+let timeout, failed = false;
+
+function controls() {
+  tools.classList.remove('idle');
+  clearTimeout(timeout);
+  timeout = setTimeout(() => tools.classList.add('idle'), 2600);
+}
+if (!document.fullscreenEnabled) expand.style.display = 'none';
+expand.onclick = async () => {
+  game.focus();
+  if (document.fullscreenElement) await document.exitFullscreen();
+  else await document.documentElement.requestFullscreen();
+};
+game.addEventListener('pointerdown', () => game.focus());
+game.addEventListener('pointermove', e => { if (e.clientY < 48) controls(); });
+game.oncontextmenu = e => e.preventDefault();
+function fail(error) {
+  console.error(error);
+  if (failed) return;
+  failed = true;
+  loading.hidden = false;
+  progress.hidden = true;
+  loading.querySelector('a').hidden = false;
+  document.querySelector('#retry').hidden = useGL;
+  status.textContent = 'The game couldn’t start. Reload the page or try a browser with WebGPU or WebGL 2 enabled.';
+}
+function ready() {
+  if (failed) return;
+  loading.hidden = true;
+  game.focus();
+  controls();
+}
+let useGL = new URLSearchParams(location.search).get('renderer')==='webgl';
+globalThis.Featherman = {ready, fail, scene, frame, closeScene, audio, play, register, webgl:()=>useGL};
+game.addEventListener('webglcontextlost',()=>fail('WebGL context lost'));
+addEventListener('error', e => fail(e.error ?? e.message));
+addEventListener('unhandledrejection', e => fail(e.reason));
+try {
+  const adapter = await navigator.gpu?.requestAdapter().catch(()=>null);
+  useGL ||= !adapter || adapter.info?.isFallbackAdapter;
+  const {default: init} = await import('./featherman.js');
+  const response = await fetch('featherman.pack');
+  if (!response.ok) throw new Error(response.statusText);
+  const total = Number(response.headers.get('content-length'));
+  let bytes = 0;
+  const input = response.body.pipeThrough(new TransformStream({
+    transform(chunk, controller) {
+      bytes += chunk.length;
+      if (total && bytes <= total) progress.value = bytes / total;
+      status.textContent = 'Loading Featherman · ' + (bytes / 1e6).toFixed(1) + ' MB';
+      controller.enqueue(chunk);
+    },
+    flush() { status.textContent = 'Preparing the flock…'; progress.removeAttribute('value'); }
+  }));
+  await init({module_or_path: new Response(input.pipeThrough(new DecompressionStream('gzip')), {headers:{'Content-Type':'application/wasm'}})});
+} catch (error) { fail(error); }

@@ -2,6 +2,41 @@
 use std::{env, fs, path::PathBuf};
 fn main() {
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
+    println!("cargo:rerun-if-changed=story");
+    let web = env::var("CARGO_CFG_TARGET_ARCH").unwrap() == "wasm32";
+    let mut paintings = String::from("[");
+    let mut shots = String::from("[");
+    for i in 1..=12 {
+        let path = PathBuf::from(format!("story/{i:02}.h264"));
+        let original = path.with_extension("jpg");
+        let still = if web {
+            let dest = out.join(format!("{i:02}.jpg"));
+            let status = std::process::Command::new("ffmpeg")
+                .args(["-nostdin", "-v", "error", "-y", "-i"])
+                .arg(&original)
+                .args(["-vf", "scale=764:1080:flags=lanczos", "-q:v", "3"])
+                .arg(&dest)
+                .status()
+                .expect("ffmpeg is needed for the browser story illustrations");
+            assert!(status.success(), "Could not resize {original:?}");
+            dest
+        } else {
+            original.canonicalize().unwrap()
+        };
+        paintings.push_str(&format!("include_bytes!({still:?}),"));
+        if !web && path.exists() {
+            shots.push_str(&format!(
+                "Some(include_bytes!({:?})),",
+                path.canonicalize().unwrap()
+            ));
+        } else {
+            shots.push_str("None,");
+        }
+    }
+    paintings.push(']');
+    fs::write(out.join("paintings.rs"), paintings).unwrap();
+    shots.push(']');
+    fs::write(out.join("shots.rs"), shots).unwrap();
     let mut images = String::from("&[\n");
     let mut add = |name: &str, file: &str| {
         println!("cargo:rerun-if-changed={file}");
@@ -36,7 +71,7 @@ fn main() {
             );
         }
     }
-    for n in ["typhoon", "snow", "raindrop"] {
+    for n in ["typhoon", "snow", "raindrop", "star"] {
         add(n, &format!("../cocosstudio/particles/{n}.png"));
     }
     for n in [

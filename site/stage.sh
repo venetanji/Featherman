@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publish only the download page and its presentation assets.
+# Stage the landing page and assets shared with the game.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 out=dist/pages

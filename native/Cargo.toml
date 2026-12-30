@@ -15,13 +15,21 @@ winit={version="0.30",default-features=false,features=["x11","rwh_06","android-n
 bytemuck={version="1",features=["derive"]}
 pollster="0.4"
 rapier2d="0.23"
-cpal="0.15"
 crossbeam-queue="0.3"
 symphonia={version="0.5",default-features=false,features=["mp3","wav","pcm"]}
 png="0.18"
 roxmltree="0.21"
 ab_glyph="0.2"
 zune-jpeg="0.4"
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+cpal="0.15"
+openh264 = "=0.9.10"
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wgpu={version="24",features=["webgl"]}
+web-time="1"
+wasm-bindgen="=0.2.129"
+wasm-bindgen-futures="0.4"
+web-sys={version="0.3",features=["Document","Window","Storage","HtmlCanvasElement","HtmlVideoElement","MediaError","console"]}
 [build-dependencies]
 roxmltree="0.21"
 [profile.release]

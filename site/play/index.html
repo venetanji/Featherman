@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Play Featherman · Hagao Studio</title>
+<meta name="theme-color" content="#103944">
+<link rel="icon" href="../icon.png">
+<style>
+@font-face{font-family:Nunito;src:url(../nunito.ttf);font-weight:800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#103944;color:#fff9e8;font:800 17px/1.4 Nunito,sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100dvh;outline:none;touch-action:none}
+#loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;background:linear-gradient(#1343521a,#0c3644d9),url(../bay.webp) center/cover}
+#loading[hidden]{display:none}
+#loading img{width:min(480px,80vw);filter:drop-shadow(0 6px 12px #0c364480)}
+p{max-width:32em;margin:24px 0 12px;text-shadow:0 2px 3px #103944}
+progress{width:min(300px,70vw);height:12px;accent-color:#ffcd56}
+a{color:inherit}
+#tools{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));display:flex;gap:6px;transition:opacity .2s}
+#tools.idle:not(:hover,:focus-within){opacity:0;pointer-events:none}
+#tools>*{display:grid;place-items:center;border:1px solid #fff7;border-radius:50%;width:36px;height:36px;background:#0c3644bf;color:#fff9e8;cursor:pointer;padding:7px}
+#tools>*:hover{background:#0c3644}
+svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="Featherman. Steer with arrows or drag. Press Space or tap to land. Press P to pause."></canvas>
+<div id="loading"><img src="../logo.png" alt="Featherman"><p id="status" role="status">Preparing the flight…</p><progress aria-label="Game download"></progress><a hidden href="../">Get the native game</a><a hidden id="retry" href="?renderer=webgl">Try WebGL 2</a><noscript>Please enable JavaScript to play.</noscript></div>
+<div id="tools">
+<a href="../" title="Back to downloads" aria-label="Back to downloads"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+<button id="expand" aria-label="Toggle fullscreen" title="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</div>
+<script type="module" src="play.js"></script>
+</body>
+</html>

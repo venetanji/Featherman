@@ -25,7 +25,7 @@ impl Layout {
                 scale: k,
                 logo: v(left, s.y * 0.304),
                 logo_width: 0.427 * span,
-                buttons: v(left, s.y * 0.555),
+                buttons: v(left, s.y * 0.515),
                 button_scale: k,
             }
         } else {
@@ -35,16 +35,23 @@ impl Layout {
                 scale: k,
                 logo: v(center, s.y * 0.123),
                 logo_width: (s.x * 0.73).min(s.y * 0.48),
-                buttons: v(center, s.y * 0.742),
-                button_scale: (s.y / 1060.).min(1.43),
+                buttons: v(center, s.y * 0.682),
+                button_scale: (s.y / 1110.).min(1.43),
             }
         }
     }
     pub fn place(&self, s: V, part: &mut Part) {
         match part.name {
-            "tutorial" | "arcade" => {
+            "tutorial" | "arcade" | "story" => {
                 part.p = self.buttons
-                    + v(0., if part.name == "tutorial" { 0. } else { 132. }) * self.button_scale;
+                    + v(
+                        0.,
+                        match part.name {
+                            "story" => 0.,
+                            "arcade" => 114.,
+                            _ => 228.,
+                        },
+                    ) * self.button_scale;
                 part.size = v(265., 101.) * self.button_scale;
             }
             "setting" => {
@@ -53,7 +60,7 @@ impl Layout {
             }
             "info" => {
                 part.p = s - v(64., 64.);
-                part.size = v(19., 44.);
+                part.size = V::repeat(72.);
             }
             _ => return,
         }

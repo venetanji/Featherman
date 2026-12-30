@@ -1,7 +1,7 @@
 // Small triangulated ridges sit on the original collision polygons. Positions
 // stay in map space until projection, so peaks move against their foothills.
 use crate::{
-    gpu::Draw,
+    gpu::{Draw, Shadow},
     island::Island,
     routes::{Map, Rng, Route},
     v, V,
@@ -11,7 +11,7 @@ use std::f32::consts::TAU;
 type P = Vector3<f32>;
 pub(crate) struct Ridge {
     center: V,
-    pub casters: Vec<(V, V, f32)>,
+    pub casters: Vec<(V, V, f32, Shadow)>,
     pub faces: Vec<([P; 3], u32)>,
     facets: Vec<([P; 3], P, [u32; 5])>,
 }
@@ -30,9 +30,15 @@ impl Ridge {
         }
     }
     pub fn shadows(&self, d: &mut Draw, cam: V, zoom: f32) {
-        for &(p, base, h) in &self.casters {
+        for &(p, base, h, shape) in &self.casters {
             let delta = d.light.shadow() * h * zoom;
-            d.soft_shadow((p - cam) * zoom + d.size * 0.5, base * zoom, delta);
+            d.soft_shadow(
+                (p - cam) * zoom + d.size * 0.5,
+                base * zoom,
+                delta,
+                shape,
+                1.,
+            );
         }
     }
     pub fn face(&mut self, pts: [P; 3], palette: [u32; 5]) {
@@ -43,7 +49,8 @@ impl Ridge {
     // The mountain tile uses a mint cap, short dark strokes down each
     // green slope, and narrow spotted evergreens at the foot.
     pub fn peak(&mut self, p: V, r: f32, h: f32, rng: &mut Rng) {
-        self.casters.push((p, v(r, r * 0.48), h));
+        self.casters
+            .push((p, v(r * 1.09, r * 0.54), h, Shadow::Tapered));
         const FOREST: [u32; 5] = [0x296c56, 0x377f54, 0x529856, 0x70ab54, 0x87b75b];
         const JADE: [u32; 5] = [0x288268, 0x319b70, 0x40ab77, 0x4eb97b, 0x65c37a];
         const CAP: [u32; 5] = [0x79ceb2, 0x8addbf, 0xa0ecc8, 0xb1f6d4, 0xc5ffe3];
@@ -99,7 +106,8 @@ impl Ridge {
         }
     }
     pub fn pine(&mut self, p: V, h: f32) {
-        self.casters.push((p, v(h * 0.105, h * 0.07), h));
+        self.casters
+            .push((p, v(h * 0.15, h * 0.094), h, Shadow::Tapered));
         let tip = P::new(p.x, p.y, h);
         let trunk = P::new(p.x, p.y, 0.);
         let base = trunk.lerp(&tip, 0.18);
@@ -232,7 +240,13 @@ impl Terrain {
         if self.geographic {
             let cliff = crate::flyway::stop(crate::flyway::END);
             let anchor = (cliff - cam) * zoom + half;
-            d.soft_shadow(anchor, v(93., 32.) * zoom, d.light.shadow() * 62. * zoom);
+            d.soft_shadow(
+                anchor,
+                v(93., 32.) * zoom,
+                d.light.shadow() * 62. * zoom,
+                Shadow::Tapered,
+                1.,
+            );
             d.terrain_tile("cliff4", anchor, zoom * 0.92, cliff);
             crate::flyway::rocks(d, cam, zoom, time, false);
         }

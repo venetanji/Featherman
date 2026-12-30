@@ -11,12 +11,13 @@ fn android_main(app: winit::platform::android::activity::AndroidApp) {
         WindowManagerFlags::FULLSCREEN | WindowManagerFlags::KEEP_SCREEN_ON,
         WindowManagerFlags::empty(),
     );
+    let data_dir = app.internal_data_path();
     let event_loop = EventLoop::builder().with_android_app(app).build().unwrap();
-    launch(event_loop);
+    launch(event_loop, data_dir);
 }
 
 #[cfg(target_os = "ios")]
 #[unsafe(no_mangle)]
 pub extern "C" fn featherman_main() {
-    launch(EventLoop::new().unwrap());
+    launch(EventLoop::new().unwrap(), story::directory());
 }

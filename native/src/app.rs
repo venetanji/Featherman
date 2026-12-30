@@ -1,4 +1,7 @@
 mod audio;
+mod controls;
+#[cfg_attr(target_arch = "wasm32", path = "web_film.rs")]
+mod film;
 mod flyway;
 mod game;
 mod gpu;
@@ -7,7 +10,11 @@ mod light;
 mod routes;
 mod scene;
 mod store;
+mod story;
+mod storybook;
 mod terrain;
+#[cfg(target_arch = "wasm32")]
+mod web;
 type V = rapier2d::na::Vector2<f32>;
 fn v(x: f32, y: f32) -> V {
     V::new(x, y)
@@ -17,11 +24,11 @@ mod ui;
 mod view;
 use game::{Game, Mode, STEP};
 use gilrs::{Axis, Button, EventType, Gilrs};
-use std::{
-    collections::HashSet,
-    sync::atomic::Ordering::Relaxed,
-    time::{Instant, SystemTime, UNIX_EPOCH},
-};
+#[cfg(not(target_arch = "wasm32"))]
+use std::time::{Instant, SystemTime};
+use std::{collections::HashSet, sync::atomic::Ordering::Relaxed};
+#[cfg(target_arch = "wasm32")]
+use web_time::{Instant, SystemTime};
 use winit::{
     application::ApplicationHandler,
     event::{ElementState, MouseButton, TouchPhase, WindowEvent},
@@ -32,6 +39,8 @@ use winit::{
 struct App {
     game: Game,
     gpu: Option<gpu::Gpu>,
+    #[cfg(target_arch = "wasm32")]
+    pending: std::rc::Rc<std::cell::RefCell<Option<gpu::Gpu>>>,
     pads: Option<Gilrs>,
     keys: HashSet<Key>,
     cursor: V,
@@ -101,12 +110,12 @@ impl App {
         match k {
             Key::Enter | Key::Space | Key::NumpadEnter => {
                 // Let a landing stick even when the pilot is still holding the approach.
-                self.wait_for_neutral = g.mode == Mode::Fly;
+                self.wait_for_neutral = matches!(g.mode, Mode::Fly | Mode::Story);
                 self.tap = None;
                 g.activate()
             }
             Key::Escape | Key::KeyP => g.back(),
-            Key::KeyR if g.mode == Mode::Pause => g.start(g.id),
+            Key::KeyR if g.mode == Mode::Pause => g.retry(),
             Key::KeyC => {
                 g.classic = !g.classic;
                 g.message = (
@@ -193,23 +202,14 @@ impl App {
             return;
         }
         if self.game.mode == Mode::Fly {
-            if self.game.id != 0
-                && self.cursor.x < 158.
-                && self.cursor.y > self.gpu.as_ref().unwrap().draw.size.y - 82.
-            {
-                self.key(Key::Tab);
-                return;
-            }
-            if ui::choice(
+            match ui::choice(
                 self.gpu.as_ref().unwrap().draw.size,
                 &self.game,
                 self.cursor,
-            )
-            .is_some()
-            {
-                self.game.back()
-            } else {
-                self.drag = Some(self.cursor)
+            ) {
+                Some(0) => self.game.back(),
+                Some(1) => self.key(Key::Tab),
+                _ => self.drag = Some(self.cursor),
             }
         } else if let Some(i) = ui::choice(
             self.gpu.as_ref().unwrap().draw.size,
@@ -316,7 +316,10 @@ impl App {
         }
         self.title_time += dt;
         let (dir, held) = self.input();
-        if self.gallery.is_none() && !self.game.track.open {
+        if self.gallery.is_none()
+            && !self.game.track.open
+            && (self.focused || self.game.mode != Mode::Story)
+        {
             self.acc += dt;
         }
         while self.acc >= STEP {
@@ -364,6 +367,42 @@ impl App {
         if !gpu.present() {
             return;
         }
+        let g = &self.game;
+        if g.mode == Mode::Story {
+            if !self.focused || self.gallery.is_some() {
+                g.sound.quiet();
+            } else if let Some(t) = gpu.draw.film_time(g.story.age) {
+                g.sound.scene(
+                    g.story.sound_slot(),
+                    t,
+                    g.select == 0 && g.story.auto_turn(),
+                );
+            }
+        } else {
+            let on_route = matches!(g.mode, Mode::Fly | Mode::Shop | Mode::Pause | Mode::Won);
+            g.sound.world(
+                on_route && gpu.draw.light.ambient[3] > 0.5,
+                on_route && g.south,
+            );
+        }
+        if self.focused
+            && self.game.mode == Mode::Story
+            && self.game.select == 0
+            && gpu.draw.film_finished(self.game.story.age)
+            && self.game.story.auto_turn()
+        {
+            self.game.turn_page();
+        }
+        #[cfg(target_arch = "wasm32")]
+        {
+            if self.frames == 0 {
+                web::ready();
+            }
+            self.game.sound.update_web();
+            if self.focused && self.game.mode == Mode::Fly {
+                gpu.adapt(dt as f32);
+            }
+        }
         self.frames += 1;
         if self.bench {
             if self.frames == 60 {
@@ -385,6 +424,7 @@ impl App {
 impl ApplicationHandler for App {
     #[cfg(any(target_os = "android", target_os = "ios"))]
     fn suspended(&mut self, _: &ActiveEventLoop) {
+        self.game.sound.quiet();
         self.drag = None;
         self.tap = None;
         self.keys.clear();
@@ -393,11 +433,24 @@ impl ApplicationHandler for App {
         }
         // Android invalidates the surface before the callback returns.
         #[cfg(target_os = "android")]
-        { self.gpu = None; }
+        {
+            self.gpu = None;
+        }
     }
     fn resumed(&mut self, el: &ActiveEventLoop) {
+        #[cfg(target_arch = "wasm32")]
+        {
+            let window = gpu::Gpu::window(el);
+            let pending = self.pending.clone();
+            wasm_bindgen_futures::spawn_local(async move {
+                let gpu = gpu::Gpu::new(window.clone()).await;
+                pending.replace(Some(gpu));
+                window.request_redraw();
+            });
+        }
+        #[cfg(not(target_arch = "wasm32"))]
         if self.gpu.is_none() {
-            self.gpu = Some(pollster::block_on(gpu::Gpu::new(el)));
+            self.gpu = Some(pollster::block_on(gpu::Gpu::new(gpu::Gpu::window(el))));
             self.prev = Instant::now();
         }
     }
@@ -407,12 +460,20 @@ impl ApplicationHandler for App {
         }
     }
     fn window_event(&mut self, el: &ActiveEventLoop, _: WindowId, e: WindowEvent) {
+        #[cfg(target_arch = "wasm32")]
+        if self.gpu.is_none() {
+            self.gpu = self.pending.take();
+            self.prev = Instant::now();
+        }
         let Some(gpu) = &mut self.gpu else { return };
         match e {
             WindowEvent::CloseRequested => el.exit(),
             WindowEvent::Resized(s) => gpu.resize(s.width, s.height),
             WindowEvent::Focused(f) => {
                 self.focused = f;
+                if !f && self.game.mode == Mode::Story {
+                    self.game.sound.quiet();
+                }
                 if !f && !self.bench {
                     self.keys.clear();
                     self.tap = None;
@@ -427,7 +488,8 @@ impl ApplicationHandler for App {
                     if event.state.is_pressed() {
                         if !event.repeat {
                             self.keys.insert(key);
-                            if key == Key::Escape
+                            if !cfg!(target_arch = "wasm32")
+                                && key == Key::Escape
                                 && self.game.mode == Mode::Menu
                                 && self.gallery.is_none()
                                 && self.intro >= 2.
@@ -443,7 +505,7 @@ impl ApplicationHandler for App {
                 }
             }
             WindowEvent::CursorMoved { position, .. } => {
-                self.cursor = v(position.x as f32, position.y as f32) / gpu.scale();
+                self.cursor = v(position.x as f32, position.y as f32) / gpu.input_scale();
                 if let Some(i) = ui::choice(gpu.draw.size, &self.game, self.cursor) {
                     self.game.select = i
                 }
@@ -460,7 +522,8 @@ impl ApplicationHandler for App {
                 }
             }
             WindowEvent::Touch(touch) => {
-                self.cursor = v(touch.location.x as f32, touch.location.y as f32) / gpu.scale();
+                self.cursor =
+                    v(touch.location.x as f32, touch.location.y as f32) / gpu.input_scale();
                 match touch.phase {
                     TouchPhase::Started => self.mouse(true),
                     TouchPhase::Ended => self.release(),
@@ -475,17 +538,24 @@ impl ApplicationHandler for App {
 }
 #[cfg(not(any(target_os = "android", target_os = "ios")))]
 fn main() {
-    launch(EventLoop::new().unwrap())
+    #[cfg(target_arch = "wasm32")]
+    std::panic::set_hook(Box::new(|panic| web::fail(&panic.to_string())));
+    launch(EventLoop::new().unwrap(), story::directory())
 }
 
-fn launch(event_loop: EventLoop<()>) {
-    if std::env::args().any(|a| a == "--font-license") {
+fn launch(event_loop: EventLoop<()>, save_dir: Option<std::path::PathBuf>) {
+    let args = |arg: &str| !cfg!(target_arch = "wasm32") && std::env::args().any(|a| a == arg);
+    if args("--font-license") {
         println!("{}", include_str!("../../fonts/OFL.txt"));
         return;
     }
-    let bench = std::env::args().any(|s| s == "--benchmark");
+    let bench = args("--benchmark");
+    let reel = args("--story-reel");
     let sound = audio::Sound::new();
-    let _stream = if bench || std::env::args().any(|s| s == "--silent") {
+    #[cfg(target_arch = "wasm32")]
+    sound.init_web();
+    #[cfg(not(target_arch = "wasm32"))]
+    let _stream = if bench || args("--silent") {
         None
     } else {
         sound
@@ -494,7 +564,7 @@ fn launch(event_loop: EventLoop<()>) {
             .ok()
     };
     let seed = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
+        .duration_since(SystemTime::UNIX_EPOCH)
         .unwrap()
         .as_nanos() as u64;
     let mut game = Game::new(
@@ -503,11 +573,17 @@ fn launch(event_loop: EventLoop<()>) {
         sound,
     );
     if !bench {
-        game.menu()
+        game.story = story::Story::load(save_dir);
+        game.menu();
+        if reel {
+            game.watch_story();
+        }
     }
-    let mut app = App {
+    let app = App {
         game,
         gpu: None,
+        #[cfg(target_arch = "wasm32")]
+        pending: Default::default(),
         pads: Gilrs::new().ok(),
         keys: HashSet::new(),
         cursor: V::zeros(),
@@ -517,7 +593,7 @@ fn launch(event_loop: EventLoop<()>) {
         title_time: 0.,
         previous_mode: Mode::Menu,
         gallery: None,
-        intro: if bench { 2. } else { 0. },
+        intro: if bench || reel { 2. } else { 0. },
         acc: 0.,
         bench,
         frames: 0,
@@ -526,5 +602,11 @@ fn launch(event_loop: EventLoop<()>) {
         wait_for_neutral: false,
         tap: None,
     };
-    event_loop.run_app(&mut app).unwrap()
+    #[cfg(not(target_arch = "wasm32"))]
+    event_loop.run_app(&mut { app }).unwrap();
+    #[cfg(target_arch = "wasm32")]
+    {
+        use winit::platform::web::EventLoopExtWebSys;
+        event_loop.spawn_app(app);
+    }
 }

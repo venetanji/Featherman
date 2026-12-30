@@ -11,6 +11,7 @@ pub const DEALS: [(usize, usize); 3] = [(10, 1), (25, 3), (40, 5)];
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Mode {
     Menu,
+    Story,
     Arcade,
     Settings,
     Info,
@@ -50,20 +51,66 @@ pub struct Particle {
     pub life: f32,
     pub tint: u32,
 }
+// Visual saturation is independent for each member of the formation.
+pub fn wetness(wet: f32, pos: V, hazards: &[Hazard], dt: f32) -> f32 {
+    let exposed = hazards
+        .iter()
+        .any(|h| h.kind <= 2 && (pos - h.pos).norm_squared() < h.radius().powi(2));
+    (wet + dt * if exposed { 2.6 } else { -0.32 }).clamp(0., 1.)
+}
 pub struct Bird {
+    facing: f32,
+    last_facing: f32,
+    pub wet: f32,
     pub p: V,
     pub last: V,
     pub velocity: V,
 }
 impl Bird {
+    pub fn heading(&self, alpha: f32) -> f32 {
+        self.last_facing + (self.facing - self.last_facing) * alpha
+    }
     fn at(p: V) -> Self {
         Self {
+            facing: 0.,
+            last_facing: 0.,
             p,
             last: p,
+            wet: 0.,
             velocity: V::zeros(),
         }
     }
+    fn confine(&mut self, r: &Route) {
+        for a in 0..2 {
+            let limit = [r.w, r.h][a] - 15.;
+            let x = self.p[a].clamp(15., limit);
+            if x != self.p[a] {
+                self.p[a] = x;
+                self.velocity[a] = 0.;
+            }
+        }
+    }
+    fn turn(&mut self, dt: f32) {
+        if self.velocity.norm_squared() > 16. * 16. {
+            let delta = self.velocity.x.atan2(-self.velocity.y) - self.facing;
+            self.facing += (delta.sin().atan2(delta.cos()) * 12.).clamp(-7., 7.) * dt;
+        }
+    }
 }
+// Alternating entries form two chains. Shorter links between the smaller
+// followers keep the outer rows in view without locking the V to the camera.
+fn wing_link(i: usize, angle: f32) -> V {
+    let span: f32 = if i <= 2 { 100. } else { 64. };
+    let side = if i <= 2 {
+        48.
+    } else {
+        19. + 13. / (1. + 0.38 * (i.div_ceil(2) - 2) as f32)
+    };
+    let back = (span * span - side * side).sqrt();
+    let (sin, cos) = angle.sin_cos();
+    v(cos, sin) * if i.is_multiple_of(2) { side } else { -side } - v(sin, -cos) * back
+}
+
 pub struct Departing {
     pub bird: Bird,
     pub shore: V,
@@ -83,10 +130,13 @@ impl Warning {
     }
 }
 pub struct Game {
+    pub story: crate::story::Story,
     pub track: flyway::Track,
     // Cosmetic feedback follows fixed-step events even between renders.
     pub meter: f32,
     pub previous_meter: f32,
+    last_gain: f64,
+    charge_started: f64,
     pub impulses: [f64; 3],
     pub coin_flights: Vec<(V, f64)>,
     pub recovery: Option<V>,
@@ -132,12 +182,13 @@ pub struct Game {
     storm_rng: Rng,
     rng: Rng,
     fx: Rng,
-    wind: f32,
-    at_store: bool,
+    shark_timer: f32,
+    shark_path: V,
+    pub(crate) at_store: bool,
     flap: f32,
 }
 // Map y increases southward. Keep the winter refuge on the warm side.
-const SUMMER: f32 = -420.;
+pub(crate) const SUMMER: f32 = -420.;
 const HAVEN: f32 = 290.;
 impl Game {
     pub fn new(id: usize, seed: u64, sound: Sound) -> Self {
@@ -173,6 +224,7 @@ impl Game {
             }
         }
         let mut g = Self {
+            story: Default::default(),
             track: flyway::Track {
                 next: 1,
                 points: vec![start],
@@ -180,6 +232,8 @@ impl Game {
             },
             meter: 1.,
             previous_meter: 1.,
+            last_gain: -1.,
+            charge_started: -1.,
             impulses: [-1.; 3],
             coin_flights: Vec::new(),
             recovery: None,
@@ -225,7 +279,8 @@ impl Game {
             storm_rng: Rng(seed ^ 716),
             rng,
             fx: Rng(seed ^ 1234),
-            wind: 0.,
+            shark_timer: 0.,
+            shark_path: V::zeros(),
             at_store: false,
             flap: 0.,
         };
@@ -238,26 +293,128 @@ impl Game {
     pub fn route(&self) -> &'static Route {
         &ROUTES[self.id]
     }
-    fn grow(&mut self, n: usize) {
+    pub(crate) fn grow(&mut self, n: usize) {
         for _ in 0..n {
-            self.birds.push(Bird::at(self.pos()))
+            let i = self.birds.len();
+            let anchor = self.birds[i.saturating_sub(2)].p;
+            let mut b = Bird::at(anchor + wing_link(i, self.angle));
+            b.facing = self.angle;
+            b.last_facing = self.angle;
+            b.confine(self.route());
+            b.last = b.p;
+            self.birds.push(b);
+        }
+    }
+    fn update_flock(&mut self, dt: f32) {
+        let r = self.route();
+        let lead_v = self.birds[0].velocity;
+        if self.resting {
+            // bird.js relaxJoints. Paddling is a shared drift, not a turn.
+            for b in &mut self.birds[1..] {
+                b.velocity = lead_v;
+                b.p += lead_v * dt;
+                b.confine(r);
+            }
+            return;
+        }
+
+        // Cocos bird.js joinBird: unit masses, cp.DampedSpring(100, 6, 0.9).
+        // Apply axial impulses both ways, keeping the pilot input-controlled.
+        // Use pre-step positions since the leader already advanced in fly().
+        for i in 1..self.birds.len() {
+            let j = i.saturating_sub(2);
+            let (before, after) = self.birds.split_at_mut(i);
+            let parent = &mut before[j];
+            let b = &mut after[0];
+            let link = wing_link(i, parent.facing);
+            let delta = b.last - parent.last;
+            let distance = delta.norm();
+            let axis = delta
+                .try_normalize(0.001)
+                .unwrap_or_else(|| link.normalize());
+            let speed = (b.velocity - parent.velocity).dot(&axis);
+            let stretch = distance - link.norm();
+            // Catch a stretched link gradually when the inside wing brakes
+            // on a hairpin. Leave slack and normal cruising springs alone.
+            let excess = (stretch - 19.).max(0.);
+            let tension = 6. * stretch
+                + 0.9 * speed
+                + excess * 95.
+                + (excess / 20.).min(1.) * speed.max(0.) * 12.;
+            let impulse = -axis * (tension * dt);
+            b.velocity += impulse;
+            if j != 0 {
+                parent.velocity -= impulse;
+            }
+            // Each bird steers off the one ahead, with a shared drive from
+            // the player's flaps. The outside wing can trail through a turn.
+            let drive = parent.velocity.lerp(&lead_v, 0.30);
+            b.velocity += ((drive - b.velocity) * 8.6 + (link - delta) * 19.) * dt;
+        }
+        for b in &mut self.birds[1..] {
+            b.p += b.velocity * dt;
+        }
+        // Cocos circle bodies kept neighbours apart. Remove only closing
+        // velocity at contact so crossing birds slide past one another.
+        for i in 1..self.birds.len() {
+            let (before, after) = self.birds.split_at_mut(i);
+            let b = &mut after[0];
+            for (j, other) in before.iter_mut().enumerate() {
+                let gap = if j == 0 { 70. } else { 53. };
+                let delta = b.p - other.p;
+                if delta.norm_squared() >= gap * gap {
+                    continue;
+                }
+                let axis = delta
+                    .try_normalize(0.001)
+                    .unwrap_or_else(|| wing_link(i, other.facing).normalize());
+                let share = if j == 0 { 1. } else { 0.5 };
+                let push = axis * ((gap - delta.norm()) * share);
+                let stop = axis * ((other.velocity - b.velocity).dot(&axis).max(0.) * share);
+                b.p += push;
+                b.velocity += stop;
+                if j != 0 {
+                    other.p -= push;
+                    other.velocity -= stop;
+                }
+            }
+        }
+        for b in &mut self.birds[1..] {
+            b.confine(r);
+            b.turn(dt);
         }
     }
     pub fn start(&mut self, id: usize) {
         let guide = self.guide;
         let classic = self.classic;
+        let mut story = std::mem::take(&mut self.story);
+        story.active = false;
         *self = Self::new(id, self.rng.0, self.sound.clone());
+        self.story = story;
         self.guide = guide;
         self.classic = classic;
         self.sound.play(Cue::Land);
     }
     pub fn menu(&mut self) {
-        self.select = usize::from(self.id > 0);
+        // Back returns to the control that opened the screen.
+        self.select = match self.mode {
+            Mode::Settings => 3,
+            Mode::Info => 4,
+            Mode::Arcade => 1,
+            _ if self.story.active => 0,
+            Mode::Pause | Mode::Won if self.id == 0 => 2,
+            _ => usize::from(self.id > 0),
+        };
+        self.story.active = false;
+        self.story.reel = None;
         self.mode = Mode::Menu
     }
     pub fn choices(&self) -> usize {
         match self.mode {
-            Mode::Menu | Mode::Shop => 4,
+            Mode::Menu => 5,
+            Mode::Story if self.story.reel.is_some() => 1,
+            Mode::Story => 2,
+            Mode::Shop => 4,
             Mode::Pause => 5,
             Mode::Arcade => 4,
             Mode::Settings => 3,
@@ -278,11 +435,13 @@ impl Game {
     }
     pub fn activate(&mut self) {
         match self.mode {
+            Mode::Story => self.turn_page(),
             Mode::Menu => {
                 match self.select {
-                    0 => self.start(0),
+                    0 => self.resume_story(),
                     1 => self.mode = Mode::Arcade,
-                    2 => self.mode = Mode::Settings,
+                    2 => self.start(0),
+                    3 => self.mode = Mode::Settings,
                     _ => self.mode = Mode::Info,
                 }
                 self.select = 0;
@@ -315,7 +474,7 @@ impl Game {
             }
             Mode::Pause => match self.select {
                 0 => self.back(),
-                1 => self.start(self.id),
+                1 => self.retry(),
                 3 => {
                     self.sound
                         .music
@@ -357,6 +516,9 @@ impl Game {
     }
     pub fn objective(&self) -> (&'static str, V) {
         let p = self.pos();
+        if let Some(goal) = self.story_objective() {
+            return goal;
+        }
         if self.lesson < 4 {
             return (
                 [
@@ -441,8 +603,13 @@ impl Game {
         self.flap = 0.;
         self.soaring = false;
         self.resting = true;
-        self.birds[0].velocity = V::zeros();
+        for b in &mut self.birds {
+            b.velocity = V::zeros();
+        }
 
+        if self.story_landing() {
+            return;
+        }
         if self.lesson < 4 && self.lesson_area().contains(self.pos()) {
             self.lesson += 1;
             self.message = (
@@ -502,13 +669,7 @@ impl Game {
             .areas
             .iter()
             .filter(|a| a.kind != "ocean" && a.contains(p))
-            .map(|a| match a.kind.as_str() {
-                "breeding" | "wintering" | "store" | "cliff" => 0.5,
-                "wetland" => 0.4,
-                "forest" | "mountain" => 0.29,
-                "city" => 0.20,
-                _ => 0.08,
-            })
+            .map(Area::recovery_rate)
             .fold(if self.id != 0 { 0.18 } else { 0. }, f32::max)
     }
     // Reward a near-shore landing using the original touch margin. Only
@@ -626,11 +787,14 @@ impl Game {
         let r = self.route();
         let p = self.pos();
         self.hit = (self.hit - dt).max(0.);
-        self.wind = if self.recovery.is_none() && self.resting && self.land_rate() == 0. {
-            self.wind + dt
+        if self.recovery.is_none() && self.resting && self.deep_water(p) {
+            if self.shark_timer == 0. {
+                self.shark_path = self.shark_approach(p);
+            }
+            self.shark_timer += dt;
         } else {
-            0.
-        };
+            self.shark_timer = 0.;
+        }
         let mut strike = None;
         for h in &mut self.hazards {
             let pad = h.radius().max(180.);
@@ -647,7 +811,7 @@ impl Game {
             }
         }
         if self.hit <= 0. {
-            if self.wind > 3. {
+            if self.shark_timer > 3. {
                 self.hit = 3.;
                 self.energy -= 0.2;
                 if self.birds.len() > 1 {
@@ -703,8 +867,44 @@ impl Game {
             self.land();
         }
     }
+    fn deep_water(&self, p: V) -> bool {
+        if p.x < 0. || p.y < 0. || p.x > self.route().w || p.y > self.route().h {
+            return false;
+        }
+        if self.id == 0 {
+            // The painted tutorial has polygons but no bathymetry.
+            return self
+                .map
+                .areas
+                .iter()
+                .all(|a| a.kind == "ocean" || !a.near(p, 150.));
+        }
+        flyway::deep_water(p)
+    }
+    fn shark_approach(&self, p: V) -> V {
+        // Pick a clear approach once per encounter. Keep the shark off sandbars.
+        let mut best = V::zeros();
+        for i in 0..8 {
+            let angle = i as f32 * TAU / 8.;
+            let stride = v(angle.sin(), angle.cos()) * 6.;
+            for step in 1..=46 {
+                let offset = stride * step as f32;
+                if !self.deep_water(p + offset) {
+                    break;
+                }
+                if offset.norm_squared() > best.norm_squared() {
+                    best = offset;
+                }
+                if step == 46 {
+                    return best;
+                }
+            }
+        }
+        best
+    }
     pub fn shark(&self) -> Option<V> {
-        (self.wind > 0.7).then(|| self.pos() + v(0., (3. - self.wind).max(0.) * 120.))
+        (self.shark_timer > 0.7)
+            .then(|| self.pos() + self.shark_path * ((3. - self.shark_timer).max(0.) / 2.3))
     }
     // Project onto the nearest point of a real landing polygon, including
     // coast tiles whose TMX origin can be outside the playable map.
@@ -822,6 +1022,38 @@ impl Game {
             })
         }
     }
+    // Track real gains rather than the smoothed meter, which can still be
+    // falling during the first frames after a hard landing.
+    fn record_charge(&mut self, before: f32) {
+        if self.energy > before {
+            if self.time - self.last_gain > 2. * STEP {
+                self.charge_started = self.time;
+            }
+            self.last_gain = self.time;
+        } else if self.last_beat == self.time || self.hit == 3. {
+            // A new flap or impact takes visual priority over the afterglow.
+            self.last_gain = -1.;
+        }
+    }
+    pub fn charge_age(&self, t: f64) -> f32 {
+        (t - self.charge_started).max(0.) as f32
+    }
+    pub fn charge_spark(&self, t: f64) -> Option<(f32, f32)> {
+        // Alternating wings send a spark every beat, only for beats that
+        // started before the last real gain. A spark in transit finishes.
+        const BEAT: f64 = 0.61;
+        let age = (t - self.charge_started).max(0.);
+        let beat = (age / BEAT).floor();
+        let phase = (age - beat * BEAT) / 0.45;
+        let side = if beat % 2. == 0. { -1. } else { 1. };
+        (phase < 1. && self.charge_started + beat * BEAT <= self.last_gain)
+            .then_some((phase as f32, side))
+    }
+    pub fn charge_glow(&self, t: f64) -> f32 {
+        // A brief afterglow lets the fill catch up after the last gain.
+        let fade = ((t - self.last_gain - 0.08) / 0.38).clamp(0., 1.) as f32;
+        1. - fade * fade * (3. - 2. * fade)
+    }
     fn energy_warning(&mut self, dt: f32) {
         if self.warning.is_none() && self.energy >= LOW_ENERGY {
             return;
@@ -848,18 +1080,23 @@ impl Game {
             .play(if critical { Cue::Critical } else { Cue::Low });
     }
     pub fn tick(&mut self, input: V, held: bool) {
+        if self.mode == Mode::Story {
+            self.story.age += STEP as f32;
+            return;
+        }
         if self.mode != Mode::Fly || self.track.open {
             return;
         }
         self.last_snow = self.snow;
+        let before = self.energy;
         self.previous_meter = self.meter;
         self.meter += (self.energy.clamp(0., 1.) - self.meter) * (1. - (-STEP as f32 * 10.).exp());
         self.coin_flights.retain(|(_, t)| self.time - *t < 0.72);
         self.last_angle = self.angle;
         self.time += STEP;
         let dt = STEP as f32;
-        let r = self.route();
         for b in &mut self.birds {
+            b.last_facing = b.facing;
             b.last = b.p
         }
         for a in &mut self.particles {
@@ -887,16 +1124,22 @@ impl Game {
                 *t += dt
             }
             if *t >= INCUBATION {
+                let r = self.route();
                 self.grow(r.brood);
                 self.sticks = 0;
                 self.south = true;
                 self.track.next = flyway::END - 1;
                 self.hatch = None;
                 self.score += 100 * r.brood;
-                self.sound.play(Cue::Hatch);
                 self.burst(self.pos(), 0xffca53, 54);
-                self.message = ("New chicks! Fly south", 2.)
+                self.message = ("New chicks! Fly south", 2.);
+                if self.story.active && self.birds.len() >= crate::story::KEEP {
+                    self.milestone(crate::story::Stage::Home);
+                } else {
+                    self.sound.play(Cue::Hatch);
+                }
             }
+            self.record_charge(before);
             self.energy_warning(dt);
             return;
         }
@@ -906,6 +1149,9 @@ impl Game {
             input.try_normalize(0.1)
         };
         if dir.is_some() {
+            if self.resting && self.story.active {
+                self.story.lifted_at = Some(self.time);
+            }
             if self.resting && self.land_rate() == 0. {
                 self.launch = Some((self.pos(), self.time));
             }
@@ -914,6 +1160,9 @@ impl Game {
         }
         self.season(dt);
         self.raining = self.dangers(dt);
+        for b in &mut self.birds {
+            b.wet = wetness(b.wet, b.p, &self.hazards, dt);
+        }
         if let Some(target) = self.recovery {
             let delta = target - self.pos();
             if delta.norm() > 0.01 {
@@ -928,6 +1177,13 @@ impl Game {
                     self.recovery = None;
                     self.sound.play(Cue::Recovered);
                     self.message = ("Ready to fly", 1.5);
+                    if self.story.active
+                        && self.story.stage() == crate::story::Stage::Legacy
+                        && self.birds.len() == 1
+                    {
+                        self.grow(1);
+                        self.message = ("Your companion caught up", 2.);
+                    }
                 }
             }
         } else if self.tumble > 0. {
@@ -937,20 +1193,13 @@ impl Game {
         } else {
             self.fly(dir, self.raining, dt);
         }
-        let forward = v(self.angle.sin(), -self.angle.cos());
-        let side = v(-forward.y, forward.x);
-        let p = self.pos();
-        let lead_vel = self.birds[0].velocity;
-        for (i, b) in self.birds.iter_mut().enumerate().skip(1) {
-            let row = i.div_ceil(2) as f32;
-            let target = p - forward * (row * 45. + 30.)
-                + side * (if i % 2 == 0 { 1. } else { -1. }) * (row * 51. + 9.);
-            let a = (target - b.p) * 24. + (lead_vel - b.velocity) * 8.;
-            b.velocity += a * dt;
-            b.p += b.velocity * dt;
-            b.p.x = b.p.x.clamp(15., r.w - 15.);
-            b.p.y = b.p.y.clamp(15., r.h - 15.);
+        // The leader's tumble is a visual spin, not a steering command.
+        if self.tumble > 0. {
+            self.birds[0].turn(dt);
+        } else {
+            self.birds[0].facing = self.angle;
         }
+        self.update_flock(dt);
         if self.id != 0 {
             self.track
                 .record(self.birds[0].last, self.birds[0].p, self.south);
@@ -965,7 +1214,7 @@ impl Game {
             self.soaring = false;
             self.flap = 0.;
             self.tumble = 0.;
-            self.wind = 0.;
+            self.shark_timer = 0.;
             self.landed_at = self.time;
             self.birds[0].velocity = V::zeros();
             self.recovery = Some(shore);
@@ -985,6 +1234,10 @@ impl Game {
                 self.sound.play(Cue::Food);
             }
         }
+        if self.story.solo() {
+            self.update_escort(dt);
+        }
+        self.record_charge(before);
         self.energy_warning(dt);
     }
 }
@@ -992,6 +1245,74 @@ impl Game {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn turns_travel_down_a_compact_flock() {
+        let mut g = Game::new(3, 745, Sound::new());
+        g.hazards.clear();
+        g.map.items.clear();
+        g.birds.truncate(1);
+        g.birds[0] = Bird::at(v(3700., 6200.));
+        g.grow(19);
+        let width = |g: &Game| {
+            let xs = g.birds.iter().map(|b| b.p.x);
+            xs.clone().fold(f32::MIN, f32::max) - xs.fold(f32::MAX, f32::min)
+        };
+        let mut lag = 0_f32;
+        let mut max_link = 0_f32;
+        let mut min_gap = f32::MAX;
+        let mut max_speed = 0_f32;
+        for tick in 0..1320 {
+            let aim = match tick {
+                0..240 => v(0., -1.),
+                240..360 => v(1., 0.),
+                360..600 => v(-1., 0.),
+                _ => v(0., 1.),
+            };
+            g.energy = 1.;
+            g.tick(aim, false);
+            assert!(!g.resting);
+            if tick == 239 {
+                assert!(width(&g) < 570.);
+            }
+            if (240..360).contains(&tick) {
+                lag = lag.max(g.birds[1].facing - g.birds[19].facing);
+            }
+            for (i, b) in g.birds.iter().enumerate().skip(1) {
+                assert!((b.facing - b.last_facing).abs() <= 7.01 * STEP as f32);
+                max_link = max_link.max((b.p - g.birds[i.saturating_sub(2)].p).norm());
+                max_speed = max_speed.max(b.velocity.norm());
+                for c in &g.birds[..i] {
+                    min_gap = min_gap.min((b.p - c.p).norm());
+                }
+            }
+        }
+        assert!(lag > 0.12, "turn should reach the tip last");
+        assert!(max_link < 185. && min_gap > 43. && max_speed < 1000.);
+        assert!(width(&g) < 570.);
+        for (i, b) in g.birds.iter().enumerate().skip(1) {
+            let delta = b.p - g.birds[i.saturating_sub(2)].p;
+            assert!(
+                delta.y < 0. && (delta.x > 0.) == (i % 2 == 1),
+                "lost the V on the return leg"
+            );
+        }
+    }
+    #[test]
+    fn grounded_links_relax_and_do_not_pivot_with_the_leader() {
+        let mut g = Game::new(2, 745, Sound::new());
+        g.hazards.clear();
+        g.map.items.clear();
+        g.birds[1].p += v(-20., 20.);
+        let feet = g.birds[1].p;
+        g.angle = 2.;
+        for _ in 0..90 {
+            g.tick(V::zeros(), false);
+        }
+        assert_eq!(g.birds[1].p, feet);
+        assert_eq!(g.birds[1].velocity, V::zeros());
+        g.tick(v(1., 0.), false);
+        assert!(g.birds[1].velocity.norm() > 0.);
+    }
     #[test]
     fn warmth_leads_the_flock_until_hatching() {
         for id in 1..=3 {
@@ -1020,6 +1341,170 @@ mod tests {
             assert!(g.snow < first);
         }
     }
+    // Fly every route with normal inputs, including detours, rests and hatching.
+    fn pilot_leg(game: &mut Game) -> usize {
+        let r = game.route();
+        let mut returns = 0;
+        let mut via: Option<V> = None;
+        for frame in 0..(120 * 1800) {
+            match game.mode {
+                Mode::Won | Mode::Story => break,
+                Mode::Shop => {
+                    returns += 1;
+                    while game.coins >= 10 {
+                        game.select = if game.coins >= 40 {
+                            3
+                        } else if game.coins >= 25 {
+                            2
+                        } else {
+                            1
+                        };
+                        game.activate();
+                    }
+                    game.select = 0;
+                    game.activate();
+                    continue;
+                }
+                Mode::Fly => (),
+                m => panic!(
+                    "{} {m:?} after {frame} ticks, {returns} returns, year {}, {:?}, {:?}",
+                    r.name,
+                    game.year,
+                    game.pos(),
+                    game.objective()
+                ),
+            }
+            if game.tumble > 0. || game.hatch.is_some() || game.at_store && game.south {
+                game.tick(V::zeros(), true);
+                continue;
+            }
+            let (objective, target) = game.objective();
+            if via.is_none()
+                && !game.resting
+                && game.energy < 0.54
+                && (target - game.pos()).norm() > game.energy * 1700.
+                && game.land_rate() == 0.
+            {
+                via = game.stop(target).filter(|q| {
+                    (*q - game.pos()).norm() < 1350.
+                        && (*q - game.pos()).norm() > 70.
+                        && (*q - target).norm() > 150.
+                        && (*q - target).norm() < (game.pos() - target).norm() - 100.
+                });
+            }
+            if via.is_some_and(|q| (q - game.pos()).norm() < 45. || game.land_rate() > 0.) {
+                via = None;
+                if game.land_rate() > 0. {
+                    game.activate();
+                    continue;
+                }
+            }
+            let d = via.unwrap_or(target) - game.pos();
+            if d.norm() < 28. && !objective.starts_with("Gather") {
+                game.activate();
+            } else {
+                // Stop at islands en route when running low.
+                if game.energy < 0.64
+                    && !game.resting
+                    && game.land_rate() >= 0.12
+                    && !game.on("store")
+                {
+                    game.activate()
+                }
+                if game.resting && game.energy < 0.98 && game.land_rate() > 0. {
+                    game.tick(V::zeros(), false)
+                } else {
+                    // Brake before doubling back for a missed pickup.
+                    if game.birds[0].velocity.dot(&d) < 0. && game.birds[0].velocity.norm() > 220. {
+                        game.activate();
+                    } else {
+                        let mut aim = (d / 72.).cap_magnitude(1.);
+                        let v0 = game.birds[0].velocity;
+                        for h in &game.hazards {
+                            if h.kind == 0 {
+                                continue;
+                            }
+                            let q = h.pos - game.pos();
+                            let rel = v0 - v(h.speed, 0.);
+                            let t = q.dot(&rel) / (rel.norm_squared() + 1.);
+                            if !(0.0..1.25).contains(&t) {
+                                continue;
+                            }
+                            let near = q - rel * t;
+                            if near.norm() < h.radius() + 90. && q.norm() < d.norm() + 130. {
+                                let turn = v(-aim.y, aim.x);
+                                aim = aim * 0.22 - turn * turn.dot(&near).signum();
+                            }
+                        }
+                        game.tick(aim, false)
+                    }
+                }
+            }
+        }
+
+        returns
+    }
+
+    #[test]
+    fn story_round_trip_and_succession() {
+        use crate::story::Stage::*;
+        for seed in [745, 16, 6108] {
+            let mut game = Game::new(0, seed, Sound::new());
+            game.menu();
+            game.activate();
+            for stage in [First, Return, Gift, Lead, Home, Legacy, Ending] {
+                assert_eq!((game.mode, game.story.stage()), (Mode::Story, stage));
+                let count = game.story.pages().len();
+                for i in 0..count {
+                    assert_eq!(game.story.page, i);
+                    game.activate();
+                }
+                if stage == Gift || stage == Ending {
+                    continue;
+                }
+                assert_eq!(game.mode, Mode::Fly);
+                assert_eq!(game.south, matches!(stage, Return | Home));
+                let n = game.birds.len();
+                if matches!(stage, First | Return) {
+                    assert_eq!(n, 1);
+                }
+                if stage == Lead {
+                    assert_eq!(n, 7);
+                }
+                if stage == Legacy {
+                    assert_eq!(n, 2);
+                }
+                game.back();
+                game.select = 1;
+                game.activate();
+                assert!(game.story.active);
+                assert_eq!(game.birds.len(), n);
+                pilot_leg(&mut game);
+                println!(
+                    "{seed} {stage:?} {:.1} km, {} birds, {:?}",
+                    game.track.total,
+                    game.birds.len(),
+                    game.objective().0
+                );
+                assert_eq!(
+                    game.mode,
+                    Mode::Story,
+                    "{stage:?} {:?} {:?}",
+                    game.pos(),
+                    game.objective()
+                );
+                assert!(game.track.total > 250.);
+            }
+            assert_eq!(game.mode, Mode::Menu);
+            game.activate();
+            assert_eq!(game.story.stage(), First);
+            game.back();
+            game.select = 2;
+            game.activate();
+            assert!(!game.story.active && game.id == 0);
+        }
+    }
+
     #[test]
     fn migrations() {
         for seed in [745, 16, 6108] {
@@ -1033,106 +1518,7 @@ mod tests {
                     .iter()
                     .filter(|a| a.kind == "cliff")
                     .all(|a| a.contains(a.pos)));
-                let mut returns = 0;
-                let mut via: Option<V> = None;
-                for frame in 0..(120 * 1800) {
-                    match game.mode {
-                        Mode::Won => break,
-                        Mode::Shop => {
-                            returns += 1;
-                            while game.coins >= 10 {
-                                game.select = if game.coins >= 40 {
-                                    3
-                                } else if game.coins >= 25 {
-                                    2
-                                } else {
-                                    1
-                                };
-                                game.activate();
-                            }
-                            game.select = 0;
-                            game.activate();
-                            continue;
-                        }
-                        Mode::Fly => (),
-                        m => panic!(
-                            "{} {m:?} after {frame} ticks, {returns} returns, year {}, {:?}, {:?}",
-                            r.name,
-                            game.year,
-                            game.pos(),
-                            game.objective()
-                        ),
-                    }
-                    if game.tumble > 0. || game.hatch.is_some() || game.at_store && game.south {
-                        game.tick(V::zeros(), true);
-                        continue;
-                    }
-                    let (objective, target) = game.objective();
-                    if via.is_none()
-                        && !game.resting
-                        && game.energy < 0.54
-                        && (target - game.pos()).norm() > game.energy * 1700.
-                        && game.land_rate() == 0.
-                    {
-                        via = game.stop(target).filter(|q| {
-                            (*q - game.pos()).norm() < 1350.
-                                && (*q - game.pos()).norm() > 70.
-                                && (*q - target).norm() > 150.
-                                && (*q - target).norm() < (game.pos() - target).norm() - 100.
-                        });
-                    }
-                    if via.is_some_and(|q| (q - game.pos()).norm() < 45. || game.land_rate() > 0.) {
-                        via = None;
-                        if game.land_rate() > 0. {
-                            game.activate();
-                            continue;
-                        }
-                    }
-                    let d = via.unwrap_or(target) - game.pos();
-                    if d.norm() < 28. && !objective.starts_with("Gather") {
-                        game.activate();
-                    } else {
-                        // Stop at islands en route when running low.
-                        if game.energy < 0.64
-                            && !game.resting
-                            && game.land_rate() >= 0.12
-                            && !game.on("store")
-                        {
-                            game.activate()
-                        }
-                        if game.resting && game.energy < 0.98 && game.land_rate() > 0. {
-                            game.tick(V::zeros(), false)
-                        } else {
-                            // Brake before doubling back for a missed pickup.
-                            if game.birds[0].velocity.dot(&d) < 0.
-                                && game.birds[0].velocity.norm() > 220.
-                            {
-                                game.activate();
-                            } else {
-                                let mut aim = (d / 72.).cap_magnitude(1.);
-                                let v0 = game.birds[0].velocity;
-                                for h in &game.hazards {
-                                    if h.kind == 0 {
-                                        continue;
-                                    }
-                                    let q = h.pos - game.pos();
-                                    let rel = v0 - v(h.speed, 0.);
-                                    let t = q.dot(&rel) / (rel.norm_squared() + 1.);
-                                    if !(0.0..1.25).contains(&t) {
-                                        continue;
-                                    }
-                                    let near = q - rel * t;
-                                    if near.norm() < h.radius() + 90. && q.norm() < d.norm() + 130.
-                                    {
-                                        let turn = v(-aim.y, aim.x);
-                                        aim = aim * 0.22 - turn * turn.dot(&near).signum();
-                                    }
-                                }
-                                game.tick(aim, false)
-                            }
-                        }
-                    }
-                }
+                let returns = pilot_leg(&mut game);
                 println!(
                     "{} {:.1}s {} birds {} returns",
                     r.name,
@@ -1333,6 +1719,124 @@ mod tests {
         assert!(g.warning.is_none() && g.energy < LOW_ENERGY);
     }
     #[test]
+    fn charge_feedback_tracks_real_gains_and_finishes_at_full() {
+        let mut g = Game::new(0, 745, Sound::new());
+        g.map.items.clear();
+        g.hazards.clear();
+        g.birds[0].p = v(1070., 2400.);
+        g.energy = 0.56;
+        g.tick(V::zeros(), false);
+        assert_eq!(g.charge_glow(g.time), 0.);
+        assert!(g.charge_spark(g.time).is_none());
+
+        g.birds[0].p = g.lesson_area().pos;
+        g.tick(V::zeros(), false);
+        assert!(g.energy > 0.56 && g.meter < g.previous_meter);
+        assert_eq!(g.charge_glow(g.time), 1.);
+        assert_eq!(g.charge_spark(g.time), Some((0., -1.)));
+        for _ in 0..80 {
+            g.tick(V::zeros(), false);
+        }
+        assert_eq!(g.charge_spark(g.time).unwrap().1, 1.);
+        g.track.open = true;
+        let phase = g.charge_age(g.time);
+        g.tick(V::zeros(), false);
+        assert_eq!(phase, g.charge_age(g.time));
+        g.track.open = false;
+        for _ in 0..140 {
+            g.tick(V::zeros(), false);
+        }
+        assert_eq!(g.energy, 1.);
+        assert_eq!(g.charge_glow(g.time), 0.);
+        assert!(g.charge_spark(g.time).is_none());
+    }
+    #[test]
+    fn a_pickup_can_light_the_meter_without_a_rest_stop() {
+        let mut g = Game::new(1, 745, Sound::new());
+        g.map.items.clear();
+        g.hazards.clear();
+        g.birds[0].p = flyway::project(125., 24.);
+        assert_eq!(g.land_rate(), 0.);
+        g.map.items.push(Pickup {
+            art: "fish",
+            pos: g.pos(),
+            cooldown: 0.,
+        });
+        g.energy = 0.64;
+        g.tick(V::zeros(), false);
+        assert!(g.energy > 0.64 && g.charge_glow(g.time) > 0.);
+        g.tick(v(0., -1.), false);
+        assert_eq!(g.charge_glow(g.time), 0.);
+    }
+    #[test]
+    fn sharks_only_approach_and_strike_in_deep_water() {
+        for id in 0..=3 {
+            let mut g = Game::new(id, 745, Sound::new());
+            g.hazards.clear();
+            g.map.items.clear();
+            let ocean = if id == 0 {
+                v(1070., 2400.)
+            } else {
+                flyway::project(125., 24.)
+            };
+            assert!(g.deep_water(ocean), "route {id}");
+            let shore = g.nearest_shore(ocean);
+            let shallow = shore + (ocean - shore).normalize() * 48.;
+            g.birds[0].p = shallow;
+            assert_eq!(g.land_rate(), 0., "route {id}: {shallow:?}");
+            assert!(!g.deep_water(shallow));
+            g.birds[0].p = ocean;
+            g.resting = true;
+            for _ in 0..110 {
+                g.tick(V::zeros(), false);
+            }
+            let shark = g.shark().expect("offshore approach");
+            assert!(g.deep_water(shark));
+            g.birds[0].p = shallow;
+            let energy = g.energy;
+            let flock = g.birds.len();
+            for _ in 0..540 {
+                g.tick(V::zeros(), false);
+                assert!(g.shark().is_none());
+            }
+            assert_eq!((g.energy, g.birds.len(), g.hit), (energy, flock, 0.));
+            g.birds[0].p = ocean;
+            for _ in 0..370 {
+                g.tick(V::zeros(), false);
+            }
+            assert!(g.hit > 0. && g.energy < energy);
+        }
+    }
+
+    #[test]
+    fn a_storm_only_soaks_exposed_birds_and_they_dry_out() {
+        let mut g = Game::new(2, 16, Sound::new());
+        g.hazards = vec![Hazard {
+            pos: g.pos(),
+            kind: 0,
+            scale: 1.,
+            speed: 0.,
+        }];
+        for kind in 0..=2 {
+            g.hazards[0].kind = kind;
+            for _ in 0..60 {
+                g.tick(V::zeros(), false);
+            }
+            assert_eq!(g.birds[0].wet, 1.);
+            assert_eq!(wetness(0., g.pos() + v(400., 0.), &g.hazards, 0.1), 0.);
+            g.hazards[0].kind = 3;
+            for _ in 0..120 {
+                g.tick(V::zeros(), false);
+            }
+            assert!((0.5..0.8).contains(&g.birds[0].wet));
+            for _ in 0..300 {
+                g.tick(V::zeros(), false);
+            }
+            assert_eq!(g.birds[0].wet, 0.);
+        }
+    }
+
+    #[test]
     fn water_is_not_a_rest_stop() {
         let mut g = Game::new(0, 16, Sound::new());
         g.hazards.clear();
@@ -1401,6 +1905,7 @@ mod tests {
             }
             assert!(g.resting && g.tumble == 0.);
             assert!((g.angle - 3. * TAU).abs() < 0.001);
+            assert!(g.birds[1..].iter().all(|b| b.facing.abs() < TAU));
             assert!((after - [1., 0.8, 0.7, 1., 0.6][kind]).abs() < 0.001);
         }
     }

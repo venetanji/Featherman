@@ -35,6 +35,8 @@ def notices(packages):
             lines.append(", ".join(pkg["authors"]))
         files = sorted(p for p in source.iterdir() if p.is_file() and
                        p.name.lower().startswith(("license", "licence", "copyright", "copying", "notice")))
+        if name == "openh264-sys2":
+            files.append(source / "upstream" / "LICENSE")
         if not files and "Apache-2.0" in (pkg["license"] or ""):
             files = [next(Path(p["manifest_path"]).parent / "LICENSE.APACHE"
                           for p in packages if p["name"] == "wgpu")]

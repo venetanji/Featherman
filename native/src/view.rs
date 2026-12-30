@@ -1,6 +1,6 @@
 use crate::{
     game::*,
-    gpu::{Draw, WHITE},
+    gpu::{Draw, Shadow, WHITE},
     scene, ui, v, V,
 };
 
@@ -16,7 +16,7 @@ fn noise(i: usize) -> f32 {
     ((i as f32 * 73.17).sin() * 4375.545).rem_euclid(1.)
 }
 fn marker(lead: V, target: V, size: V) -> V {
-    let margin = v(48., 135.);
+    let margin = v(48., 135. * ui::hud_scale(size));
     let start = lead
         .zip_map(&margin, f32::max)
         .zip_map(&(size - margin), f32::min);
@@ -31,7 +31,7 @@ fn marker(lead: V, target: V, size: V) -> V {
     }
     start + delta * t
 }
-fn weather(d: &mut Draw, h: &Hazard, center: V, time: f32, zoom: f32, player: V) {
+fn weather(d: &mut Draw, h: &Hazard, center: V, time: f32, zoom: f32, player: V, foreground: bool) {
     let radius = h.radius() * zoom;
     let half = d.size * 0.5;
     if ((center - half).abs() - half).max() > radius * 3.2 {
@@ -41,8 +41,11 @@ fn weather(d: &mut Draw, h: &Hazard, center: V, time: f32, zoom: f32, player: V)
     let inside = (player - h.pos).norm() < h.radius();
     let storm = h.kind == 1;
     let flash = crate::light::flash(h, time);
-    d.squall(center, radius, h.kind, t, flash);
+    d.squall(center, radius, h.kind, t, flash, foreground);
     if h.kind == 2 {
+        if !foreground {
+            return;
+        }
         // Arc bands sweep clockwise, moving debris back toward the eye.
         for i in 0..60 {
             let r = (noise(i + 17) - time * 0.18).rem_euclid(1.);
@@ -60,7 +63,7 @@ fn weather(d: &mut Draw, h: &Hazard, center: V, time: f32, zoom: f32, player: V)
     }
     let gap = d.light.sunbreak(h, time);
     let sun = d.light.direction[0];
-    if gap > 0.001 {
+    if !foreground && gap > 0.001 {
         d.rainbow(
             center + v(-sun * 0.69, 0.56) * radius,
             1.32 * radius,
@@ -79,6 +82,9 @@ fn weather(d: &mut Draw, h: &Hazard, center: V, time: f32, zoom: f32, player: V)
         (18, 2., 130., -40.)
     };
     for i in 0..count {
+        if (i % 3 == 0) != foreground {
+            continue;
+        }
         let x = (noise(i + 84) * 2. - 1.) * 0.79;
         let phase = (t / life + noise(i)).fract();
         let u = (phase / 0.91).min(1.);
@@ -102,12 +108,21 @@ fn weather(d: &mut Draw, h: &Hazard, center: V, time: f32, zoom: f32, player: V)
                 q,
                 v(height * 0.38, height),
                 if storm { -wind * 0.25 } else { -0.047 },
-                if storm { 0.72 } else { 0.97 },
+                if foreground {
+                    0.52
+                } else if storm {
+                    0.72
+                } else {
+                    0.97
+                },
                 tint,
             );
         } else {
             wake(d, end, unit * 24., (phase - 0.91) / 0.09);
         }
+    }
+    if foreground {
+        return;
     }
     let name = if storm { "storm" } else { "rain" };
     let frame = match (storm, inside) {
@@ -176,6 +191,96 @@ fn wake(d: &mut Draw, p: V, w: f32, age: f32) {
         1. - age,
     );
 }
+fn damp(color: u32, wet: f32) -> u32 {
+    let [_, r, g, b] = color.to_be_bytes();
+    u32::from_be_bytes([
+        0,
+        (r as f32 * (1. - 0.23 * wet)) as u8,
+        (g as f32 * (1. - 0.105 * wet)) as u8,
+        b,
+    ])
+}
+// Beads shake loose from the wing edges, then fall away under gravity.
+fn droplets(d: &mut Draw, p: V, heading: f32, w: f32, t: f32, wet: f32) {
+    if wet <= 0. {
+        return;
+    }
+    let side = v(heading.cos(), heading.sin());
+    for i in 0..7 {
+        let f = (t * 1.85 + noise(i + 68)).fract();
+        let dx = (if i % 2 == 0 { -1. } else { 1. }) * (0.09 + noise(i + 18) * 0.19);
+        let q = p + (side * dx * (1. + f) + v(0., 0.09 + 0.59 * f * f)) * w;
+        let alpha = wet * (1. - f);
+        d.line(q, q + v(0., w * 0.052 * f), w * 0.034, 0x4289b8, alpha);
+        d.dot(q, w * 0.014, 0xe1ffff, alpha);
+    }
+}
+fn trail(d: &mut Draw, p: V, dir: V, w: f32, time: f32, opacity: f32) {
+    for j in 0..12 {
+        let u = (j as f32 / 12. + time * 0.91).fract();
+        let q = p - dir * w * (0.25 + u * 0.75)
+            + v(-dir.y, dir.x) * ((j as f32 * 5.2 + time).sin() * w * u * 0.29);
+        d.dot(q, 4.5 * (1. - u), GOLD, opacity * (1. - u));
+    }
+}
+fn standing_shadow(d: &mut Draw, feet: V, height: f32, opacity: f32) {
+    // A tight pool under the feet stays put as the sun swings around.
+    d.soft_shadow(
+        feet,
+        v(0.20, 0.060) * height,
+        V::zeros(),
+        Shadow::Contact,
+        opacity,
+    );
+    d.soft_shadow(
+        feet,
+        v(0.21, 0.096) * height,
+        d.light.shadow() * height * 0.85,
+        Shadow::Tapered,
+        0.65 * opacity,
+    );
+}
+fn recovery_plus(d: &mut Draw, q: V, arm: f32, alpha: f32) {
+    for (width, color) in [(1.35, 0x0a5949), (0.88, 0x58f8ac), (0.48, 0xecffdb)] {
+        for axis in [v(arm, 0.), v(0., arm)] {
+            d.line(q - axis, q + axis, arm * width, color, alpha);
+        }
+    }
+}
+
+// Cocos particle_wetlandeffect.plist used ten rising, mint-to-white
+// stars at 118 map pixels per second. Stagger each site's particle clock.
+fn recovery_stars(d: &mut Draw, p: V, r: f32, t: f32, strength: f32) {
+    for i in 0..10 {
+        let age = (t * 0.83 + i as f32 * 0.1).fract();
+        let fade = (age * std::f32::consts::PI).sin() * strength;
+        let side = if i % 2 == 0 { 1. } else { -1. };
+        let x = side * (0.38 + 0.55 * noise(i + 12)) + 0.11 * (age * 5. + i as f32).sin();
+        let q = p + v(x, 0.16 - age * 1.65) * r;
+        let size = (0.36 + noise(i + 63) * 0.24) * r;
+        if i == 1 || i == 6 {
+            recovery_plus(d, q, 0.12 * size, fade);
+        } else {
+            d.tinted(
+                "star",
+                q,
+                v(1., 1.42) * size,
+                age * 0.5 - 0.25,
+                fade,
+                0xbaffd3,
+            );
+            d.tinted(
+                "star",
+                q,
+                v(0.6, 0.85) * size,
+                age * 0.5 - 0.25,
+                fade * age,
+                WHITE,
+            );
+        }
+    }
+}
+
 fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
     let s = d.size;
     let c = s * 0.5;
@@ -208,18 +313,59 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
         }
         d.terrain_tile(&tile.art, screen(tile.pos), zoom, tile.pos);
     }
+    // Show the best stopovers from a distance. The light marks the site,
+    // not a circular collision boundary. Broad seasonal regions use the
+    // same local cue as unmarked land directly under a tired bird.
+    let need = ((0.85 - g.energy) / 0.60).clamp(0., 1.);
+    let charging = if g.resting && g.land_rate() > 0. {
+        g.charge_glow(t)
+    } else {
+        0.
+    };
+    let stops = g.map.areas.iter().filter_map(|area| {
+        let p = screen(area.pos);
+        if ((p - c).abs() - c).max() > 310. * zoom
+            || area.recovery_rate() < 0.2
+            || matches!(area.kind.as_str(), "wintering" | "breeding")
+            || !area.contains(area.pos)
+        {
+            return None;
+        }
+        let radius = match area.kind.as_str() {
+            "store" => {
+                if g.id == 0 {
+                    153.
+                } else {
+                    98.
+                }
+            }
+            "wetland" => 99.,
+            "city" => 68.,
+            "cliff" if g.id == 0 => 59.,
+            _ => 82.,
+        };
+        let origin = if area.kind == "store" {
+            p + v(0., 0.29 * radius) * zoom
+        } else {
+            p
+        };
+        let phase = time + (area.pos.x * 0.016 + area.pos.y * 0.009).rem_euclid(9.);
+        let strength = (0.47 + area.recovery_rate() * 0.78 + need * 0.33).min(1.);
+        Some((origin, radius * zoom, phase, strength))
+    });
+    for (p, r, phase, strength) in stops.clone() {
+        d.rest_light(p, r, phase, strength);
+    }
     let store = screen(g.map.store);
     let store_scale = if g.id == 0 { zoom } else { zoom * 0.57 };
-    for j in 0..4 {
-        let q = store + (v(0., 20.) + shadow * (30. + j as f32 * 8.)) * store_scale;
-        d.line(
-            q - v(96. * store_scale, 0.),
-            q + v(96. * store_scale, 0.),
-            90. * store_scale,
-            0x582d3b,
-            0.105,
-        );
-    }
+    // Match the foundation and roof in store::draw.
+    d.soft_shadow(
+        store + v(0., 51.) * store_scale,
+        v(134., 38.) * store_scale,
+        shadow * 132. * store_scale,
+        Shadow::Building,
+        1.,
+    );
     g.terrain.draw(d, cam, zoom, time);
     crate::store::draw(d, store, store_scale);
     d.weather(cam, zoom, time, [0.; 2], true);
@@ -249,15 +395,35 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
             d.dot(q, 1. + speed * 2., 0xfff5af, glint * 0.83);
         }
     }
-    for a in &g.map.areas {
-        if a.kind != "wetland" {
-            continue;
-        }
-        for i in 0..16 {
-            let phase = (time * 0.38 + noise(i)).fract();
-            let p = screen(a.pos) + v(noise(i + 78) * 156. - 78., 10. - phase * 107.);
-            d.dot(p, 3. + 5. * phase, MINT, 0.8 * (1. - phase));
-        }
+    for (p, r, phase, strength) in stops {
+        recovery_stars(d, p, r, phase, strength);
+        // Keep the marker off the food and coins at the centre of each site.
+        let beat = (phase * 3.6).sin();
+        let q = p + v(0.85, -0.68 + 0.065 * beat) * r;
+        let arm = (8. + 3. * need + beat) * zoom;
+        let alpha =
+            (0.55 + strength * 0.45) * (1. - charging * (1. - ((p - lead).norm() / r).min(1.)));
+        d.dot(q, arm * 2.5, 0x70ffbd, 0.19 * alpha);
+        recovery_plus(d, q, arm, alpha);
+    }
+    let approach = if !g.resting && g.land_rate() > 0. {
+        ((0.60 - g.energy) * 3.5).clamp(0., 1.) * 0.68
+    } else {
+        0.
+    };
+    let glow = charging.max(approach);
+    if glow > 0. {
+        let height = if g.resting && g.story.leader() {
+            38.
+        } else if g.resting && !g.story.solo() {
+            33.
+        } else {
+            22.
+        };
+        let feet = lead + v(0., height) * zoom;
+        let radius = (57. + charging * 14.) * zoom;
+        d.rest_light(feet, radius, time * 1.35, glow);
+        recovery_stars(d, feet, radius, time * 1.35, glow);
     }
     for it in &g.map.items {
         if it.cooldown > 0. {
@@ -285,14 +451,12 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
         } else {
             30. + 1.6 * (phase * 5.).sin()
         };
-        let shadow = base + v(0., 18.) + light.shadow() * 12.;
-        let half = v(radius * 0.36, 0.);
-        d.line(
-            shadow - half,
-            shadow + half,
-            11. - bob * 1.8,
-            INK,
-            0.29 - 0.06 * bob,
+        d.soft_shadow(
+            base + v(0., 18.) + shadow * (22. + 6. * bob),
+            v(radius * 0.66, 7. + bob),
+            V::zeros(),
+            Shadow::Contact,
+            0.69 - 0.14 * bob,
         );
         d.pickup(it.art, p, radius, phase);
         let glint = (phase * 1.15).fract();
@@ -308,7 +472,7 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
         let p = screen(h.pos + v(h.speed * (alpha - 1.) * STEP as f32, 0.));
         let k = h.kind;
         if k <= 2 {
-            weather(d, h, p, time, zoom, player);
+            weather(d, h, p, time, zoom, player, false);
             continue;
         }
         let name = if k == 3 { "airplane" } else { "spaceship" };
@@ -345,6 +509,51 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
     for a in &g.particles {
         let p = screen(a.pos + a.velocity * (alpha - 1.) * STEP as f32);
         d.dot(p, 4. * a.life + 1.4, a.tint, a.life.min(1.))
+    }
+    // The guide points down the next leg. His own golden trail makes a
+    // moving silhouette distinct from the young player's white bird.
+    if g.story.solo() && g.guide {
+        let guide = g.story.escort(alpha);
+        let q = lead + guide.offset(time) * zoom;
+        let grounded = guide.grounded();
+        let air = 1. - grounded;
+        if air > 0. {
+            let dir = v(guide.angle.sin(), -guide.angle.cos());
+            let frame = pose(t + 0.2);
+            d.bird_shadow(
+                q + (v(0., 20.) + shadow * 48.) * zoom,
+                92. * zoom,
+                guide.angle,
+                frame,
+                0.43 * air,
+            );
+            // A fine ink edge keeps the gold bird legible over sand and roofs.
+            for offset in [v(-1., 0.), v(1., 0.), v(0., -1.), v(0., 1.)] {
+                d.bird(
+                    q + offset * 1.7 * zoom,
+                    97. * zoom,
+                    guide.angle,
+                    frame,
+                    INK,
+                    0.62 * air,
+                );
+            }
+            d.bird(
+                q,
+                97. * zoom,
+                guide.angle,
+                frame,
+                damp(0xffe1a0, g.story.guide_wet),
+                air,
+            );
+            trail(d, q, dir, 97. * zoom, time, air);
+        }
+        droplets(d, q, guide.angle, 97. * zoom, time, g.story.guide_wet);
+        if grounded > 0. {
+            let feet = q + v(0., crate::story::Escort::FEET) * zoom;
+            standing_shadow(d, feet, zoom * 0.77 * 135., grounded);
+            crate::storybook::guide(d, feet, zoom * 0.77, time, grounded);
+        }
     }
     let warning = g.warning.filter(|_| g.mode == Mode::Fly);
     if let Some(w) = warning {
@@ -437,20 +646,72 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
             wake(d, screen(origin), 145. * zoom, age * 2.);
         }
     }
-    for (i, b) in g.birds.iter().enumerate().rev() {
+    let age = (t - g.landed_at).max(0.) as f32;
+    let rise = if g.landed_at < 0. {
+        1.
+    } else {
+        (age / 0.42).min(1.)
+    };
+    let guide_scale = zoom * (0.38 + rise * 0.38);
+    let lift = if g.tumble > 0. {
+        (g.tumble * 5.24).sin() * 48.
+    } else {
+        0.
+    };
+    let since = (t - g.last_beat).max(0.);
+    let flock = g.birds.iter().enumerate().map(|(i, b)| {
         let p = screen(b.last.lerp(&b.p, alpha));
-        let w = if i == 0 { 124. } else { 77. } * zoom;
-        let since = (t - g.last_beat).max(0.);
-        let frame = if g.soaring {
+        let w = if i == 0 && !g.story.solo() { 124. } else { 77. } * zoom;
+        (i, b, p, w, if i == 0 { heading } else { b.heading(alpha) })
+    });
+    let wing_frame = |i: usize| {
+        if g.soaring {
             let f = pose(g.last_beat + 0.117 * i as f64);
             (f as f64 + (120 - f) as f64 * (since / 0.26).min(1.)).floor() as usize % 120
         } else {
             pose(t + 0.117 * i as f64)
-        };
+        }
+    };
+    // Draw every shadow before the flock so neighbours never shade each other.
+    for (i, b, p, w, heading) in flock.clone() {
+        if !g.resting {
+            d.bird_shadow(
+                p + (v(0., 22.) + shadow * 47.) * zoom + shadow * if i == 0 { lift } else { 0. },
+                w * 0.92,
+                heading,
+                wing_frame(i),
+                0.48 - 0.16 * light.ambient[3],
+            );
+        } else if g.floating(b.p) {
+            d.soft_shadow(
+                p + v(0.03, 0.26) * w,
+                v(0.26, 0.105) * w,
+                V::zeros(),
+                Shadow::Contact,
+                0.78,
+            );
+        } else if i == 0 && g.story.leader() {
+            standing_shadow(d, p + v(0., 38.) * zoom, 135. * guide_scale, 1.);
+        } else {
+            // The toes in the original 128px landing track sit at (66,111).
+            standing_shadow(d, p + v(2., 47.) * (w * 0.73 / 128.), w * 0.60, 1.);
+        }
+    }
+    for (i, b, p, w, heading) in flock.clone().rev() {
+        let leader = i == 0 && g.story.leader();
+        let plumage = damp(WHITE, b.wet);
+        if leader && !g.resting {
+            trail(d, p, v(heading.sin(), -heading.cos()), w, time, 1.);
+            if let Some(start) = g.story.lifted_at {
+                let phase = ((t - start) as f32 / 0.54).max(0.);
+                if phase < 1. {
+                    crate::storybook::sparks(d, p, zoom, phase);
+                }
+            }
+        }
         if g.floating(b.p) {
             // Both the approach and the exit drawings have legs. Stay in
             // the original seated track and move the body into the water.
-            let age = (t - g.landed_at).max(0.) as f32;
             let phase = age * 4.8 + i as f32 * 1.7;
             let dip = -(age * 19.).cos() * (-age * 7.).exp() * 0.16;
             let bob = dip + phase.sin() * 0.026;
@@ -467,19 +728,13 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
                     }
                 }
             }
-            d.line(
-                surface - v(w * 0.13, 0.),
-                surface + v(w * 0.13, 0.),
-                w * 0.2,
-                INK,
-                0.31,
-            );
             if age < 0.65 {
                 wake(d, surface, w * 1.45, age / 0.65);
             }
             for mut part in scene::sample("bird", 311. + (age * 60.) % 102., p, w * 0.79 / 128., 0.)
             {
                 if part.name == "bird" {
+                    part.color = damp(part.color, b.wet);
                     part.p.y += bob * w;
                     part.angle = phase.cos() * 0.047;
                 }
@@ -492,34 +747,39 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
                 0xaaf6ff,
                 0.88,
             );
+        } else if g.resting && leader {
+            crate::storybook::guide(d, p + v(0., 38.) * zoom, guide_scale, time, 1.);
+            if rise < 1. {
+                crate::storybook::sparks(d, p, zoom, rise);
+            }
         } else if g.resting {
             let rest = 424. + (((t - g.landed_at).max(0.) * 60.) as f32 + i as f32 * 13.) % 100.;
-            for part in scene::sample("bird", rest, p, w * 0.73 / 128., 0.) {
+            for mut part in scene::sample("bird", rest, p, w * 0.73 / 128., 0.) {
+                part.color = damp(part.color, b.wet);
                 part.paint(d);
             }
         } else {
-            let lift = if g.tumble > 0. {
-                (g.tumble * 5.24).sin() * 48.
-            } else {
-                0.
-            };
-            d.bird(
-                p + v(0., 22.) + shadow * (47. + lift),
-                w * 0.92,
-                heading,
-                frame,
-                INK,
-                0.31 - 0.13 * light.ambient[3],
-            );
+            let lift = if i == 0 { lift } else { 0. };
             let p = p - v(0., lift);
             let w = w * (1. + lift / 170.);
+            if b.wet > 0. && !g.classic {
+                d.bird(
+                    p + v(0., 2.5) * zoom,
+                    w * 1.04,
+                    heading,
+                    wing_frame(i),
+                    INK,
+                    0.74 * b.wet,
+                );
+            }
             if g.classic {
                 let tick = if g.soaring {
                     11.
                 } else {
                     (since as f32 * 60.).min(11.)
                 };
-                for part in scene::sample("bird", tick, p, w / 128., heading) {
+                for mut part in scene::sample("bird", tick, p, w / 128., heading) {
+                    part.color = damp(part.color, b.wet);
                     part.paint(d);
                 }
                 continue;
@@ -528,11 +788,28 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
                 p,
                 w,
                 heading,
-                frame,
-                if g.hit > 2.55 { ROSE } else { WHITE },
+                wing_frame(i),
+                if g.hit > 2.55 { ROSE } else { plumage },
                 1.,
             );
         }
+    }
+    for (i, b, p, w, heading) in flock {
+        if b.wet > 0. {
+            droplets(
+                d,
+                p,
+                if g.resting { 0. } else { heading },
+                w,
+                time + noise(i),
+                b.wet,
+            );
+        }
+    }
+    // Keep the front layer above every bird but under critical HUD alerts.
+    for h in g.hazards.iter().filter(|h| h.kind <= 2) {
+        let p = screen(h.pos + v(h.speed * (alpha - 1.) * STEP as f32, 0.));
+        weather(d, h, p, time, zoom, player, true);
     }
     if let Some(w) = warning {
         // A small warning beside the lead bird follows the same two attacks
@@ -592,6 +869,10 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
     );
 }
 pub fn render(d: &mut Draw, g: &Game, menu_time: f64, title_time: f32, alpha: f32) {
+    if g.mode == Mode::Story {
+        crate::storybook::paint(d, g);
+        return;
+    }
     if matches!(
         g.mode,
         Mode::Menu | Mode::Settings | Mode::Info | Mode::Arcade

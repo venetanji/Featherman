@@ -1,7 +1,10 @@
 // Mapzen Terrarium elevations in metres, 0.01 degree spacing. See README
 // for attribution. The playable mesh samples every second post. The chart
 // samples that same surface at a lower density.
-use crate::{gpu::Draw, v, V};
+use crate::{
+    gpu::{Draw, Shadow},
+    v, V,
+};
 use std::sync::OnceLock;
 const DEM: &[u8; 1601 * 1751 * 2] = include_bytes!("../flyway.bin");
 pub const WIDTH: f32 = 8000.;
@@ -53,6 +56,7 @@ struct Post {
     distance: f32,
     nearest: usize,
     horizon: [f32; 5],
+    exposure: f32,
 }
 fn point(i: usize) -> V {
     v((i % COLS) as f32 * DX, (i / COLS) as f32 * DY)
@@ -69,6 +73,7 @@ fn grid() -> &'static [Post] {
                     distance: f32::INFINITY,
                     nearest: i,
                     horizon: [0.; 5],
+                    exposure: 1.,
                 }
             })
             .collect();
@@ -129,6 +134,29 @@ fn grid() -> &'static [Post] {
                 continue;
             }
             let z = posts[i].height.clamp(0., 2154.) * 0.065;
+            // Occlusion by nearby hills remains visible even with overhead sun.
+            // Sample both banks of a valley without wrapping across map edges.
+            let mut cover = 0.;
+            for dy in -1_isize..=1 {
+                for dx in -1_isize..=1 {
+                    if (dx, dy) == (0, 0) {
+                        continue;
+                    }
+                    let mut slope = 0_f32;
+                    let run = (dx as f32 * DX).hypot(dy as f32 * DY);
+                    for step in [1, 3, 7] {
+                        let x = (i % COLS).wrapping_add_signed(dx * step);
+                        let y = (i / COLS).wrapping_add_signed(dy * step);
+                        if x >= COLS || y >= ROWS {
+                            break;
+                        }
+                        let rise = posts[y * COLS + x].height.clamp(0., 2154.) * 0.065 - z;
+                        slope = slope.max(rise / (step as f32 * run));
+                    }
+                    cover += slope / (0.52 + slope);
+                }
+            }
+            posts[i].exposure = 1. - 0.85 * cover / 8.;
             for (bearing, dx) in (-2_i32..=2).enumerate() {
                 let spacing = (DY * DY + (dx as f32 * DX).powi(2)).sqrt();
                 let mut horizon = 0_f32;
@@ -152,6 +180,17 @@ fn at(p: V) -> usize {
         + (p.x / DX).round().clamp(0., (COLS - 1) as f32) as usize
 }
 pub fn land(p: V) -> bool {
+    shore_distance(p) <= 0.
+}
+pub fn deep_water(p: V) -> bool {
+    // Coast smoothing flattens underwater posts. Read the original signed
+    // elevation in metres as well as the playable shoreline distance.
+    let x = (p.x / (DX * 0.5)).round().clamp(0., 1600.) as usize;
+    let y = (p.y / (DY * 0.5)).round().clamp(0., 1750.) as usize;
+    let j = 2 * (y * 1601 + x);
+    i16::from_le_bytes([DEM[j], DEM[j + 1]]) <= -20 && shore_distance(p) >= 150.
+}
+fn shore_distance(p: V) -> f32 {
     // Interpolate across the same diagonal as the two GPU triangles.
     let q = v(p.x / DX, p.y / DY).zip_map(&v(COLS as f32 - 1.001, ROWS as f32 - 1.001), |a, b| {
         a.clamp(0., b)
@@ -159,12 +198,11 @@ pub fn land(p: V) -> bool {
     let i = q.y as usize * COLS + q.x as usize;
     let f = q.map(f32::fract);
     let d = |j: usize| grid()[j].distance;
-    let plane = if f.x + f.y < 1. {
+    if f.x + f.y < 1. {
         d(i) * (1. - f.x - f.y) + d(i + 1) * f.x + d(i + COLS) * f.y
     } else {
         d(i + 1 + COLS) * (f.x + f.y - 1.) + d(i + 1) * (1. - f.y) + d(i + COLS) * (1. - f.x)
-    };
-    plane <= 0.
+    }
 }
 pub fn nearest(p: V) -> V {
     let a = grid()[at(p)];
@@ -209,7 +247,7 @@ pub fn surface(d: &mut Draw, cam: V, zoom: f32, chart: bool) {
     let sunlight = |p: &Post| {
         let horizon = p.horizon[a] * (1. - blend) + p.horizon[a + 1] * blend;
         let f = (0.5 + (altitude - horizon) * 1.65).clamp(0., 1.);
-        f * f * (3. - 2. * f)
+        p.exposure * (0.16 + 0.84 * f * f * (3. - 2. * f))
     };
     for y in (y0..y1).step_by(stride) {
         for x in (x0..x1).step_by(stride) {
@@ -250,7 +288,7 @@ pub fn rocks(d: &mut Draw, cam: V, zoom: f32, time: f32, solid: bool) {
                 let r = 7. + 7. * rng.unit();
                 rock(&mut shape, p, r, &mut rng);
                 rock(&mut shape, p + v(0.9, 0.22) * r, r * 0.52, &mut rng);
-                shape.casters.push((p, v(r, r * 0.7), r));
+                shape.casters.push((p, v(r, r * 0.7), r, Shadow::Tapered));
                 out.push((p, r, shape));
             }
         }
@@ -300,8 +338,29 @@ impl Track {
 // live flight. Players can inspect the return leg without burning energy.
 pub fn chart(d: &mut Draw, g: &crate::game::Game) {
     let s = d.size;
-    let ratio = ((s.x - 444.) / WIDTH).min((s.y - 116.) / HEIGHT);
-    let center = v((s.x - 348.) * 0.5, s.y * 0.5);
+    use crate::{
+        controls::{self, CREAM, GOLD},
+        gpu::Face,
+    };
+    let stacked = s.y > s.x * 1.15;
+    let space = if stacked {
+        s - v(84., 446.)
+    } else {
+        s - v(456., 116.)
+    };
+    let ratio = (space.x / WIDTH).min(space.y / HEIGHT);
+    let width = WIDTH * ratio;
+    let height = HEIGHT * ratio;
+    let center = if stacked {
+        v(s.x * 0.5, (s.y - 380.) * 0.5)
+    } else {
+        v((s.x - 386.) * 0.5, s.y * 0.5)
+    };
+    let panel = if stacked {
+        center + v(0., height * 0.5 + 210.)
+    } else {
+        center + v(width * 0.5 + 224., 0.)
+    };
     let cam = v(WIDTH, HEIGHT) * 0.5 + (s * 0.5 - center) / ratio;
     let screen = |p: V| center + (p - v(WIDTH, HEIGHT) * 0.5) * ratio;
     d.light = crate::light::Light::sky(19., g.map.store);
@@ -338,17 +397,22 @@ pub fn chart(d: &mut Draw, g: &crate::game::Game) {
             } else {
                 1.
             };
-            let q = p + v(side * 78., if i == END { -9. } else { 0. });
-            d.panel(q, v(131., 22.), 8., 0x112d38, 0.89);
-            d.label(name, q, 16., 0xfff3cc);
+            let k = (width / 520.).clamp(1., 1.55);
+            let q = p + v(side * 79., if i == END { -9. } else { 0. }) * k;
+            d.panel(q, v(131., 25.) * k, 9. * k, 0x112d38, 0.91);
+            d.text(Face::Vanilla, name, q, v(121., 18.) * k, CREAM);
         }
     }
     let player = screen(g.pos());
     d.dot(player, 12., 0xfffae8, 1.);
     d.dot(player, 8., 0x037981, 1.);
-    let x = s.x - 188.;
-    let y = s.y * 0.5;
-    d.panel(v(x, y), v(302., 514.), 23., 0x0b2431, 0.96);
+    let mint = 0xa4dcca;
+    let size = if stacked {
+        v(958., 312.)
+    } else {
+        v(350., 588.)
+    };
+    controls::plaque(d, panel, size, 32., mint);
     let coord = coordinates(g.pos());
     let loc = format!("{:.2} N    {:.2} E", coord.y, coord.x);
     let next = g.objective();
@@ -358,27 +422,58 @@ pub fn chart(d: &mut Draw, g: &crate::game::Game) {
         "{}   /   Year {}   /   {}",
         g.season_name(),
         g.year,
-        g.route().name
+        if g.story.active {
+            g.story.stage().chapter().1
+        } else {
+            g.route().name
+        }
     );
-    for (dy, label, size, color) in [
-        (-201., "East Asian Flyway", 27., 0xffefbf),
-        (-166., "Black-faced Spoonbill", 19., 0x8fdfdd),
-        (-112., season.as_str(), 19., 0xffffff),
-        (-77., loc.as_str(), 18., 0x9edaca),
-        (-14., next.0, 22., 0xffce75),
-        (19., leg.as_str(), 19., 0xffffff),
-        (57., total.as_str(), 20., 0x88fcff),
-        (118., "Gold   /   Planned route", 17., 0xffce75),
-        (145., "Cyan   /   Your track", 17., 0x88fcff),
-        (211., "Tab to resume", 20., 0xffefbf),
+    let left = if stacked {
+        panel - v(227., 0.)
+    } else {
+        panel - v(0., 143.)
+    };
+    let right = if stacked {
+        panel + v(227., 0.)
+    } else {
+        panel + v(0., 96.)
+    };
+    let k = if stacked { 1.3 } else { 1. };
+    for (p, dy, label, size, color) in [
+        (left, -87., "East Asian Flyway", 30., CREAM),
+        (left, -51., "Black-faced Spoonbill", 21., mint),
+        (left, 2., season.as_str(), 21., CREAM),
+        (left, 34., loc.as_str(), 19., mint),
+        (right, -87., next.0, 26., GOLD),
+        (right, -49., leg.as_str(), 23., CREAM),
+        (right, -17., total.as_str(), 21., 0x88fcff),
     ] {
-        d.label(label, v(x, y + dy), size, color);
+        d.text(
+            Face::Vanilla,
+            label,
+            p + v(0., dy * k),
+            v(308., size) * k,
+            color,
+        );
+    }
+    for (side, label, color) in [(-1., "Route", GOLD), (1., "Track", 0x88fcff)] {
+        let p = left + v(side * 67., 82.) * k;
+        d.line(p - v(48., 0.) * k, p - v(23., 0.) * k, 4. * k, color, 1.);
+        d.label(label, p + v(21., 0.) * k, 21. * k, CREAM);
+    }
+    let axis = if stacked { v(0., 111.) } else { v(123., 0.) };
+    let mid = if stacked { panel } else { panel - v(0., 26.) };
+    d.line(mid - axis, mid + axis, 2., mint, 0.55);
+    let resume = right + v(0., if stacked { 55. } else { 83. }) * k;
+    controls::button(d, resume, v(203., 64.) * k, "Resume", true);
+    if !stacked {
+        d.label("Tab or tap anywhere", resume + v(0., 61.), 19., mint);
     }
     d.label(
         "Terrain   /   Mapzen   USGS   NOAA",
-        v(center.x, s.y - 30.),
-        16.,
-        0xadd0c8,
+        center + v(0., height * 0.5 + 25.),
+        if stacked { 21. } else { 16. },
+        mint,
     );
 }
 

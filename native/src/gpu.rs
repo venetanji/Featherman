@@ -1,6 +1,6 @@
 // Native surface and instanced drawing adapted from Tetrilaunch native-bay 94b1fc1.
 // A texture array replaces the bay's procedural glyphs and shape-only material.
-use crate::{v, V};
+use crate::{film, v, V};
 use ab_glyph::{Font, FontRef, ScaleFont};
 use std::{collections::HashMap, io::Cursor, sync::Arc};
 use wgpu::*;
@@ -32,12 +32,38 @@ struct Sprite {
     rgba: [f32; 4],
     style: [f32; 4],
 }
+// Profiles shared with cast_shadow in sprite.wgsl.
+#[derive(Clone, Copy)]
+pub enum Shadow {
+    Tapered = 0,
+    Building = 1,
+    Contact = 2,
+}
+#[derive(Clone, Copy)]
+pub enum Face {
+    Vanilla,
+    Helvetica,
+    Textbook,
+}
+impl Face {
+    pub fn from_path(path: &str) -> Self {
+        match path {
+            "fonts/Helvetica LT.ttf" => Self::Helvetica,
+            "fonts/Helvetica Textbook LT Bold.ttf" => Self::Textbook,
+            _ => Self::Vanilla,
+        }
+    }
+}
 pub struct Draw {
     pub light: crate::light::Light,
+    pub illustration: Option<usize>,
+    film: Option<film::Film>,
+    movie_pixels: Option<Vec<u8>>,
+    showing_film: bool,
     images: HashMap<&'static str, Region>,
     reliefs: HashMap<&'static str, Relief>,
     collectibles: HashMap<&'static str, Vec<Region>>,
-    letters: HashMap<char, Letter>,
+    letters: [HashMap<char, Letter>; 3],
     batch: Vec<Sprite>,
     pub size: V,
 }
@@ -215,7 +241,7 @@ impl Relief {
         })
     }
 }
-fn atlas(device: &Device, queue: &Queue) -> (Draw, TextureView) {
+fn atlas(device: &Device, queue: &Queue) -> (Draw, Texture) {
     let mut data: Vec<_> = ART
         .iter()
         .map(|&(k, b)| {
@@ -264,6 +290,8 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, TextureView) {
     let mut images = HashMap::new();
     let mut reliefs = HashMap::new();
     let mut uploads = Vec::new();
+    // One reusable slot for the twelve full-resolution JPEGs. It fits
+    // alongside the 2048-wide wing atlas. Decode only on a page turn.
     for (name, img) in data {
         let region = allocate(img.w, img.h);
         if let Some(relief) = Relief::from_art(name, &img) {
@@ -271,6 +299,14 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, TextureView) {
         }
         images.insert(name, region);
         uploads.push((region, img.pixels));
+        if name == "flight" {
+            let (w, h) = if cfg!(target_arch = "wasm32") {
+                (764, 1080)
+            } else {
+                (1768, 2500)
+            };
+            images.insert("painting", allocate(w, h));
+        }
     }
     let mut collectibles = HashMap::new();
     for (&name, &region) in &images {
@@ -284,33 +320,68 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, TextureView) {
             }
         }
     }
-    let font = FontRef::try_from_slice(include_bytes!("../../fonts/nunito.ttf")).unwrap();
-    let scaled = font.as_scaled(160.);
-    let mut letters = HashMap::new();
-    for c in ' '..='~' {
-        let g = scaled.scaled_glyph(c);
-        let advance = scaled.h_advance(g.id);
-        let Some(outline) = font.outline_glyph(g) else {
-            continue;
-        };
-        let bounds = outline.px_bounds();
-        let (w, h) = (bounds.width() as u32 + 2, bounds.height() as u32 + 2);
-        let region = allocate(w, h);
-        let mut buf = vec![255; (w * h * 4) as usize];
-        for a in buf.iter_mut().skip(3).step_by(4) {
-            *a = 0
+    // Private installs can keep the original faces beside the executable.
+    // Public packages embed only Nunito.
+    let installed_fonts = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(|dir| dir.join("fonts")));
+    let source_fonts =
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../cocosstudio/fonts");
+    let letters = [
+        "Vanilla.ttf",
+        "Helvetica LT.ttf",
+        "Helvetica Textbook LT Bold.ttf",
+    ]
+    .map(|name| {
+        let data = installed_fonts
+            .as_ref()
+            .and_then(|dir| std::fs::read(dir.join(name)).ok())
+            .or_else(|| std::fs::read(source_fonts.join(name)).ok());
+        let font = data
+            .as_deref()
+            .and_then(|bytes| FontRef::try_from_slice(bytes).ok())
+            .unwrap_or_else(|| {
+                FontRef::try_from_slice(include_bytes!("../../fonts/nunito.ttf")).unwrap()
+            });
+        // Match actual cap heights, since these faces have different em metrics.
+        let cap = font
+            .outline_glyph(font.as_scaled(160.).scaled_glyph('H'))
+            .unwrap()
+            .px_bounds();
+        let scaled = font.as_scaled(160. * 88. / cap.height());
+        let cap = font
+            .outline_glyph(scaled.scaled_glyph('H'))
+            .unwrap()
+            .px_bounds();
+        let baseline = -(cap.min.y + cap.max.y) * 0.5;
+        let mut letters = HashMap::new();
+        for c in ' '..='~' {
+            let g = scaled.scaled_glyph(c);
+            let advance = scaled.h_advance(g.id);
+            let Some(outline) = font.outline_glyph(g) else {
+                continue;
+            };
+            let bounds = outline.px_bounds();
+            let (w, h) = (bounds.width() as u32 + 2, bounds.height() as u32 + 2);
+            let region = allocate(w, h);
+            let mut buf = vec![255; (w * h * 4) as usize];
+            for a in buf.iter_mut().skip(3).step_by(4) {
+                *a = 0
+            }
+            outline
+                .draw(|x, y, c| buf[(((y + 1) * w + x + 1) * 4 + 3) as usize] = (255. * c) as u8);
+            uploads.push((region, buf));
+            letters.insert(
+                c,
+                Letter {
+                    region,
+                    advance,
+                    offset: v(bounds.min.x - 1., bounds.min.y - 1. + baseline) + region.size * 0.5,
+                },
+            );
         }
-        outline.draw(|x, y, c| buf[(((y + 1) * w + x + 1) * 4 + 3) as usize] = (255. * c) as u8);
-        uploads.push((region, buf));
-        letters.insert(
-            c,
-            Letter {
-                region,
-                advance,
-                offset: v(bounds.min.x - 1., bounds.min.y - 1. + 40.) + region.size * 0.5,
-            },
-        );
-    }
+        letters
+    });
     let tex = device.create_texture(&TextureDescriptor {
         label: Some("Featherman atlas"),
         size: Extent3d {
@@ -354,6 +425,10 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, TextureView) {
     (
         Draw {
             light: Default::default(),
+            illustration: None,
+            film: None,
+            movie_pixels: None,
+            showing_film: false,
             images,
             reliefs,
             collectibles,
@@ -361,7 +436,7 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, TextureView) {
             batch: Vec::with_capacity(MAX),
             size: V::zeros(),
         },
-        tex.create_view(&Default::default()),
+        tex,
     )
 }
 pub const WHITE: u32 = 0xffffff;
@@ -381,6 +456,44 @@ fn coin_turn(time: f32) -> f32 {
     turn - 0.29 * (turn * 2.).sin()
 }
 impl Draw {
+    pub fn film_time(&self, t: f32) -> Option<f32> {
+        match &self.film {
+            Some(f) if !f.failed() => f.elapsed(t),
+            _ => Some(t),
+        }
+    }
+    pub fn film_finished(&self, t: f32) -> bool {
+        self.film.as_ref().is_some_and(|player| player.finished(t))
+    }
+    pub fn film_progress(&self) -> f32 {
+        self.film.as_ref().map_or(0., film::Film::progress)
+    }
+    pub fn show_film(&mut self, index: usize, t: f32, auto: bool) -> bool {
+        self.showing_film = true;
+        if self.film.as_ref().is_none_or(|f| f.index() != index) {
+            self.film = film::Film::open(index);
+        }
+        let Some(player) = &mut self.film else {
+            return false;
+        };
+        self.movie_pixels = player.advance(t);
+        if player.failed() {
+            return false;
+        }
+        if player.progress() == 0. {
+            self.panel(self.size * 0.5, self.size, 0., 0x132e39, 1.);
+            return true;
+        }
+        let exposure = player.exposure(t, auto);
+        self.field(
+            -19.,
+            self.size * 0.5,
+            self.size * 0.5,
+            [self.size.x / self.size.y, t, index as f32, exposure],
+            [0.; 2],
+        );
+        true
+    }
     fn stamp(&mut self, pos: V, size: V, r: Region, angle: f32, tint: [f32; 4], radius: f32) {
         let bound = size.x.abs() + size.y.abs();
         if pos.x < -bound
@@ -451,28 +564,54 @@ impl Draw {
             style: [0., -11., crate::island::STEP, 0.],
         });
     }
-    fn field(&mut self, page: f32, p: V, half: V, data: [f32; 4]) {
+    fn field(&mut self, page: f32, p: V, half: V, data: [f32; 4], params: [f32; 2]) {
         self.batch.push(Sprite {
             rect: [p.x - half.x, p.y - half.y, half.x * 2., half.y * 2.],
             uv: data,
-            rgba: [0.; 4],
+            rgba: [0., 0., params[0], params[1]],
             style: [0., page, 0., 0.],
         });
     }
-    pub fn soft_shadow(&mut self, p: V, radius: V, offset: V) {
+    pub fn rest_light(&mut self, p: V, radius: f32, phase: f32, strength: f32) {
+        // The light rises above a ground ellipse, leaving room for the plume.
+        self.field(
+            -17.,
+            p - v(0., radius * 0.65),
+            v(1.5, 1.35) * radius,
+            [phase, strength, 0., 0.],
+            [0.; 2],
+        );
+    }
+    pub fn charge_fill(&mut self, p: V, width: f32, age: f32, glow: f32) {
+        self.field(
+            -18.,
+            p,
+            v(width * 0.5, 13.),
+            [width, age, glow, 0.],
+            [0.; 2],
+        );
+    }
+    pub fn soft_shadow(&mut self, p: V, radius: V, offset: V, shape: Shadow, opacity: f32) {
         let half = radius * 1.55 + offset.abs() * 0.5;
         self.field(
             -12.,
             p + offset * 0.5,
             half,
             [offset.x, offset.y, radius.x, radius.y],
+            [shape as u8 as f32, opacity],
         );
     }
     pub fn breaker(&mut self, p: V, r: f32, t: f32) {
-        self.field(-13., p, V::repeat(r * 3.6), [t, 0., 0., 0.]);
+        self.field(-13., p, V::repeat(r * 3.6), [t, 0., 0., 0.], [0.; 2]);
     }
     pub fn rainbow(&mut self, p: V, r: f32, alpha: f32, tilt: f32) {
-        self.field(-14., p, v(r * 1.24, r * 0.82), [alpha, tilt, 0., 0.]);
+        self.field(
+            -14.,
+            p,
+            v(r * 1.24, r * 0.82),
+            [alpha, tilt, 0., 0.],
+            [0.; 2],
+        );
     }
     pub fn ground_complete(&mut self) {
         for sprite in &mut self.batch {
@@ -577,7 +716,15 @@ impl Draw {
             0.,
         );
     }
-    pub fn squall(&mut self, p: V, radius: f32, kind: usize, time: f32, flash: f32) {
+    pub fn squall(
+        &mut self,
+        p: V,
+        radius: f32,
+        kind: usize,
+        time: f32,
+        flash: f32,
+        foreground: bool,
+    ) {
         self.stamp(
             p,
             V::repeat(radius * 2.24),
@@ -587,7 +734,7 @@ impl Draw {
                 page: -5.,
             },
             0.,
-            [kind as f32, flash, 0., 1.],
+            [kind as f32, flash, foreground as u8 as f32, 1.],
             0.,
         );
     }
@@ -619,6 +766,24 @@ impl Draw {
             [levels[0], levels[1], 0., 1.],
             0.,
         );
+    }
+    // Scale a group of ordinary UI quads about an anchor. The scene camera
+    // and world-space effects keep their own scale on tall phone screens.
+    pub fn ui_group<R>(&mut self, anchor: V, scale: f32, paint: impl FnOnce(&mut Draw) -> R) -> R {
+        let first = self.batch.len();
+        let result = paint(self);
+        if scale != 1. {
+            for sprite in &mut self.batch[first..] {
+                for axis in 0..2 {
+                    sprite.rect[axis] = anchor[axis] + (sprite.rect[axis] - anchor[axis]) * scale;
+                    sprite.rect[axis + 2] *= scale;
+                }
+                if sprite.style[1] == -1. {
+                    sprite.style[2] *= scale; // rounded panel radius
+                }
+            }
+        }
+        result
     }
     pub fn panel(&mut self, p: V, s: V, r: f32, c: u32, a: f32) {
         self.stamp(
@@ -664,36 +829,86 @@ impl Draw {
             if interface { -1. } else { 0. },
         );
     }
+    // The fragment shader draws the ink edge, mint enamel and focus ring
+    // from the displayed size. Leave room for the shadow outside the rim.
+    pub fn mint_button(&mut self, p: V, size: V, selected: bool) {
+        if size.min() < 2. {
+            return;
+        }
+        self.stamp(
+            p,
+            size,
+            Region {
+                xy: V::zeros(),
+                size: V::zeros(),
+                page: -16.,
+            },
+            0.,
+            [selected as u8 as f32, 0., 0., 1.],
+            0.,
+        );
+    }
+    pub fn flock_portrait(&mut self, p: V, width: f32) {
+        // Keep the original illustrated birds above the old baked-in ribbon.
+        let mut art = self.images["spritesheets/inGameUi/hud/flocksize.png"];
+        art.size.y = 62.;
+        self.stamp(
+            p,
+            art.size * (width / art.size.x),
+            art,
+            0.,
+            rgba(WHITE, 1.),
+            -1.,
+        );
+    }
     pub fn pic(&mut self, name: &str, p: V, w: f32, angle: f32, a: f32) {
         let r = self.images[name];
         self.tinted(name, p, r.size * (w / r.size.x), angle, a, WHITE)
     }
-    pub fn bird(&mut self, p: V, w: f32, angle: f32, frame: usize, c: u32, a: f32) {
+    fn flight_frame(&self, frame: usize) -> Region {
         let mut r = self.images["flight"];
         r.size = v(256., 256.);
         r.xy += v((frame % 8) as f32, (frame / 8) as f32) * 256.;
-        self.stamp(p, v(w, w), r, angle, rgba(c, a), 0.)
+        r
+    }
+    pub fn bird_shadow(&mut self, p: V, w: f32, angle: f32, frame: usize, opacity: f32) {
+        self.stamp(
+            p,
+            v(w, w),
+            self.flight_frame(frame),
+            angle,
+            rgba(0x152441, opacity),
+            -2.,
+        )
+    }
+    pub fn bird(&mut self, p: V, w: f32, angle: f32, frame: usize, c: u32, a: f32) {
+        self.stamp(p, v(w, w), self.flight_frame(frame), angle, rgba(c, a), 0.)
     }
     pub fn label(&mut self, s: &str, p: V, height: f32, color: u32) {
-        let scale = height / 160.;
-        let len: f32 = s
+        self.text(Face::Vanilla, s, p, v(f32::INFINITY, height), color)
+    }
+    pub fn text(&mut self, face: Face, s: &str, p: V, bounds: V, color: u32) {
+        let letters = &self.letters[face as usize];
+        let len = s
             .chars()
-            .map(|c| self.letters.get(&c).map_or(32., |l| l.advance))
-            .sum();
-        let mut x = p.x - len * scale * 0.5;
+            .map(|c| letters.get(&c).map_or(32., |l| l.advance))
+            .sum::<f32>();
+        let k = bounds.y / 160.;
+        let scale = v(k.min(bounds.x / len.max(1.)), k);
+        let mut x = p.x - len * scale.x * 0.5;
         for c in s.chars() {
-            if let Some(&l) = self.letters.get(&c) {
+            if let Some(&l) = self.letters[face as usize].get(&c) {
                 self.stamp(
-                    v(x, p.y) + l.offset * scale,
-                    l.region.size * scale,
+                    v(x, p.y) + l.offset.component_mul(&scale),
+                    l.region.size.component_mul(&scale),
                     l.region,
                     0.,
                     rgba(color, 1.),
                     0.,
                 );
-                x += l.advance * scale
+                x += l.advance * scale.x;
             } else {
-                x += 32. * scale
+                x += 32. * scale.x;
             }
         }
     }
@@ -709,37 +924,120 @@ pub struct Gpu {
     buf: Buffer,
     screen: Buffer,
     depth: Option<TextureView>,
+    samples: u32,
+    multisampled: Option<TextureView>,
     pub draw: Draw,
+    atlas: Texture,
+    movie: Texture,
+    loaded: Option<usize>,
+    #[cfg(target_arch = "wasm32")]
+    quality: Quality,
+}
+#[cfg(target_arch = "wasm32")]
+#[derive(Default)]
+struct Quality {
+    level: usize,
+    seconds: f32,
+    frames: u32,
+    input_scale: f32,
 }
 impl Gpu {
-    pub async fn new(el: &ActiveEventLoop) -> Self {
+    pub fn input_scale(&self) -> f32 {
+        #[cfg(target_arch = "wasm32")]
+        return self.scale() * self.quality.input_scale;
+        #[cfg(not(target_arch = "wasm32"))]
+        self.scale()
+    }
+    #[cfg(target_arch = "wasm32")]
+    pub fn adapt(&mut self, dt: f32) {
+        let q = &mut self.quality;
+        q.seconds += dt;
+        q.frames += 1;
+        if q.seconds < 3. {
+            return;
+        }
+        let fps = q.frames as f32 / q.seconds;
+        q.seconds = 0.;
+        q.frames = 0;
+        let old = q.level;
+        if fps < 42. {
+            q.level = (q.level + 1).min(2);
+        }
+        if fps > 58. {
+            q.level = q.level.saturating_sub(1);
+        }
+        if old != q.level {
+            let size = self.window.inner_size();
+            self.resize(size.width, size.height);
+        }
+    }
+    pub fn window(el: &ActiveEventLoop) -> Arc<Window> {
+        #[cfg(not(target_arch = "wasm32"))]
         let fullscreen = std::env::args().any(|a| a == "--fullscreen");
+        #[cfg(target_arch = "wasm32")]
+        let fullscreen = false;
         let attributes = Window::default_attributes()
             .with_title("Featherman")
             .with_fullscreen(fullscreen.then_some(Fullscreen::Borderless(None)));
-        #[cfg(not(any(target_os = "android", target_os = "ios")))]
-        let attributes = attributes.with_inner_size(winit::dpi::PhysicalSize::new(1280,800));
+        #[cfg(target_arch = "wasm32")]
+        let attributes = {
+            use wasm_bindgen::JsCast;
+            use winit::platform::web::WindowAttributesExtWebSys;
+            let doc = web_sys::window().unwrap().document().unwrap();
+            attributes.with_canvas(Some(
+                doc.get_element_by_id("game").unwrap().dyn_into().unwrap(),
+            ))
+        };
+        #[cfg(not(any(target_os = "android", target_os = "ios", target_arch = "wasm32")))]
+        let attributes = attributes.with_inner_size(winit::dpi::PhysicalSize::new(1280, 800));
         #[cfg(target_os = "ios")]
         let attributes = {
             use winit::platform::ios::{ValidOrientations, WindowAttributesExtIOS};
-            attributes.with_valid_orientations(ValidOrientations::Landscape)
+            attributes
+                .with_valid_orientations(ValidOrientations::Landscape)
                 .with_prefers_status_bar_hidden(true)
         };
-        let window = Arc::new(el.create_window(attributes).unwrap());
-        let instance = wgpu::Instance::new(&wgpu::InstanceDescriptor::from_env_or_default());
+        Arc::new(el.create_window(attributes).unwrap())
+    }
+    pub async fn new(window: Arc<Window>) -> Self {
+        let descriptor = wgpu::InstanceDescriptor::from_env_or_default();
+        #[cfg(target_arch = "wasm32")]
+        let descriptor = if crate::web::webgl() {
+            InstanceDescriptor {
+                backends: Backends::GL,
+                ..descriptor
+            }
+        } else {
+            descriptor
+        };
+        let instance = wgpu::util::new_instance_with_webgpu_detection(&descriptor).await;
         let surface = instance.create_surface(window.clone()).unwrap();
         let adapter = instance
             .request_adapter(&wgpu::RequestAdapterOptions {
                 compatible_surface: Some(&surface),
-                power_preference: wgpu::PowerPreference::HighPerformance,
+                power_preference: if cfg!(target_arch = "wasm32") {
+                    PowerPreference::LowPower
+                } else {
+                    PowerPreference::HighPerformance
+                },
                 ..Default::default()
             })
             .await
             .expect("No compatible native graphics adapter");
-        let (device, queue) = adapter
-            .request_device(&Default::default(), None)
-            .await
-            .unwrap();
+        let request = DeviceDescriptor {
+            required_limits: if cfg!(target_arch = "wasm32") {
+                Limits {
+                    max_color_attachments: 1,
+                    ..Limits::downlevel_webgl2_defaults().using_resolution(adapter.limits())
+                }
+            } else {
+                Limits::default()
+            },
+            ..Default::default()
+        };
+        let (device, queue) = adapter.request_device(&request, None).await.unwrap();
+        #[cfg(target_arch = "wasm32")]
+        device.set_device_lost_callback(|_, message| crate::web::fail(&message));
         #[cfg(target_os = "ios")]
         let size = window.outer_size();
         #[cfg(not(target_os = "ios"))]
@@ -753,15 +1051,26 @@ impl Gpu {
             .into_iter()
             .find(|f| f.is_srgb())
             .unwrap_or(config.format);
+        #[cfg(target_arch = "wasm32")]
+        if !config.format.is_srgb() && adapter.get_info().backend == Backend::BrowserWebGpu {
+            config.view_formats.push(config.format.add_srgb_suffix());
+        }
+        let output_format = config
+            .view_formats
+            .first()
+            .copied()
+            .unwrap_or(config.format);
         use wgpu::PresentMode::*;
-        config.present_mode = if std::env::args().any(|s| s == "--uncapped") {
-            [Immediate, Mailbox, Fifo]
-                .into_iter()
-                .find(|m| caps.present_modes.contains(m))
-                .unwrap()
-        } else {
-            Fifo
-        };
+        config.present_mode =
+            if !cfg!(target_arch = "wasm32") && std::env::args().any(|s| s == "--uncapped") {
+                [Immediate, Mailbox, Fifo]
+                    .into_iter()
+                    .find(|m| caps.present_modes.contains(m))
+                    .unwrap()
+            } else {
+                Fifo
+            };
+        #[cfg(not(target_arch = "wasm32"))]
         println!(
             "{:?} {:?} {:?} refresh_mHz={:?}",
             adapter.get_info(),
@@ -771,19 +1080,49 @@ impl Gpu {
                 .current_monitor()
                 .and_then(|m| m.refresh_rate_millihertz())
         );
-        surface.configure(&device, &config);
-        let (draw, view) = atlas(&device, &queue);
+
+        let (draw, atlas) = atlas(&device, &queue);
+        let view = atlas.create_view(&Default::default());
+        let movie = device.create_texture(&TextureDescriptor {
+            label: Some("Story film YUV420"),
+            size: Extent3d {
+                width: film::WIDTH as u32,
+                height: film::ROWS as u32,
+                depth_or_array_layers: 1,
+            },
+            mip_level_count: 1,
+            sample_count: 1,
+            dimension: TextureDimension::D2,
+            format: TextureFormat::R8Unorm,
+            usage: TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST,
+            view_formats: &[],
+        });
+        let movie_view = movie.create_view(&Default::default());
         let sampler = device.create_sampler(&SamplerDescriptor {
             mag_filter: FilterMode::Linear,
             min_filter: FilterMode::Linear,
             ..Default::default()
         });
         let shader = device.create_shader_module(include_wgsl!("sprite.wgsl"));
+        // Thin window frames and rooftop edges can cover less than one pixel.
+        let flags = |format| adapter.get_texture_format_features(format).flags;
+        let samples = if !cfg!(target_arch = "wasm32")
+            && flags(config.format).contains(
+                TextureFormatFeatureFlags::MULTISAMPLE_X4
+                    | TextureFormatFeatureFlags::MULTISAMPLE_RESOLVE,
+            )
+            && flags(TextureFormat::Depth32Float)
+                .contains(TextureFormatFeatureFlags::MULTISAMPLE_X4)
+        {
+            4
+        } else {
+            1
+        };
         let pipeline=device.create_render_pipeline(&RenderPipelineDescriptor{label:None,layout:None,
  vertex:VertexState{module:&shader,entry_point:Some("vs"),buffers:&[VertexBufferLayout{array_stride:64,step_mode:VertexStepMode::Instance,attributes:&vertex_attr_array![0=>Float32x4,1=>Float32x4,2=>Float32x4,3=>Float32x4]}],compilation_options:Default::default()},
- fragment:Some(FragmentState{module:&shader,entry_point:Some("fs"),targets:&[Some(ColorTargetState{format:config.format,blend:Some(BlendState::ALPHA_BLENDING),write_mask:ColorWrites::ALL})],compilation_options:Default::default()}),
+ fragment:Some(FragmentState{module:&shader,entry_point:Some("fs"),targets:&[Some(ColorTargetState{format:output_format,blend:Some(BlendState::ALPHA_BLENDING),write_mask:ColorWrites::ALL})],compilation_options:Default::default()}),
  primitive:Default::default(),depth_stencil:Some(DepthStencilState{
- format:TextureFormat::Depth32Float,depth_write_enabled:true,depth_compare:CompareFunction::LessEqual,stencil:Default::default(),bias:Default::default()}),multisample:Default::default(),multiview:None,cache:None});
+ format:TextureFormat::Depth32Float,depth_write_enabled:true,depth_compare:CompareFunction::LessEqual,stencil:Default::default(),bias:Default::default()}),multisample:MultisampleState{count:samples,..Default::default()},multiview:None,cache:None});
         let buffer = |size, usage| {
             device.create_buffer(&BufferDescriptor {
                 label: None,
@@ -813,6 +1152,10 @@ impl Gpu {
                     binding: 2,
                     resource: screen.as_entire_binding(),
                 },
+                BindGroupEntry {
+                    binding: 3,
+                    resource: BindingResource::TextureView(&movie_view),
+                },
             ],
         });
         let mut gpu = Self {
@@ -826,33 +1169,56 @@ impl Gpu {
             buf,
             screen,
             depth: None,
+            samples,
+            multisampled: None,
+            atlas,
+            movie,
+            loaded: None,
+            #[cfg(target_arch = "wasm32")]
+            quality: Quality::default(),
             draw,
         };
-        gpu.resize(size.width, size.height);
+        gpu.resize(size.width.max(1), size.height.max(1));
         gpu
     }
     pub fn resize(&mut self, w: u32, h: u32) {
         if w == 0 || h == 0 {
             return;
         }
-        self.depth = Some(
+        // Winit reports physical pointer coordinates even when rendering below display resolution.
+        #[cfg(target_arch = "wasm32")]
+        let (w, h) = {
+            let long = w.max(h) as f32;
+            let short = w.min(h) as f32;
+            let ratio =
+                (long / 1920.).max(short / 1080.).max(1.) * [1., 1.25, 1.5][self.quality.level];
+            self.quality.input_scale = ratio;
+            (
+                ((w as f32 / ratio).round() as u32).max(1),
+                ((h as f32 / ratio).round() as u32).max(1),
+            )
+        };
+        let attachment = |label, format| {
             self.device
                 .create_texture(&TextureDescriptor {
-                    label: Some("Terrain depth"),
+                    label: Some(label),
                     size: Extent3d {
                         width: w,
                         height: h,
                         depth_or_array_layers: 1,
                     },
                     mip_level_count: 1,
-                    sample_count: 1,
+                    sample_count: self.samples,
                     dimension: TextureDimension::D2,
-                    format: TextureFormat::Depth32Float,
+                    format,
                     usage: TextureUsages::RENDER_ATTACHMENT,
                     view_formats: &[],
                 })
-                .create_view(&Default::default()),
-        );
+                .create_view(&Default::default())
+        };
+        self.depth = Some(attachment("Terrain depth", TextureFormat::Depth32Float));
+        self.multisampled =
+            (self.samples > 1).then(|| attachment("Scene color", self.config.format));
         self.config.width = w;
         self.config.height = h;
         self.draw.size = v(w as f32, h as f32) / self.scale();
@@ -867,6 +1233,55 @@ impl Gpu {
         (self.config.width as f32 / 1040.).min(self.config.height as f32 / 800.)
     }
     pub fn present(&mut self) -> bool {
+        if !std::mem::take(&mut self.draw.showing_film) {
+            self.draw.film = None;
+        }
+        if let Some(pixels) = self.draw.movie_pixels.take() {
+            self.queue.write_texture(
+                self.movie.as_image_copy(),
+                &pixels,
+                TexelCopyBufferLayout {
+                    offset: 0,
+                    bytes_per_row: Some(film::WIDTH as u32),
+                    rows_per_image: None,
+                },
+                self.movie.size(),
+            );
+        }
+        if let Some(index) = self
+            .draw
+            .illustration
+            .take()
+            .filter(|i| Some(*i) != self.loaded)
+        {
+            let img = decode(crate::storybook::PAINTINGS[index]);
+            let r = self.draw.images["painting"];
+            assert_eq!(r.size, v(img.w as f32, img.h as f32));
+            self.queue.write_texture(
+                TexelCopyTextureInfo {
+                    texture: &self.atlas,
+                    mip_level: 0,
+                    origin: Origin3d {
+                        x: r.xy.x as u32,
+                        y: r.xy.y as u32,
+                        z: r.page as u32,
+                    },
+                    aspect: TextureAspect::All,
+                },
+                &img.pixels,
+                TexelCopyBufferLayout {
+                    offset: 0,
+                    bytes_per_row: Some(img.w * 4),
+                    rows_per_image: None,
+                },
+                Extent3d {
+                    width: img.w,
+                    height: img.h,
+                    depth_or_array_layers: 1,
+                },
+            );
+            self.loaded = Some(index);
+        }
         self.queue
             .write_buffer(&self.screen, 16, bytemuck::bytes_of(&self.draw.light));
         let data = &mut self.draw.batch;
@@ -880,7 +1295,10 @@ impl Gpu {
                 return false;
             }
         };
-        let target = frame.texture.create_view(&Default::default());
+        let target = frame.texture.create_view(&TextureViewDescriptor {
+            format: self.config.view_formats.first().copied(),
+            ..Default::default()
+        });
         let mut encoder = self.device.create_command_encoder(&Default::default());
         self.queue
             .write_buffer(&self.buf, 0, bytemuck::cast_slice(data));
@@ -888,8 +1306,8 @@ impl Gpu {
             let mut pass = encoder.begin_render_pass(&RenderPassDescriptor {
                 label: None,
                 color_attachments: &[Some(RenderPassColorAttachment {
-                    view: &target,
-                    resolve_target: None,
+                    view: self.multisampled.as_ref().unwrap_or(&target),
+                    resolve_target: self.multisampled.as_ref().map(|_| &target),
                     ops: Operations {
                         load: LoadOp::Clear(Color {
                             r: 0.027,
@@ -897,7 +1315,11 @@ impl Gpu {
                             b: 0.40,
                             a: 1.,
                         }),
-                        store: StoreOp::Store,
+                        store: if self.samples > 1 {
+                            StoreOp::Discard
+                        } else {
+                            StoreOp::Store
+                        },
                     },
                 })],
                 depth_stencil_attachment: Some(RenderPassDepthStencilAttachment {
@@ -923,7 +1345,12 @@ impl Gpu {
         #[cfg(target_os = "ios")]
         {
             static FIRST: std::sync::Once = std::sync::Once::new();
-            FIRST.call_once(|| eprintln!("Featherman presented first frame {}x{} px",self.config.width,self.config.height));
+            FIRST.call_once(|| {
+                eprintln!(
+                    "Featherman presented first frame {}x{} px",
+                    self.config.width, self.config.height
+                )
+            });
         }
         true
     }
@@ -1022,5 +1449,14 @@ fn pickup_animation_at_144_hz() {
         let key = format!("spritesheets/collectibles/gold/gold4{side}.png");
         let img = decode(ART.iter().find(|(k, _)| *k == key).unwrap().1);
         assert_eq!((img.w, img.h), (200, 200));
+    }
+}
+
+#[test]
+fn all_original_paintings_fit_the_streaming_slot() {
+    for bytes in crate::storybook::PAINTINGS {
+        let img = decode(bytes);
+        assert_eq!((img.w, img.h), (1768, 2500));
+        assert_eq!(img.pixels.len(), 1768 * 2500 * 4);
     }
 }

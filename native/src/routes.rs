@@ -70,6 +70,16 @@ pub struct Area {
     shapes: Vec<SharedShape>,
 }
 impl Area {
+    pub fn recovery_rate(&self) -> f32 {
+        match self.kind.as_str() {
+            "ocean" => 0.,
+            "breeding" | "wintering" | "store" | "cliff" => 0.5,
+            "wetland" => 0.4,
+            "forest" | "mountain" => 0.29,
+            "city" => 0.20,
+            _ => 0.08,
+        }
+    }
     pub fn bounds(&self) -> (V, V) {
         let mut lo = self.pos;
         let mut hi = self.pos;

@@ -10,11 +10,12 @@ pub struct Part {
     pub name: &'static str,
     pub art: &'static str,
     pub label: &'static str,
+    pub font: crate::gpu::Face,
     pub p: V,
     pub size: V,
     pub angle: f32,
     pub alpha: f32,
-    color: u32,
+    pub color: u32,
 }
 impl Part {
     pub fn paint(&self, d: &mut Draw) {
@@ -139,6 +140,11 @@ fn parts(root: N, parent: Transform, t: f32, tracks: &HashMap<&str, Vec<N>>, out
             name,
             art,
             label: n.attribute("LabelText").unwrap_or(""),
+            font: crate::gpu::Face::from_path(
+                child(n, "FontResource")
+                    .and_then(|f| f.attribute("Path"))
+                    .unwrap_or(""),
+            ),
             p: v(p.x, -p.y),
             angle,
             size,

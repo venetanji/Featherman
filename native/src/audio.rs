@@ -1,5 +1,8 @@
 // Tetrilaunch native-bay's embedded clip decoder and device-rate sampler.
+mod score;
+#[cfg(not(target_arch = "wasm32"))]
 use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
+#[cfg(not(target_arch = "wasm32"))]
 use cpal::{FromSample, SampleFormat, SizedSample, Stream, StreamConfig};
 use crossbeam_queue::ArrayQueue;
 use std::io::{Cursor, ErrorKind};
@@ -15,6 +18,7 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 // Decode once before starting the audio callback.
 struct Clip(Vec<[f32; 2]>);
 impl Clip {
+    #[cfg(not(target_arch = "wasm32"))]
     fn length(&self, rate: u32) -> u64 {
         (self.0.len() as u64 * rate as u64).div_ceil(44100)
     }
@@ -87,6 +91,7 @@ pub enum Cue {
     Recovered,
 }
 impl Cue {
+    #[cfg(not(target_arch = "wasm32"))]
     fn warning(self) -> bool {
         matches!(self, Self::Low | Self::Critical)
     }
@@ -148,11 +153,11 @@ fn clips() -> Result<Vec<Clip>> {
         debug_assert_eq!(cue as usize, bank.len());
         bank.push(energy_cue(&siren, cue));
     }
-    bank.push(Clip::decode(include_bytes!("../northbound.mp3"))?);
     Ok(bank)
 }
 // Analyze in 10 ms windows off the audio thread. One atomic publishes
 // the two envelopes at the actual playback cursor, including after loops.
+#[cfg(not(target_arch = "wasm32"))]
 fn envelopes(song: &Clip) -> Vec<u32> {
     let (mut low, mut mid) = (0., 0.);
     let mut env = [0f32; 2];
@@ -177,6 +182,7 @@ fn envelopes(song: &Clip) -> Vec<u32> {
 }
 #[derive(Clone)]
 pub struct Sound {
+    transport: Arc<AtomicU32>,
     events: Arc<ArrayQueue<Cue>>,
     pub music: Arc<AtomicBool>,
     levels: Arc<AtomicU32>,
@@ -185,6 +191,7 @@ pub struct Sound {
 impl Sound {
     pub fn new() -> Self {
         Self {
+            transport: Arc::new(AtomicU32::new(score::QUIET)),
             levels: Arc::new(AtomicU32::new(0)),
             events: Arc::new(ArrayQueue::new(32)),
             music: Arc::new(AtomicBool::new(true)),
@@ -200,6 +207,27 @@ impl Sound {
             let _ = self.events.push(cue);
         }
     }
+    #[cfg(target_arch = "wasm32")]
+    pub fn init_web(&self) {
+        if let Ok(bank) = clips() {
+            for (i, clip) in bank.into_iter().enumerate() {
+                crate::web::register(i, clip.0.as_flattened());
+            }
+        }
+    }
+    #[cfg(target_arch = "wasm32")]
+    pub fn update_web(&self) {
+        let levels = crate::web::audio(
+            self.transport.load(Relaxed),
+            self.music.load(Relaxed),
+            self.effects.load(Relaxed),
+        );
+        self.levels.store(levels, Relaxed);
+        while let Some(cue) = self.events.pop() {
+            crate::web::play(cue as usize);
+        }
+    }
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn start(&self) -> Result<Stream> {
         let device = cpal::default_host()
             .default_output_device()
@@ -214,15 +242,14 @@ impl Sound {
         stream.play()?;
         Ok(stream)
     }
+    #[cfg(not(target_arch = "wasm32"))]
     fn build<T: SizedSample + FromSample<f32>>(
         &self,
         device: &cpal::Device,
         cfg: StreamConfig,
     ) -> Result<Stream> {
-        let mut effects = clips()?;
-        let song = effects.pop().unwrap();
-        let env = envelopes(&song);
-        let mut t = 0;
+        let effects = clips()?;
+        let mut score = score::Score::load(cfg.sample_rate.0)?;
         let rate = cfg.sample_rate.0;
         let shared = self.clone();
         let mut voices: Vec<(Cue, u64)> = Vec::with_capacity(16);
@@ -249,21 +276,13 @@ impl Sound {
                     0.24
                 };
                 let slew = if target < music_gain { 42. } else { 6. } / rate as f32;
-                shared.levels.store(
-                    if music {
-                        env[(t * 100 / rate as u64) as usize]
-                    } else {
-                        0
-                    },
-                    Relaxed,
-                );
+                score.sync(&shared);
+                shared
+                    .levels
+                    .store(if music { score.levels() } else { 0 }, Relaxed);
                 for frame in buf.chunks_exact_mut(cfg.channels as usize) {
-                    let mut mix = [0.; 2];
-                    if music {
-                        music_gain += (target - music_gain) * slew;
-                        mix = song.sample(t, rate).map(|s| s * music_gain);
-                        t = (t + 1) % song.length(rate)
-                    }
+                    music_gain += (target - music_gain) * slew;
+                    let mut mix = score.sample(if music { music_gain } else { 0. }, fx);
                     voices.retain_mut(|(cue, k)| {
                         let clip = &effects[*cue as usize];
                         let sample = clip.sample(*k, rate);
@@ -287,7 +306,7 @@ impl Sound {
 #[test]
 fn audio_bank() {
     let bank = clips().unwrap();
-    assert_eq!(bank.len(), 14);
+    assert_eq!(bank.len(), 13);
     for cue in [Cue::Low, Cue::Critical, Cue::Recovered] {
         let pcm = &bank[cue as usize].0;
         assert!(pcm[0][0].abs() < 0.001 && pcm.last().unwrap()[0].abs() < 0.001);
@@ -295,16 +314,6 @@ fn audio_bank() {
         for attack in [0, 7938] {
             assert!(pcm[attack..attack + 2205].iter().any(|s| s[0].abs() > 0.10));
         }
-    }
-    let levels = envelopes(bank.last().unwrap());
-    for shift in [0, 16] {
-        assert!(
-            levels
-                .windows(2)
-                .filter(|p| (p[0] >> shift) & 65535 != (p[1] >> shift) & 65535)
-                .count()
-                > 500
-        );
     }
     for clip in bank {
         assert!(clip.0.iter().any(|p| p[0].abs() > 0.01));

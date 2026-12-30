@@ -1,7 +1,7 @@
 // The shore and village share the exact same map coordinates as landing.
 // All procedural decoration has its own seed, independent of gameplay.
 use crate::{
-    gpu::Draw,
+    gpu::{Draw, Shadow},
     routes::{Area, Rng},
     terrain::Ridge,
     v, V,
@@ -188,7 +188,7 @@ pub(crate) fn rock(m: &mut Ridge, p: V, r: f32, rng: &mut Rng) {
             [0x46596a, 0x798689, 0x9aa19b, 0xd3b791, 0xf8d8ad],
         );
     }
-    m.casters.push((p, v(r, r * 0.70), tip.z));
+    m.casters.push((p, v(r, r * 0.70), tip.z, Shadow::Tapered));
 }
 
 // A slight turn shows both the front wall and the return on each shop.
@@ -215,16 +215,17 @@ impl Town<'_> {
         let (l, r, b, f) = (x - w, x + w, y - d, y + d);
         self.quad([[l, b, h], [r, b, h], [r, f, h], [l, f, h]], roof);
         self.quad([[l, f, h], [r, f, h], [r, f, z], [l, f, z]], wall);
-        for u in [l, r] {
-            self.quad([[u, b, h], [u, f, h], [u, f, z], [u, b, z]], wall);
-        }
-        if z <= 1. {
-            self.m.casters.push((
-                self.point([x, y, 0.]).xy(),
-                v(w * 1.24, d) * self.k,
-                h * self.k,
-            ));
-        }
+        // Keep outward winding on both returns, even for vertical faces.
+        self.quad([[l, b, h], [l, f, h], [l, f, z], [l, b, z]], wall);
+        self.quad([[r, f, h], [r, b, h], [r, b, z], [r, f, z]], wall);
+    }
+    fn building_shadow(&mut self, x: f32, y: f32, w: f32, d: f32, h: f32) {
+        self.m.casters.push((
+            self.point([x, y, 0.]).xy(),
+            v(w * 1.24, d) * self.k,
+            h * self.k,
+            Shadow::Building,
+        ));
     }
     fn windows(&mut self, x: f32, y: f32, z: f32, n: usize) {
         for row in 0..n {
@@ -238,10 +239,10 @@ impl Town<'_> {
                 };
                 self.quad(
                     [
-                        [l, y, b],
-                        [l + 5., y, b],
-                        [l + 5., y, b + 9.],
                         [l, y, b + 9.],
+                        [l + 5., y, b + 9.],
+                        [l + 5., y, b],
+                        [l, y, b],
                     ],
                     lit,
                 );
@@ -257,6 +258,11 @@ fn town(m: &mut Ridge, p: V, k: f32, name: &str) {
     let stack = matches!(name, "city2" | "set1island1" | "set1island2")
         || name.starts_with("set4")
         || matches!(name, "geo-Fuzhou" | "geo-Wenzhou" | "geo-Incheon");
+    // One footprint per building, including the full height of stacked roofs.
+    t.building_shadow(-31., -15., 17., 17., 166.);
+    t.building_shadow(12., -22., 18., 18., 112.);
+    t.building_shadow(40., 4., 14., 13., 78.);
+    t.building_shadow(-5., 24., 34., 16., 45.);
     if stack {
         // Tapered red and ivory chimney from the second tutorial city.
         for j in 0..8 {
@@ -301,7 +307,8 @@ fn town(m: &mut Ridge, p: V, k: f32, name: &str) {
             if i % 2 == 0 { coral } else { 0xf88349 },
         ));
     }
-    t.block([-5., 24., 34., 14., 0., 43.], 0x328e87, cream);
+    // The old 43-high roof cut straight through the striped canopy.
+    t.block([-5., 24., 34., 14., 0., 30.], 0x328e87, cream);
     t.windows(-21., 39., 7., 1);
     t.windows(11., 39., 7., 1);
     t.block([-5., 39., 5., 1., 0., 22.], 0x603e35, cream);

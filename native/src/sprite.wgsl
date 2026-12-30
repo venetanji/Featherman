@@ -11,6 +11,7 @@ struct Frame {
  cells:array<vec4f,4>,
 };
 @group(0) @binding(2) var<uniform> frame:Frame;
+@group(0) @binding(3) var movie:texture_2d<f32>;
 struct Out {
  @builtin(position) pos: vec4f,
  @location(0) uv: vec2f,
@@ -30,7 +31,9 @@ struct Out {
     // Actual triangle normals relight the painted facets on both coasts.
     let cross_product=cross(uv.xyz-rect.xyz,style.xyz-rect.xyz);
     let n=cross_product/max(0.0001,length(cross_product));
-    let front=select(-n,n,n.z>=0.);
+    // Vertical walls have zero Z. Camera rounding (including fused
+    // products) must not switch the sun-facing side between frames.
+    let front=select(-n,n,n.z>=-0.0001);
     let lambert=max(0.,dot(front,frame.direction.xyz));
     var tint=illumination(lambert,1.);
     if style.w< -1.5 {
@@ -61,12 +64,33 @@ struct Out {
             paint=mix(paint,vec3f(0.76,0.94,1.),ice*smoothstep(0.24,0.93,front.z)*0.87);
         }
     }
+    // Cool bounced light at the foot of cliffs, tree trunks and walls.
+    if style.w> -1.1 {
+        tint*=mix(vec3f(0.58,0.69,0.80),vec3f(1.),smoothstep(0.,38.,v.z/frame.climate.y));
+    }
     let base=paint*tint;
     let window=mix(vec3f(0.08,0.37,0.47),vec3f(1.,0.61,0.13),frame.ambient.a);
     o.color=vec4f(select(base,window,rect.w==1.),color.a);
     return o;
  }
  let q=array<vec2f,6>(vec2f(0,0),vec2f(1,0),vec2f(0,1),vec2f(0,1),vec2f(1,0),vec2f(1,1))[id];
+ if style.y < -16.5 || (style.y < -10.5 && style.y > -14.5) {
+    let p=rect.xy+q*rect.zw;
+    o.pos=vec4f(p/frame.screen.xy*vec2f(2,-2)+vec2f(-1,1),style.w,1.);
+    o.uv=color.xy+q*style.z;
+    o.local=q;
+    o.style=vec4f(color.zw,style.y,style.x);
+    o.color=uv;
+    return o;
+ }
+ if style.y< -15.5 {
+    let half_size=rect.zw*0.5;
+    let pad=min(half_size.x,half_size.y)*0.24;
+    o.local=(q*2.-1.)*(half_size+pad);
+    o.pos=vec4f((rect.xy+o.local)/frame.screen.xy*vec2f(2,-2)+vec2f(-1,1),0.,1.);
+    o.style=vec4f(half_size,style.y,color.x);
+    return o;
+ }
  if style.y< -14.5 {
     // Four adjacent DEM posts. Both triangles share the same projected
     // corners with their neighbours, including on the edge of the sea.
@@ -84,15 +108,6 @@ struct Out {
     let solar=f32((u32(style.z) >> (index*6u)) & 63u)/63.;
     o.color=vec4f(height,color[index],solar,style.x);
     o.style=vec4f(slope,style.y,0.);
-    return o;
- }
- if style.y< -10.5 {
-    let p=rect.xy+q*rect.zw;
-    o.pos=vec4f(p/frame.screen.xy*vec2f(2,-2)+vec2f(-1,1),style.w,1.);
-    o.uv=color.xy+q*style.z;
-    o.local=q;
-    o.style=vec4f(color.zw,style.y,style.x);
-    o.color=uv;
     return o;
  }
  if style.y< -9.5 {
@@ -154,7 +169,7 @@ fn noise(p:vec2f)->f32 {
     return mix(mix(hash(i),hash(i+vec2f(1,0)),f.x),
                mix(hash(i+vec2f(0,1)),hash(i+vec2f(1)),f.x),f.y);
 }
-fn squall(q:vec2f,t:f32,kind:f32,flash:f32)->vec4f {
+fn squall(q:vec2f,t:f32,kind:f32,flash:f32,foreground:bool)->vec4f {
     let r=length(q);
     let harsh=kind>0.5;
     let rim=select(vec3f(0.44,0.94,1.),vec3f(1.,0.58,0.14),harsh);
@@ -168,8 +183,18 @@ fn squall(q:vec2f,t:f32,kind:f32,flash:f32)->vec4f {
         let wisps=noise(vec2f(cos(swirl),sin(swirl))*5.+r*4.);
         let bands=sin(swirl*3.+wisps*2.)*0.36+wisps;
         let curl=smoothstep(0.05,0.21,r)*(1.-smoothstep(0.63,1.04,r));
-        c=mix(c,vec3f(0.67,0.83,1.),smoothstep(0.06,1.1,bands)*curl);
-        alpha=0.94*shroud;
+        c=mix(c,vec3f(0.46,0.65,0.90),smoothstep(0.06,1.1,bands)*curl);
+        // A thin upper spiral crosses the birds. Keep the warning ring
+        // and the darker body of the storm on the ground pass.
+        if foreground {
+            let density=curl*smoothstep(0.0,1.25,bands);
+            return vec4f(mix(vec3f(0.06,0.12,0.22),c,0.79),0.08*shroud+0.29*density);
+        }
+        alpha=0.88*shroud;
+    } else if foreground {
+        let vapor=noise(q*4.+vec2f(-0.57,0.29)*t);
+        let density=select(0.17,0.29,harsh);
+        return vec4f(mix(vec3f(0.09,0.19,0.32),vec3f(0.63,0.85,1.),vapor+flash*0.25),density*vapor*shroud);
     }
     let mark=smoothstep(-0.3,-0.1,cos(angle*28.-t*2.));
     let ring=(1.-smoothstep(0.005,0.013,abs(r-1.)))*mark;
@@ -357,7 +382,7 @@ fn air(p:vec2f,t:f32)->vec4f {
 }
 // Keep the same lattice, scales and interpolation as terrain::frost.
 fn climate_value(cell:vec2i)->f32 {
-    let k=bitcast<u32>(cell.x)*1597334677u ^ bitcast<u32>(cell.y)*3812015801u;
+    let k=(bitcast<u32>(cell.x)*1597334677u) ^ (bitcast<u32>(cell.y)*3812015801u);
     let h=(k ^ (k >> 16u))*2246822519u;
     return f32(h >> 8u)/16777216.;
 }
@@ -528,8 +553,123 @@ fn bubble(o:Out,aa:f32)->vec4f {
     rgb+=vec3f(0.8,0.96,1.)*(shine+0.57*(1.-smoothstep(0.,0.04,abs(r-0.88))));
     return vec4f(rgb,1.-smoothstep(1.-aa,1.+aa,r));
 }
+// The handmade lobby buttons have a slight bow across the long edge.
+// Work in units of the shorter radius so all strokes scale with the art.
+fn button_edge(p:vec2f,half_size:vec2f)->f32 {
+    let x=p.x/half_size.x;
+    let bend=smoothstep(1.15,2.3,half_size.x)*0.047*sin(3.4*x+0.18);
+    let r=min(0.93,min(half_size.x,half_size.y));
+    let q=abs(p+vec2f(0.,-bend))-half_size+r;
+    return length(max(q,vec2f(0.)))+min(max(q.x,q.y),0.)-r;
+}
+fn button_face(o:Out,px:f32)->vec4f {
+    let unit=min(o.style.x,o.style.y);
+    let aa=max(0.0001,0.66*px/unit);
+    let half_size=o.style.xy/unit;
+    let p=o.local/unit;
+    let shape=half_size-vec2f(0.054,0.085);
+    let d=button_edge(p,shape);
+    let focused=o.style.w>0.5;
+    let ink=vec3f(0.014,0.139,0.099);
+    let lip=button_edge(p-vec2f(0.0,0.082),shape);
+    let shadow=button_edge(p-vec2f(0.036,0.135),shape);
+    let outer=min(d,lip);
+    let ring=outer-select(0.,0.081,focused);
+    let outline=mix(vec3f(0.012,0.058,0.053),vec3f(1.,0.74,0.17),
+                     select(0.,1.,focused));
+    var c=mix(outline,vec3f(0.012,0.067,0.053),1.-smoothstep(-aa,aa,outer));
+    c=mix(c,ink,1.-smoothstep(-aa,aa,d));
+    let gloss=button_edge(p+vec2f(0.0,0.357),shape-vec2f(0.19,0.49));
+    let edge=button_edge(p+vec2f(0.,0.040),shape);
+    let mint=mix(vec3f(0.21,0.47,0.36),vec3f(0.345,0.617,0.517),1.-smoothstep(-0.16,-0.12,edge));
+    let face=mix(mint,vec3f(0.585,0.778,0.704),1.-smoothstep(-aa,aa,gloss));
+    c=mix(c,face,1.-smoothstep(-0.059-aa,-0.059+aa,d));
+    let coverage=1.-smoothstep(-aa,aa,ring);
+    let shade=0.46*(1.-smoothstep(-0.06,0.052,shadow));
+    return vec4f(mix(vec3f(0.009,0.034,0.039),c,coverage),mix(shade,1.,coverage));
+}
+// A pool of reflected light, two ripples and shafts of rising mist.
+// All coordinates are relative to the stop, including while the camera pans.
+fn rest_light(o:Out)->vec4f {
+    let t=o.color.x;
+    let q=o.local*vec2f(3.,2.7)-vec2f(1.5,2.);
+    let r=length(q*vec2f(1.,2.68));
+    let phase=fract(t*0.65);
+    let rim=abs(r-0.92-0.035*sin(t*4.+q.x*3.));
+    let crest=abs(r-0.38-phase*1.01);
+    let ring=(1.-smoothstep(0.003,0.054,rim))*(0.69+0.25*sin(5.*q.x+3.*t));
+    let wave=(1.-smoothstep(0.,0.044,crest))*sin(phase*3.14159);
+    let base=0.39*exp(-8.*rim)+0.28*exp(-2.*r*r);
+    let rise=clamp(-q.y,0.,2.);
+    let x=q.x+0.08*rise*sin(t*2.4+q.x*5.);
+    let rays=pow(0.5+0.5*cos(19.*x+sin(11.*x+t)),4.);
+    let veil=(0.16+0.38*rays)*(1.-smoothstep(0.,1.78,rise))*
+        (1.-smoothstep(0.24,0.96,abs(x)))*(1.-smoothstep(-0.18,0.13,q.y));
+    let edge=ring+0.68*wave;
+    let color=mix(vec3f(0.025,0.99,0.49),vec3f(0.84,1.,0.69),min(1.,edge));
+    return vec4f(color,min(0.98,(edge+base+veil)*o.color.y));
+}
+
+// The moving bands are clipped to the same rounded end as the HUD fill.
+fn charge_fill(o:Out)->vec4f {
+    let width=o.color.x;
+    let age=o.color.y;
+    let p=o.local*vec2f(width,26.);
+    let half_size=vec2f(width*0.5,13.);
+    let radius=min(half_size.x,13.);
+    let q=abs(p-half_size)-half_size+radius;
+    let d=length(max(q,vec2f(0.)))+min(0.,max(q.x,q.y))-radius;
+    let band=fract((p.x+0.44*p.y)/39.-age*2.5);
+    let edge=1.-smoothstep(0.,0.31,abs(band-0.5));
+    let shine=1.-smoothstep(0.,18.,abs(p.x-(width+58.)*fract(age*1.5)+29.));
+    let base=mix(vec3f(0.025,0.56,0.33),vec3f(0.16,1.,0.53),1.-o.local.y);
+    let tip=1.-smoothstep(0.,13.,width-p.x);
+    return vec4f(mix(base,vec3f(0.85,1.,0.81),min(1.,edge*0.36+shine*0.76+tip*0.6)),
+        (1.-smoothstep(-1.,0.,d))*o.color.z);
+}
+
+// Limited-range YUV 4:2:0, with separate clamps to keep chroma from
+// crossing into the neighbouring plane when the window is resized.
+fn film_pixel(uv:vec2f)->vec3f {
+    let texel=1./(vec2f(textureDimensions(movie,0))*vec2f(1.,2./3.));
+    let p=clamp(uv,texel,1.-texel);
+    let luma=textureSampleLevel(movie,linear,p*vec2f(1.,2./3.),0.).r;
+    let pos=p*vec2f(0.5,1./3.)+vec2f(0.,2./3.);
+    let u=textureSampleLevel(movie,linear,pos,0.).r-128./255.;
+    let v=textureSampleLevel(movie,linear,pos+vec2f(0.5,0.),0.).r-128./255.;
+    let y=1.16438*(luma-16./255.);
+    let rgb=vec3f(y+1.596*v,y-0.392*u-0.813*v,y+2.017*u);
+    return pow(clamp(rgb,vec3f(0.),vec3f(1.)),vec3f(2.2));
+}
+fn story_shot(o:Out)->vec4f {
+    let q=o.local;
+    let aspect=o.color.x*9./16.;
+    // Preserve the entire composition in portrait and ultrawide windows.
+    let uv=(q-0.5)*vec2f(max(1.,aspect),max(1.,1./aspect))+0.5;
+    let outside=max(abs(uv.x-0.5),abs(uv.y-0.5))-0.5;
+    let paper=vec3f(0.007,0.030,0.041);
+    var col=film_pixel(uv);
+    if outside>0. {
+        let wash=noise(q*vec2f(5.,8.)+vec2f(0.035*o.color.y,0.));
+        let mist=noise(q*vec2f(12.,21.)+wash*1.7);
+        col=paper+vec3f(0.04,0.14,0.125)*(0.35+wash*mist)*exp(-3.*outside);
+    }
+    let high_caption=o.color.z==1. && o.color.x>=1.525;
+    let foot=smoothstep(0.74,0.97,q.y)*select(1.,0.32,high_caption);
+    let cap=(1.-smoothstep(0.01,0.21,q.y))*select(1.,1.-smoothstep(0.17,0.48,q.x),o.color.x>=1.525 && !high_caption);
+    col=mix(col,paper,max(0.90*foot,0.72*cap));
+    return vec4f(mix(paper,col,smoothstep(0.,1.,o.color.w)),1.);
+}
+
 @fragment fn fs(o:Out)->@location(0) vec4f{
  let aa=length(dpdx(o.local));
+ let dx=dpdx(o.uv);
+ let dy=dpdy(o.uv);
+ let slope=vec2f(dpdx(o.color.x),dpdy(o.color.x))/max(vec2f(0.001),vec2f(length(dx),length(dy))*frame.screen.zw);
+ if o.style.z< -18.5 {return story_shot(o);}
+ if o.style.z< -17.5 {return charge_fill(o);}
+ if o.style.z< -16.5 {return rest_light(o);}
+ if o.style.z< -15.5 {return button_face(o,aa);}
  if o.style.z< -14.5 {return relief(o);}
  if o.style.z< -13.5 {return rainbow(o);}
  if o.style.z< -12.5 {return breaker(o);}
@@ -538,9 +678,6 @@ fn bubble(o:Out,aa:f32)->vec4f {
  if o.style.z< -9.5 {return archipelago(o,aa);}
  if o.style.z< -8.5 {return bubble(o,aa);}
  if o.style.z< -7.5 {return coin(o,aa);}
- let dx=dpdx(o.uv);
- let dy=dpdy(o.uv);
- let slope=vec2f(dpdx(o.color.x),dpdy(o.color.x))/max(vec2f(0.001),vec2f(length(dx),length(dy))*frame.screen.zw);
  if o.style.z < -1.5 {
     let t=o.color.x;
     let w=o.uv;
@@ -552,7 +689,7 @@ fn bubble(o:Out,aa:f32)->vec4f {
         return vec4f(tint,min(1.,rim)*(0.21+0.17*o.color.y+0.27*o.color.z));
     }
     if o.style.z< -5.5 {return cloud(w,o.color.y>0.5,o.color.z,o.color.w);}
-    if o.style.z< -4.5 {return squall(w,t,o.color.y,o.color.z);}
+    if o.style.z< -4.5 {return squall(w,t,o.color.y,o.color.z,o.color.w>0.5);}
     if o.style.z< -3.5 {return o.color;}
     if o.style.z< -2.5 {
         let haze=air(w,t);
@@ -571,6 +708,24 @@ fn bubble(o:Out,aa:f32)->vec4f {
         let diffuse=dot(normalize(vec3f(-slope,1.)),frame.direction.xyz);
         let paint=mix(ink.rgb,vec3f(0.68,0.87,0.99),frost(o.local)*0.65);
         return vec4f(paint*illumination(diffuse,1.),ink.a);
+    }
+    if o.style.w < -1.5 {
+        // Filter just the animated wing mask. Stay inside this flight frame.
+        let inset=1.-smoothstep(0.84,1.,max(abs(o.local.x),abs(o.local.y))/o.style.x);
+        let step=vec2f(7.)/frame.screen.zw;
+        var alpha=0.;
+        for(var y=-2;y<=2;y++){
+            for(var x=-2;x<=2;x++){
+                let tap=vec2f(f32(x),f32(y));
+                if dot(tap,tap)>4. {continue;}
+                let weight=5.-dot(tap,tap);
+                let half_frame=vec2f(127.5)/frame.screen.zw;
+                let center=o.uv-o.local/o.style.xy*half_frame;
+                let sample_uv=clamp(o.uv+tap*step,center-half_frame,center+half_frame);
+                alpha+=textureSampleLevel(atlas,linear,sample_uv,page,0.).a*weight;
+            }
+        }
+        return vec4f(o.color.rgb,o.color.a*alpha*inset/37.);
     }
     let footprint=length(dx*frame.screen.zw);
     if o.style.w < -0.5 && footprint<0.99 {
@@ -594,7 +749,7 @@ fn bubble(o:Out,aa:f32)->vec4f {
  return vec4f(o.color.rgb,o.color.a*(1.-smoothstep(-1.,0.,edge)));
 }
 
-// All distances in this panorama follow the cast, in island coordinates.
+// All distances in this panorama follow the projected_alpha, in island coordinates.
 // Only the open sky of the original painting is sampled. No tiled edges.
 fn archipelago(o:Out,aa:f32)->vec4f {
     let p=o.local;
@@ -663,22 +818,40 @@ fn cast_shadow(o:Out)->vec4f {
     let delta=o.color.xy;
     let base=o.color.zw;
     let pos=(o.local-0.5)*(3.1*base+abs(delta))+0.5*delta;
-    // Project continuously onto a tapered ellipse. Sampling a chain of
-    // discs breaks long pine shadows into dots near sunrise and sunset.
-    let axis=delta/base;
     let point=pos/base;
-    let span=length(axis);
-    let unit=axis/max(span,0.001);
-    let along=dot(point,unit);
-    let across=length(point-unit*along);
-    let tangent=0.87*across/sqrt(max(span*span-0.87*0.87,0.0001));
-    let f=select(0.,clamp((along-tangent)/max(span,0.001),0.,1.),span>0.87);
-    let d=length(point-f*axis);
-    let radius=1.04-f*0.87;
-    let blur=0.20+0.47*f;
-    let a=(1.-smoothstep(radius-blur,radius+blur,d))*(1.-0.37*f);
-    let ink=mix(vec3f(0.013,0.039,0.061),vec3f(0.077,0.036,0.095),frame.direction.w);
-    return vec4f(ink*frame.ambient.rgb,a*(0.54-0.13*frame.ambient.a));
+    let axis=delta/base;
+    let profile=o.style.x;
+    let ink=mix(vec3f(0.009,0.027,0.065),vec3f(0.056,0.022,0.085),frame.direction.w);
+    let opacity=o.style.y*(1.-0.24*frame.ambient.a);
+    var density=0.;
+    if profile>1.5 {
+        density=0.77*(1.-smoothstep(0.,1.48,length(point)));
+    } else if profile>0.5 {
+        // Project onto the swept foundation in box distance. The contact
+        // edge is tight, the distant end spreads as the roof gets higher.
+        let span=abs(axis.x)+abs(axis.y);
+        let f=clamp(dot(point,sign(axis))/max(0.001,span),0.,1.);
+        let q=abs(point-axis*f);
+        let d=mix(max(q.x,q.y),length(q),0.23);
+        let blur=0.20+0.30*f;
+        let projected_alpha=(1.-smoothstep(1.-blur,1.+blur,d))*(0.62-0.23*f);
+        let foot=max(abs(point.x),abs(point.y));
+        density=projected_alpha+(1.-projected_alpha)*0.53*(1.-smoothstep(0.78,1.30,foot));
+    } else {
+        // Continuous tapered silhouettes keep the tips of long shadows soft.
+        let span=length(axis);
+        let unit=axis/max(span,0.001);
+        let along=dot(point,unit);
+        let across=length(point-unit*along);
+        let taper=0.69;
+        let tangent=taper*across/sqrt(max(span*span-taper*taper,0.0001));
+        let f=select(0.,clamp((along-tangent)/max(span,0.001),0.,1.),span>taper);
+        let radius=1.-f*taper;
+        let blur=0.41+0.21*f;
+        let projected_alpha=(1.-smoothstep(radius-blur,radius+blur,length(point-f*axis)))*(0.60-0.24*f);
+        density=projected_alpha+(1.-projected_alpha)*0.41*(1.-smoothstep(0.45,1.49,length(point)));
+    }
+    return vec4f(ink*frame.ambient.rgb,density*opacity);
 }
 
 fn shore(o:Out)->vec4f {
@@ -757,7 +930,7 @@ fn relief(o:Out)->vec4f {
     let distance=o.color.y;
     let t=frame.climate.z;
     let chart=o.color.w<0.2;
-    let n=normalize(vec3f(-o.style.xy*0.68,1.));
+    let n=normalize(vec3f(-o.style.xy*0.94,1.));
     let incident=max(0.,dot(n,frame.direction.xyz));
     let islands=noise(p/138.);
     let cold=frost(p);
@@ -782,8 +955,9 @@ fn relief(o:Out)->vec4f {
     let snow=mix(vec3f(0.37,0.68,0.83),vec3f(0.91,0.98,1.),0.34*crystal+0.51*n.z);
     let stone=mix(cliff,snow,max(deposit,smoothstep(1150.,1960.,elevation)));
     let tint=frame.ambient.rgb;
-    let light=illumination(mix(incident,frame.direction.z,0.26),0.23+0.77*o.color.z);
-    let slope=stone*light;
+    let light=illumination(mix(incident,frame.direction.z,0.17),o.color.z);
+    let recess=1.-o.color.z;
+    let slope=stone*light*mix(vec3f(1.),vec3f(0.65,0.79,0.91),recess);
     if chart {
         return vec4f(mix(mix(vec3f(0.28,0.59,0.32),pine,high),snow,cold*0.76),1.-smoothstep(-21.,21.,distance));
     }
@@ -798,7 +972,8 @@ fn relief(o:Out)->vec4f {
     let breakline=1.-smoothstep(0.,3.4+2.5*moving,abs(edge));
     let falloff=1.-smoothstep(1.,48.,edge);
     let foam=max(breakline,coast*falloff*froth);
-    let rgb=mix(inland,mix(shallows,vec3f(0.24,0.55,0.69),cold*0.71)*tint,coast);
+    let shelf=mix(shallows,vec3f(0.24,0.55,0.69),cold*0.71)*tint;
+    let rgb=mix(inland,shelf*(1.-0.63*recess),coast);
     return vec4f(mix(rgb,vec3f(0.91,1.,0.96)*(tint*0.75+0.25),foam),
        max(foam,mix(1.,0.70*falloff,coast)));
 }

@@ -2,9 +2,9 @@
 
 [![Featherman](native/steam/grid.png)](https://venetanji.github.io/Featherman/)
 
-**[Download Featherman](https://venetanji.github.io/Featherman/)** · [Release notes and checksums](https://github.com/venetanji/Featherman/releases/latest) · [Desktop builds](https://github.com/venetanji/Featherman/actions/workflows/native.yml) · [Mobile builds](https://github.com/venetanji/Featherman/actions/workflows/mobile.yml)
+**[Play in your browser](https://venetanji.github.io/Featherman/play/)** · **[Download Featherman](https://venetanji.github.io/Featherman/)** · [Release notes and checksums](https://github.com/venetanji/Featherman/releases/latest) · [Desktop builds](https://github.com/venetanji/Featherman/actions/workflows/native.yml) · [Mobile builds](https://github.com/venetanji/Featherman/actions/workflows/mobile.yml)
 
-Lead a flock of black-faced spoonbills from Deep Bay to Gyeonggi Bay, hatch chicks and guide them home. This Rust edition of Hagao Studio’s 2015 game runs offline.
+Lead a flock of black-faced spoonbills from Deep Bay to Gyeonggi Bay, hatch chicks and guide them home. Play the Rust edition of Hagao Studio’s 2015 game online or download a native build for offline play.
 
 | Download | Getting started |
 | --- | --- |
@@ -25,27 +25,54 @@ Use **Tutorial** for the original practice map or **Arcade** for a 2,490 km one-
 | Juvenile | 2 | 15 |
 | Aviator | 3 | 20 |
 
+## Browser edition
+
+[Play Featherman](https://venetanji.github.io/Featherman/play/) with a keyboard, touch or gamepad. Tap or press a key to enable audio. Story checkpoints stay in this browser. Use [WebGL 2 mode](https://venetanji.github.io/Featherman/play/?renderer=webgl) if your WebGPU driver has trouble.
+
+The browser and native games share the Rust simulation, menus and shaders. The browser caps rendering at 1920 × 1080 in landscape and 1080 × 1920 in portrait, lowering resolution during slow flights. The game loads individual 1080p story clips on demand. Browsers without a compatible WebCodecs H.264 decoder show the illustrated story. Native releases retain the 4K films.
+
+To reproduce the Pages build, use Rust 1.99.0 with the `wasm32-unknown-unknown` target, wasm-bindgen CLI 0.2.129, FFmpeg with libx264, Python 3 and gzip. Run the following from the repository root and open <http://localhost:8000/play/>.
+
+```sh
+site/stage.sh
+site/web.sh
+python3 -m http.server --bind 127.0.0.1 --directory dist/pages
+```
+
 ## Native Rust edition
 
 Run a local build from the repository root with `native/target/release/featherman`. It runs offline and embeds the game assets. For fullscreen, add `--fullscreen` or press **F11**.
 
-Use arrows and **Enter**, a controller or the pointer. The title screen offers **Tutorial** or **Arcade**. Arcade offers Hatching, Juvenile and Aviator on the same East Asian coastline. The three levels vary flight power, energy use, flock size, winter speed, hazard density and brood goals. Space skips the opening animation.
+Use arrows and **Enter**, a controller or the pointer. The title screen offers **Story**, **Arcade** and **Tutorial**. Arcade offers Hatching, Juvenile and Aviator on the same East Asian coastline. The three levels vary flight power, energy use, flock size, winter speed, hazard density and brood goals. Space skips the opening animation.
 
 Tap a direction to flap. Build speed with repeated taps or hold to keep flapping. Release to soar, then tap **X** for another beat along the current heading. WASD, arrows, the left stick and dragging also steer. Tap **Space**, the controller’s **A** or the screen to land. Release the direction before taking off again.
 
-Watch the yellow lightning bar. A green **+** suggests a rest stop when the route is long. Land to recharge, especially at wetlands. Food gives a small boost. Exhaustion sends a bird toward shore and out of your flock. The last bird can spend a feather to recover. Feathers also absorb energy damage from storms. Water offers no recovery and attracts sharks.
+The top panel shows the chapter or difficulty, flock size, energy percentage, feathers and coins. Watch the yellow lightning bar. A green **+** suggests a rest stop when the route is long. Land to recharge, especially at wetlands. Food gives a small boost. Exhaustion sends a bird toward shore and out of your flock. The last bird can spend a feather to recover. Feathers also absorb energy damage from storms. Water offers no recovery. Sharks approach only in deep water, at least 150 map units offshore and at least 20 metres deep on the geographic routes. The painted tutorial uses only distance from land.
 
 Below 30% energy the bar and screen edges pulse amber with a two-note warning. At 14% the pulse becomes red and faster, and feathers trail the lead bird. With the guide on, the green **+** points to the nearest shore until you recover. A rising chime confirms a safe landing. The **F** toggle mutes these cues without hiding the warnings.
 
-A blue dashed circle marks rain that slows you down. An amber circle marks a lightning storm or typhoon. The circle follows the actual collision radius. Larger cells throw the flock farther. Lightning pushes you out, while a typhoon also sends you clockwise around its eye. Turn or land before contact to avoid a spin and forced landing. Drifting snow, frost on the peaks and icy water show where the air is cold. The denser the frost, the more energy and speed the flock loses.
+A blue dashed circle marks rain that slows you down. An amber circle marks a lightning storm or typhoon. The circle follows the actual collision radius. Rain and wind pass in front of the flock. Wet feathers darken and shed droplets for about three seconds after leaving a storm. Larger cells throw the flock farther. Lightning pushes you out, while a typhoon also sends you clockwise around its eye. Turn or land before contact to avoid a spin and forced landing. Drifting snow, frost on the peaks and icy water show where the air is cold. The denser the frost, the more energy and speed the flock loses.
 
 Gather three sticks and land on the breeding cliffs. Hold the landing control to warm the nest. Fly south to the store and stay there to advance winter. Each spring brings more sticks. Reach the flock goal and land at the store to win.
 
-In Arcade, press **Tab**, use the controller's **Select** button or tap the 20 km scale to pause and view the map. Gold marks the 12-point route from Deep Bay to Gyeonggi Bay, about 2,490 km one way. Cyan tracks your own travel. The distance to your next target and accumulated travel use spherical distances between geographic coordinates. Tutorial retains its original practice scale.
+In Story or Arcade, press **Tab**, use the controller's **Select** button or tap the 20 km scale to pause and view the map. Gold marks the 12-point route from Deep Bay to Gyeonggi Bay, about 2,490 km one way. Cyan tracks your own travel. The distance to your next target and accumulated travel use spherical distances between geographic coordinates. Tutorial retains its original practice scale.
 
 Daylight cycles every 96 seconds of gameplay. Press **F6** during flight to preview the next phase. Dawn, noon, sunset and midnight change the lighting without advancing the seasons or using energy. Pausing freezes the cycle. Each Arcade year opens with warmth moving north from Deep Bay. The thaw crosses the map in about 36 seconds on Hatching, 24 seconds on Juvenile or 20 seconds on Aviator. Summer lasts until the chicks hatch. Winter then moves south and waits just north of the winter store. Rest there after closing the shop to speed up the end of winter and start the next year. The length of a year depends on your flight and stopovers. The tutorial begins in summer so the first lessons are free of cold exposure.
 
 **Esc** or **Start** pauses. **R** restarts while paused. **M** toggles music, **F** effects and **G** the guide. **C** switches between GAG wings and the original articulated Cocos wings. **F2** opens the animation viewer. Use arrows to browse all 34 source entries and F2 to return. Settings last for the session. Use `--silent` to skip audio initialization.
+
+### Story mode
+
+The four chapters use 12 animated watercolors. Each original illustration from page 22 of the 2015 Featherman project report went directly into BFL Studio as an Omni Reference. The offline player shows the full 3840 × 2160 frame at 24 fps and keeps the captions separate. Three scenes return in the final chapter as the little spoonbill takes the guide’s place.
+
+In Story, scenes play until a flight or a decision. Press **Enter**, **Space**, controller **A** or tap the picture to advance. **Esc** returns to the menu. To watch all four chapters without changing your checkpoint, run `native/target/release/featherman --fullscreen --story-reel`.
+
+1. **The Little Spoonbill** — Follow the golden guide from Deep Bay to Gyeonggi Bay. Pass the coastal markers, land at the cliffs and find your way home. The young bird travels without a flock and skips nest building.
+2. **The Gift** — Take the mask. On land the new guide wears the black feather coat. In flight a golden trail follows the leader.
+3. **The Leader** — Take seven birds north, hatch chicks and return with at least six birds. If too few make it, rest at the winter store and try again next spring.
+4. **The Legacy** — Accompany one young bird to the Shantou wetland and pass on the mask.
+
+**Continue** restarts the current leg from a local checkpoint. Coins and feathers carry over at checkpoints. Leaving mid-flight loses progress since the last checkpoint. **Replay** starts the story again after the ending. Arcade and Tutorial leave the story save alone.
 
 ### Build and check the native game
 
@@ -81,7 +108,7 @@ The Rust game adapts Tetrilaunch’s native-bay surface, input conventions and s
 
 The reference build is the 2015 Cocos game and its earlier desktop restoration. The tutorial uses its TMX polygons and artwork. The three Arcade difficulties use one elevation mesh, with seed-dependent collectibles, weather and hazards. The levels retain the original flock sizes and brood goals. The flight model adapts the impulse, steering, speed limits, 0.7 per-second damping and 130 auto-landing threshold from the original Cocos version. The native version adds a short tap grace period, tighter energy limits, fixed hazard crossings and time for stopovers. The season follows the outbound and return legs of the migration.
 
-The build embeds the original Cocos Studio scene files and their sprites. The Rust timeline reader samples positions, rotations, pivots, scales, visibility, opacity, tint and sprite changes. Particle effects are native recreations. The gallery includes historical actions without a gameplay trigger. The [title scene](native/src/title.rs) places the original lettering, characters and buttons independently over a continuous panorama. The cast stands beside the menu on wide displays and between the title and buttons in portrait. The sky uses the center of the painted backdrop. Clouds, distant hills, water, shoreline, flock and trees move independently. The original phone composition remains available in the gallery. Popups use original art, live Nunito labels and desktop prompts. Enlarged controls use alpha-aware cubic filtering for high-resolution screens.
+The build embeds the original Cocos Studio scene files and their sprites. The Rust timeline reader samples positions, rotations, pivots, scales, visibility, opacity, tint and sprite changes. Particle effects are native recreations. The gallery includes historical actions without a gameplay trigger. The [title scene](native/src/title.rs) places the original wordmark, characters and menu controls independently over a continuous panorama. The cast stands beside the menu on wide displays and between the title and buttons in portrait. The sky uses the center of the painted backdrop. Clouds, distant hills, water, shoreline, flock and trees move independently. The original phone composition remains available in the gallery. Gameplay and story text use Vanilla. The credits use Helvetica LT and Helvetica Textbook LT Bold. At startup the renderer looks for each original TTF in `fonts/` beside the executable, then in the source checkout’s `cocosstudio/fonts/` folder. The repository and public packages exclude these production fonts. The renderer uses the bundled Nunito font for any missing face. The [controls](native/src/controls.rs) share scalable mint frames, rounded icons and gold focus outlines. Rust lays out the controls and the [shader](native/src/sprite.wgsl) draws the frames at screen resolution. On tall screens the map button moves beside Pause and the route details sit below the chart.
 
 The [pickup shader](native/src/sprite.wgsl) maps both gold illustrations onto a rotating beveled cylinder. Fish, shrimp, insects, crabs and feathers use all 158 source drawings. Their alpha masks give the artwork depth under a curved lens. The shader blends neighboring drawings at the original 25 fps timing and updates the lighting and motion on every rendered frame. The 144 Hz test checks the interpolation across loop boundaries.
 
@@ -99,4 +126,6 @@ Rain uses the original raindrop texture and the two Cocos emitter profiles, with
 
 The original flight sprite and a top-down adaptation of the GAG wing rig guided the new flight animation. The 1440 × 1440 source delivered 121 samples over five seconds at 24 fps including the endpoint. The packed [flight atlas](native/flight.png) has 120 distinct poses with a central pivot, in eight columns of 256 px cells. A cycle takes 5/6 of a second. The resting loop uses the original 100 drawings.
 
-The embedded track is Northbound, an instrumental cover of `sunday.mp3` created using Suno. The distribution excludes the source recording, legacy SDKs, signing material and private production files. Nunito’s [OFL notice](fonts/OFL.txt) is also available with `--font-license`.
+Four Suno instrumentals play offline. *Northbound*, the cover of `sunday.mp3`, is the main theme. The flight music fades into *Moonrise* after sunset and *Homeward* on the daytime return trip. Water reacts to the tracks as they crossfade. *Across the Yellow Sea* accompanies the story. The [mixer](native/src/audio/score.rs) keeps the music and the OpenAI Sound effects separate, so **M** and **F** also work during the film. Skipping a scene moves both tracks to the new action.
+
+The distribution excludes source recordings, legacy SDKs, signing material and private production files. Nunito’s [OFL notice](fonts/OFL.txt) is also available with `--font-license`.
