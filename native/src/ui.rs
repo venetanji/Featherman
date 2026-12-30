@@ -787,7 +787,9 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
             let route = g.guide && warning.is_none() && g.recovery.is_none() && g.hatch.is_none();
             let head = p - v(0., 16.);
             if route {
-                let bearing = (goal - g.pos()).try_normalize(24.);
+                let bearing = (goal - g.pos())
+                    .try_normalize(24.)
+                    .filter(|_| g.direction_arrows());
                 if let Some(dir) = bearing {
                     let size = if g.story.leader() { 0.5 } else { 0.62 };
                     controls::bearing(d, head - v(234., 0.), dir, size);

@@ -835,22 +835,17 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
                 d.dot(q, 3.3 * k, GOLD, 1.);
             }
         }
-        // After the solo journey the HUD compass and destination ring are
-        // enough. Keep the playfield clear until a shore rescue is needed.
+        // Reserve the flying pointer for Tutorial and the solo Story journey.
         if let Some(dir) = (target - lead)
             .try_normalize(1.)
-            .filter(|_| !g.story.leader())
+            .filter(|_| g.direction_arrows() && !g.story.leader())
         {
             // Slide the pointer in ahead of the ring as the goal comes
             // into view, so it never jumps across the pickup or landmark.
             let offset = (86. - (target - p).norm() / k).max(5.);
             let q = p - dir * (offset - 4. * pulse) * k;
             if !visible || (target - lead).norm() > 178. * k {
-                let k = k * if g.story.solo() || g.id == 0 {
-                    0.78
-                } else {
-                    0.65
-                };
+                let k = k * 0.78;
                 if !visible {
                     d.dot(q + v(0., 3.) * k, 34. * k, INK, 0.36);
                     d.dot(q, 33. * k, INK, 0.97);
@@ -876,7 +871,7 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
         d.dot(q, 23., INK, 0.95);
         d.dot(q, 18., MINT, 1.);
         d.label("+", q, 38., INK);
-        if (aim - lead).norm() > 160. {
+        if g.direction_arrows() && (aim - lead).norm() > 160. {
             let side = v(-dir.y, dir.x);
             let tip = aim - dir * 32.;
             for sign in [-1., 1.] {
@@ -890,7 +885,7 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
             .filter(|p| (*p - goal).norm() > 150. && (goal - player).norm() > g.energy * 1700.)
         {
             let mut q = marker(lead, screen(stop), s);
-            if (q - marker(lead, screen(goal), s)).norm() < 68. {
+            if g.direction_arrows() && (q - marker(lead, screen(goal), s)).norm() < 68. {
                 q += (lead - q).try_normalize(0.01).unwrap_or(v(0., 1.)) * 70.;
             }
             d.dot(q, 22., INK, 0.95);

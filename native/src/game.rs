@@ -583,6 +583,10 @@ impl Game {
         let name = ["tut1", "tut2", "tut3", "tut4"][self.lesson];
         self.map.areas.iter().find(|a| a.name == name).unwrap()
     }
+    // Story reuses Arcade maps. Keep its compass independent of difficulty.
+    pub fn direction_arrows(&self) -> bool {
+        self.id == 0 || self.story.active
+    }
     pub fn objective(&self) -> (&'static str, V) {
         let p = self.pos();
         if let Some(goal) = self.story_objective() {
@@ -1401,7 +1405,22 @@ mod tests {
     }
 
     #[test]
-    fn arcade_bearings_point_to_the_destination_on_any_route() {
+    fn arrows_follow_the_game_mode_even_on_shared_maps() {
+        let mut g = Game::new(0, 745, Sound::new());
+        assert!(g.direction_arrows());
+        for id in 1..=3 {
+            g.start(id);
+            assert!(!g.direction_arrows());
+            g.guide = false;
+            assert!(!g.direction_arrows());
+            g.guide = true;
+            g.story.active = true;
+            assert!(g.direction_arrows());
+        }
+    }
+
+    #[test]
+    fn arcade_keeps_the_destination_on_any_route() {
         for id in 1..=3 {
             let mut g = Game::new(id, 745, Sound::new());
             for i in [0, 7, 2, 9] {

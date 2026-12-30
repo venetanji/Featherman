@@ -447,7 +447,10 @@ pub fn chart(d: &mut Draw, g: &crate::game::Game) {
     let next = g.objective();
     let goal = screen(next.1);
     let player = screen(g.pos());
-    if let Some(dir) = (goal - player).try_normalize(55.) {
+    if let Some(dir) = (goal - player)
+        .try_normalize(55.)
+        .filter(|_| g.direction_arrows())
+    {
         controls::bearing(d, player + dir * 28., dir, 0.5);
     }
     // The open centre lets the player dot sit inside the destination ring.
