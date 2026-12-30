@@ -29,7 +29,7 @@ Use **Tutorial** for the original practice map or **Arcade** for a 2,490 km one-
 
 [Play Featherman](https://venetanji.github.io/Featherman/play/) with a keyboard, touch or gamepad. Tap or press a key to enable audio. Story checkpoints stay in this browser. Use [WebGL 2 mode](https://venetanji.github.io/Featherman/play/?renderer=webgl) if your WebGPU driver has trouble.
 
-The browser and native games share the Rust simulation, menus and shaders. The browser caps rendering at 1920 × 1080 in landscape and 1080 × 1920 in portrait, lowering resolution during slow flights. The 41-frame hatching animation follows download progress. At 100% the final pose stays visible until the game is ready. Flights start immediately. The game loads individual 1080p story clips on demand. Browsers without a compatible WebCodecs H.264 decoder show the illustrated story. Native releases retain the 4K films.
+The browser and native games share the Rust simulation, menus and shaders. The browser caps rendering at 1920 × 1080 in landscape and 1080 × 1920 in portrait, lowering resolution during slow flights. The Hagao Studio intro plays first, then the 41-frame hatching animation follows download progress. At 100% the final pose stays visible until the game is ready. Flights start immediately. The game loads individual 1080p story clips on demand. Browsers without a compatible WebCodecs H.264 decoder show the illustrated story. Native releases retain the 4K films.
 
 To reproduce the Pages build, use Rust 1.99.0 with the `wasm32-unknown-unknown` target, wasm-bindgen CLI 0.2.129, FFmpeg with libx264, Python 3 and gzip. Run the following from the repository root and open <http://localhost:8000/play/>.
 

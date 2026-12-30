@@ -9,7 +9,9 @@ use winit::{
     window::{Fullscreen, Window},
 };
 const W: u32 = 4096;
-const H: u32 = 4096;
+// A square array with six layers is treated as a cubemap by wgpu 24's
+// GLES backend. Keep the sprite atlas rectangular on every renderer.
+const H: u32 = 4095;
 const MAX: usize = 131072;
 const ART: &[(&str, &[u8])] = include!(concat!(env!("OUT_DIR"), "/assets.rs"));
 #[derive(Clone, Copy)]
@@ -62,6 +64,7 @@ pub struct Draw {
     showing_film: bool,
     images: HashMap<&'static str, Region>,
     reliefs: HashMap<&'static str, Relief>,
+    gallery: [GalleryTrack; 3],
     collectibles: HashMap<&'static str, Vec<Region>>,
     letters: [HashMap<char, Letter>; 3],
     batch: Vec<Sprite>,
@@ -241,9 +244,78 @@ impl Relief {
         })
     }
 }
+// These three long tracks are only displayed by the F2 viewer. Each track
+// needs one frame at a time, even when the two squid layers overlap.
+fn gallery_track(name: &str) -> Option<usize> {
+    if name.starts_with("spritesheets/loading/") && !name.ends_with("loading_000201.png") {
+        Some(0)
+    } else if name.starts_with("spritesheets/squid/tentacle_static/") {
+        Some(1)
+    } else if name.starts_with("spritesheets/squid/tentacle_attack/") {
+        Some(2)
+    } else {
+        None
+    }
+}
+
+#[derive(Default)]
+struct GalleryTrack {
+    requested: Option<&'static str>,
+    resident: Option<&'static str>,
+}
+
+fn upload(queue: &Queue, texture: &Texture, r: Region, buf: &[u8]) {
+    let width = r.size.x as u32;
+    queue.write_texture(
+        TexelCopyTextureInfo {
+            texture,
+            mip_level: 0,
+            origin: Origin3d {
+                x: r.xy.x as u32,
+                y: r.xy.y as u32,
+                z: r.page as u32,
+            },
+            aspect: TextureAspect::All,
+        },
+        buf,
+        TexelCopyBufferLayout {
+            offset: 0,
+            bytes_per_row: Some(width * 4),
+            rows_per_image: None,
+        },
+        Extent3d {
+            width,
+            height: r.size.y as u32,
+            depth_or_array_layers: 1,
+        },
+    );
+}
+
+// Cache the hash lattice used by the 16 scattering samples. Duplicate
+// the first row and column at the far edge for seamless linear filtering.
+fn cloud_lattice() -> Image {
+    const N: usize = 512;
+    let mut pixels = vec![0; (N + 1) * (N + 1) * 4];
+    for (i, pixel) in pixels.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+        let x = (i % (N + 1) % N) as f32 - 128.;
+        let y = (i / (N + 1) % N) as f32 - 128.;
+        // Match hash() in sprite.wgsl. The atlas alpha channel is linear.
+        let [a, b, c] = [x * 0.1031, y * 0.1030, x * 0.0973].map(|f| f - f.floor());
+        let h = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33);
+        let hash = ((a + h + (b + h)) * (c + h)).fract();
+        pixel[3] = (hash * 255.).round() as u8;
+    }
+    Image {
+        w: N as u32 + 1,
+        h: N as u32 + 1,
+        pixels,
+    }
+}
+
 fn atlas(device: &Device, queue: &Queue) -> (Draw, Texture) {
     let mut data: Vec<_> = ART
         .iter()
+        .filter(|(k, _)| gallery_track(k).is_none())
         .map(|&(k, b)| {
             let mut img = decode(b);
             if k.ends_with("feathermanbg.jpg") {
@@ -260,32 +332,33 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, Texture) {
             (k, img)
         })
         .collect();
+    data.push(("cloud lattice", cloud_lattice()));
     data.sort_by_key(|(_, img)| std::cmp::Reverse(img.h));
-    let mut x = 0;
-    let mut y = 0;
-    let mut row = 0;
-    let mut page = 0;
+    // Reuse gaps on earlier shelves and pages before allocating another
+    // 64 MiB layer. Preserve the transparent gutter between neighbours.
+    let mut rows: Vec<(u32, u32, u32, usize)> = Vec::new();
+    let mut bottoms = vec![0];
     let mut allocate = |w: u32, h: u32| {
         assert!(w <= W && h <= H);
-        if x + w > W {
-            x = 0;
-            y += row + 2;
-            row = 0
-        }
-        if y + h > H {
-            x = 0;
-            y = 0;
-            row = 0;
-            page += 1
-        }
-        let r = Region {
+        let row = rows
+            .iter()
+            .position(|&(x, _, height, _)| h <= height && x + w <= W)
+            .unwrap_or_else(|| {
+                let page = bottoms.iter().position(|y| y + h <= H).unwrap_or_else(|| {
+                    bottoms.push(0);
+                    bottoms.len() - 1
+                });
+                rows.push((0, bottoms[page], h, page));
+                bottoms[page] += h + 2;
+                rows.len() - 1
+            });
+        let (x, y, _, page) = rows[row];
+        rows[row].0 += w + 2;
+        Region {
             xy: v(x as f32, y as f32),
             size: v(w as f32, h as f32),
             page: page as f32,
-        };
-        x += w + 2;
-        row = row.max(h);
-        r
+        }
     };
     let mut images = HashMap::new();
     let mut reliefs = HashMap::new();
@@ -306,6 +379,17 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, Texture) {
                 (1768, 2500)
             };
             images.insert("painting", allocate(w, h));
+        }
+    }
+    let mut slots = [None; 3];
+    for &(name, bytes) in ART {
+        if let Some(track) = gallery_track(name) {
+            // Read dimensions without inflating the PNG at launch.
+            let reader = png::Decoder::new(Cursor::new(bytes)).read_info().unwrap();
+            let (w, h) = reader.info().size();
+            let r = *slots[track].get_or_insert_with(|| allocate(w, h));
+            assert_eq!(r.size, v(w as f32, h as f32));
+            images.insert(name, r);
         }
     }
     let mut collectibles = HashMap::new();
@@ -391,7 +475,7 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, Texture) {
         size: Extent3d {
             width: W,
             height: H,
-            depth_or_array_layers: page + 1,
+            depth_or_array_layers: bottoms.len() as u32,
         },
         mip_level_count: 1,
         sample_count: 1,
@@ -401,30 +485,7 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, Texture) {
         view_formats: &[],
     });
     for (r, buf) in uploads {
-        let width = r.size.x as u32;
-        queue.write_texture(
-            TexelCopyTextureInfo {
-                texture: &tex,
-                mip_level: 0,
-                origin: Origin3d {
-                    x: r.xy.x as u32,
-                    y: r.xy.y as u32,
-                    z: r.page as u32,
-                },
-                aspect: TextureAspect::All,
-            },
-            &buf,
-            TexelCopyBufferLayout {
-                offset: 0,
-                bytes_per_row: Some(width * 4),
-                rows_per_image: None,
-            },
-            Extent3d {
-                width,
-                height: r.size.y as u32,
-                depth_or_array_layers: 1,
-            },
-        );
+        upload(queue, &tex, r, &buf);
     }
     (
         Draw {
@@ -435,6 +496,7 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, Texture) {
             showing_film: false,
             images,
             reliefs,
+            gallery: Default::default(),
             collectibles,
             letters,
             batch: Vec::with_capacity(MAX),
@@ -767,7 +829,12 @@ impl Draw {
             self.size,
             map,
             0.,
-            [levels[0], levels[1], 0., 1.],
+            if atmosphere {
+                let region = self.images["cloud lattice"];
+                [region.xy.x, region.xy.y, region.page, 1.]
+            } else {
+                [levels[0], levels[1], 0., 1.]
+            },
             0.,
         );
     }
@@ -825,10 +892,14 @@ impl Draw {
         let interface = name.starts_with("spritesheets/nonGameUi/") && !name.ends_with(".jpg")
             || name.starts_with("spritesheets/inGameUi/")
             || name.starts_with("spritesheets/loading/");
+        let (&key, &region) = self.images.get_key_value(name).expect("missing sprite");
+        if let Some(track) = gallery_track(name) {
+            self.gallery[track].requested = Some(key);
+        }
         self.stamp(
             p,
             size,
-            self.images[name],
+            region,
             angle,
             rgba(color, alpha),
             if interface { -1. } else { 0. },
@@ -1270,30 +1341,20 @@ impl Gpu {
             let img = decode(crate::storybook::PAINTINGS[index]);
             let r = self.draw.images["painting"];
             assert_eq!(r.size, v(img.w as f32, img.h as f32));
-            self.queue.write_texture(
-                TexelCopyTextureInfo {
-                    texture: &self.atlas,
-                    mip_level: 0,
-                    origin: Origin3d {
-                        x: r.xy.x as u32,
-                        y: r.xy.y as u32,
-                        z: r.page as u32,
-                    },
-                    aspect: TextureAspect::All,
-                },
-                &img.pixels,
-                TexelCopyBufferLayout {
-                    offset: 0,
-                    bytes_per_row: Some(img.w * 4),
-                    rows_per_image: None,
-                },
-                Extent3d {
-                    width: img.w,
-                    height: img.h,
-                    depth_or_array_layers: 1,
-                },
-            );
+            upload(&self.queue, &self.atlas, r, &img.pixels);
             self.loaded = Some(index);
+        }
+        for track in &mut self.draw.gallery {
+            if let Some(key) = track
+                .requested
+                .take()
+                .filter(|k| Some(*k) != track.resident)
+            {
+                let (_, bytes) = ART.iter().find(|(name, _)| *name == key).unwrap();
+                let img = decode(bytes);
+                upload(&self.queue, &self.atlas, self.draw.images[key], &img.pixels);
+                track.resident = Some(key);
+            }
         }
         self.queue
             .write_buffer(&self.screen, 16, bytemuck::bytes_of(&self.draw.light));
@@ -1368,6 +1429,45 @@ impl Gpu {
         true
     }
 }
+#[test]
+fn cloud_lattice_wraps_at_the_texel_boundary() {
+    let tile = cloud_lattice();
+    let width = tile.w as usize;
+    let pixels = tile.pixels.as_chunks::<4>().0;
+    assert_eq!(width, 513);
+    assert_eq!(tile.h, tile.w);
+    assert!(pixels.iter().any(|p| p[3] > 200));
+    for i in 0..width {
+        assert_eq!(pixels[i], pixels[(width - 1) * width + i]);
+        assert_eq!(pixels[i * width], pixels[(i + 1) * width - 1]);
+    }
+}
+
+#[test]
+fn gallery_tracks_fit_one_slot_per_layer() {
+    let mut counts = [0; 3];
+    let mut sizes = [None; 3];
+    for &(name, bytes) in ART {
+        if let Some(i) = gallery_track(name) {
+            counts[i] += 1;
+            let img = decode(bytes);
+            assert_eq!(*sizes[i].get_or_insert((img.w, img.h)), (img.w, img.h));
+        }
+    }
+    assert_eq!(counts, [41, 50, 30]);
+    for (scene, end) in [("squid", 81), ("loading", 40)] {
+        for t in 0..=end {
+            let mut seen = [false; 3];
+            for part in crate::scene::sample(scene, t as f32, V::zeros(), 1., 0.) {
+                if let Some(i) = gallery_track(part.art) {
+                    assert!(!seen[i]);
+                    seen[i] = true;
+                }
+            }
+        }
+    }
+}
+
 #[test]
 fn flight_atlas() {
     use std::collections::HashSet;

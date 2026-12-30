@@ -11,6 +11,7 @@ if [[ ${1:-} != --movies ]]; then
   gzip -nf -6 "$web/featherman_bg.wasm"
   mv "$web/featherman_bg.wasm.gz" "$web/featherman.pack"
   cp ../site/play/* "$web/"
+  python3 ../site/intro.py "$web/index.html"
   # Keep cached JS bindings and game data paired across Pages deployments.
   revision=$(sha256sum "$web/featherman.pack" "$web"/*.js | sha256sum | cut -c1-12)
   # Keep progress measurable when a proxy omits Content-Length.

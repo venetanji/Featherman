@@ -50,11 +50,13 @@ pub fn stop(i: usize) -> V {
     static POINTS: OnceLock<[V; STOPS.len()]> = OnceLock::new();
     POINTS.get_or_init(|| STOPS.map(|(_, x, y)| nearest(project(x, y))))[i]
 }
-#[derive(Clone, Copy)]
 struct Post {
     height: f32,
     distance: f32,
     nearest: usize,
+    shade: OnceLock<Shade>,
+}
+struct Shade {
     horizon: [f32; 5],
     exposure: f32,
 }
@@ -72,8 +74,7 @@ fn grid() -> &'static [Post] {
                     height,
                     distance: f32::INFINITY,
                     nearest: i,
-                    horizon: [0.; 5],
-                    exposure: 1.,
+                    shade: OnceLock::new(),
                 }
             })
             .collect();
@@ -127,52 +128,62 @@ fn grid() -> &'static [Post] {
         for p in &mut posts {
             p.distance = (p.distance.sqrt() - 5.) * if p.height > 0. { -1. } else { 1. };
         }
-        // Bake the horizon slopes for the five azimuths swept by the sun.
-        // The runtime interpolates these as the sun moves across the sky.
-        for i in 0..posts.len() {
-            if posts[i].distance > 64. {
-                continue;
-            }
-            let z = posts[i].height.clamp(0., 2154.) * 0.065;
-            // Occlusion by nearby hills remains visible even with overhead sun.
-            // Sample both banks of a valley without wrapping across map edges.
-            let mut cover = 0.;
-            for dy in -1_isize..=1 {
-                for dx in -1_isize..=1 {
-                    if (dx, dy) == (0, 0) {
-                        continue;
-                    }
-                    let mut slope = 0_f32;
-                    let run = (dx as f32 * DX).hypot(dy as f32 * DY);
-                    for step in [1, 3, 7] {
-                        let x = (i % COLS).wrapping_add_signed(dx * step);
-                        let y = (i / COLS).wrapping_add_signed(dy * step);
-                        if x >= COLS || y >= ROWS {
-                            break;
-                        }
-                        let rise = posts[y * COLS + x].height.clamp(0., 2154.) * 0.065 - z;
-                        slope = slope.max(rise / (step as f32 * run));
-                    }
-                    cover += slope / (0.52 + slope);
+        posts
+    })
+}
+// Only bake the five horizon slopes for samples the camera actually sees.
+// Landing checks and route planning need no lighting data.
+fn shade(posts: &[Post], i: usize) -> &Shade {
+    posts[i].shade.get_or_init(|| {
+        if posts[i].distance > 64. {
+            return Shade {
+                exposure: 1.,
+                horizon: [0.; 5],
+            };
+        }
+        let z = posts[i].height.clamp(0., 2154.) * 0.065;
+        // Occlusion by nearby hills remains visible even with overhead sun.
+        // Sample both banks of a valley without wrapping across map edges.
+        let mut cover = 0.;
+        for dy in -1_isize..=1 {
+            for dx in -1_isize..=1 {
+                if (dx, dy) == (0, 0) {
+                    continue;
                 }
-            }
-            posts[i].exposure = 1. - 0.85 * cover / 8.;
-            for (bearing, dx) in (-2_i32..=2).enumerate() {
-                let spacing = (DY * DY + (dx as f32 * DX).powi(2)).sqrt();
-                let mut horizon = 0_f32;
-                for step in 1..=12.min(i / COLS) {
-                    let x = (i % COLS) as i32 + dx * step as i32;
-                    if !(0..COLS as i32).contains(&x) {
+                let mut slope = 0_f32;
+                let run = (dx as f32 * DX).hypot(dy as f32 * DY);
+                for step in [1, 3, 7] {
+                    let x = (i % COLS).wrapping_add_signed(dx * step);
+                    let y = (i / COLS).wrapping_add_signed(dy * step);
+                    if x >= COLS || y >= ROWS {
                         break;
                     }
-                    let neighbor = (i / COLS - step) * COLS + x as usize;
-                    let rise = posts[neighbor].height.clamp(0., 2154.) * 0.065 - z;
-                    horizon = horizon.max(rise / (spacing * step as f32));
+                    let rise = posts[y * COLS + x].height.clamp(0., 2154.) * 0.065 - z;
+                    slope = slope.max(rise / (step as f32 * run));
                 }
-                posts[i].horizon[bearing] = horizon;
+                cover += slope / (0.52 + slope);
             }
         }
-        posts
+        let exposure = 1. - 0.85 * cover / 8.;
+        let mut slopes = [0.; 5];
+        for (bearing, dx) in (-2_i32..=2).enumerate() {
+            let spacing = (DY * DY + (dx as f32 * DX).powi(2)).sqrt();
+            let mut horizon = 0_f32;
+            for step in 1..=12.min(i / COLS) {
+                let x = (i % COLS) as i32 + dx * step as i32;
+                if !(0..COLS as i32).contains(&x) {
+                    break;
+                }
+                let neighbor = (i / COLS - step) * COLS + x as usize;
+                let rise = posts[neighbor].height.clamp(0., 2154.) * 0.065 - z;
+                horizon = horizon.max(rise / (spacing * step as f32));
+            }
+            slopes[bearing] = horizon;
+        }
+        Shade {
+            horizon: slopes,
+            exposure,
+        }
     })
 }
 fn at(p: V) -> usize {
@@ -205,7 +216,7 @@ fn shore_distance(p: V) -> f32 {
     }
 }
 pub fn nearest(p: V) -> V {
-    let a = grid()[at(p)];
+    let a = &grid()[at(p)];
     if land(p) {
         p
     } else if a.height > 0. {
@@ -244,7 +255,8 @@ pub fn surface(d: &mut Draw, cam: V, zoom: f32, chart: bool) {
     let a = (bearing as usize).min(3);
     let blend = bearing - a as f32;
     let altitude = sz / sx.hypot(sy);
-    let sunlight = |p: &Post| {
+    let sunlight = |i| {
+        let p = shade(posts, i);
         let horizon = p.horizon[a] * (1. - blend) + p.horizon[a + 1] * blend;
         let f = (0.5 + (altitude - horizon) * 1.65).clamp(0., 1.);
         p.exposure * (0.16 + 0.84 * f * f * (3. - 2. * f))
@@ -252,8 +264,8 @@ pub fn surface(d: &mut Draw, cam: V, zoom: f32, chart: bool) {
     for y in (y0..y1).step_by(stride) {
         for x in (x0..x1).step_by(stride) {
             let i = y * COLS + x;
-            let corners =
-                [i, i + stride, i + stride * COLS, i + stride * (COLS + 1)].map(|j| &posts[j]);
+            let indices = [i, i + stride, i + stride * COLS, i + stride * (COLS + 1)];
+            let corners = indices.map(|j| &posts[j]);
             if corners.iter().all(|p| p.distance > 64.) {
                 continue;
             }
@@ -263,7 +275,7 @@ pub fn surface(d: &mut Draw, cam: V, zoom: f32, chart: bool) {
                 zoom,
                 corners.map(|p| p.height),
                 corners.map(|p| p.distance),
-                corners.map(sunlight),
+                indices.map(sunlight),
             );
         }
     }
@@ -480,6 +492,19 @@ pub fn chart(d: &mut Draw, g: &crate::game::Game) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn shading_is_cached_and_finite_at_the_edges_and_along_the_route() {
+        let posts = grid();
+        for i in [0, COLS - 1, posts.len() - COLS, posts.len() - 1]
+            .into_iter()
+            .chain((0..=END).map(|j| at(stop(j))))
+        {
+            let lit = shade(posts, i);
+            assert!(std::ptr::eq(lit, shade(posts, i)));
+            assert!((0.15..=1.).contains(&lit.exposure));
+            assert!(lit.horizon.iter().all(|s| s.is_finite() && *s >= 0.));
+        }
+    }
     #[test]
     fn projection_and_migration() {
         let lat = project(120., 30.);

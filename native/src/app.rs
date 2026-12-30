@@ -590,7 +590,12 @@ fn launch(event_loop: EventLoop<()>, save_dir: Option<std::path::PathBuf>) {
         title_time: 0.,
         previous_mode: Mode::Menu,
         gallery: None,
-        intro: if bench || reel { 2. } else { 0. },
+        // The browser already played intro.csd before downloading the game.
+        intro: if cfg!(target_arch = "wasm32") || bench || reel {
+            2.
+        } else {
+            0.
+        },
         acc: 0.,
         bench,
         frames: 0,

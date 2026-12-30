@@ -23,7 +23,11 @@ a{color:inherit}
 #tools.idle:not(:hover,:focus-within){opacity:0;pointer-events:none}
 #tools>*{display:grid;place-items:center;border:1px solid #fff7;border-radius:50%;width:36px;height:36px;background:#0c3644bf;color:#fff9e8;cursor:pointer;padding:7px}
 #tools>*:hover{background:#0c3644}
-svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#studio{position:fixed;inset:0;display:grid;place-items:center;background:black;overflow:hidden;animation:studio 2s linear forwards}
+#studio svg{width:min(290px,90vw,85dvh);overflow:visible}
+#studio g[style]{animation-duration:2s;animation-timing-function:linear;animation-fill-mode:both}
+@keyframes studio{0%,83.333%{opacity:1}100%{opacity:0;visibility:hidden}}
+#tools svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -37,6 +41,7 @@ svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 <a href="../" title="Back to downloads" aria-label="Back to downloads"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
 <button id="expand" aria-label="Toggle fullscreen" title="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
 </div>
+<div id="studio" role="img" aria-label="Hagao Studio"><!-- intro.csd --></div>
 <script type="module" src="play.js"></script>
 </body>
 </html>

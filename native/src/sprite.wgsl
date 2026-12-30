@@ -325,10 +325,18 @@ fn shafts(origin:vec2f,span:vec2f)->f32 {
     }
     return sum;
 }
+// The atlas has a 512-cell repeating noise tile, with one extra sample
+// at each edge. Retain the cubic interpolation used by noise().
+fn cloud_noise(p:vec2f,tile:vec3f)->f32 {
+    let f=fract(p);
+    let cell=fract((floor(p)+128.)/512.)*512.;
+    let uv=(tile.xy+0.5+cell+f*f*(3.-2.*f))/frame.screen.zw;
+    return textureSampleLevel(atlas,linear,uv,i32(tile.z+0.5),0.).a;
+}
 // Integrate single scattering from eye to ground through a 288-unit layer.
 // Sample each light ray where it intersects the drifting cloud deck. The
 // camera is oblique, so the ground footprint moves with sample altitude.
-fn air(p:vec2f,t:f32)->vec4f {
+fn air(p:vec2f,t:f32,tile:vec3f)->vec4f {
     let sun=frame.direction.xyz;
     let beam=frame.shaft;
     let night=frame.ambient.a;
@@ -361,9 +369,9 @@ fn air(p:vec2f,t:f32)->vec4f {
     for(var i=0;i<16;i++) {
         let z=288.-(f32(i)+0.5)*18.;
         let ray=cloud+step*z;
-        let gap=noise(ray/vec2f(132.,107.))*0.72+noise(ray/48.)*0.28;
+        let gap=cloud_noise(ray/vec2f(132.,107.),tile)*0.72+cloud_noise(ray/48.,tile)*0.28;
         let opening=smoothstep(0.48,0.63,gap+0.13*(0.5-broad));
-        let fog=noise((drift+vec2f(0.39,0.65)*z)/142.);
+        let fog=cloud_noise((drift+vec2f(0.39,0.65)*z)/142.,tile);
         let density=(0.011+0.024*fog)*(0.67+0.74*mist);
         light+=through*density*opening;
         through*=1.-density;
@@ -692,7 +700,7 @@ fn story_shot(o:Out)->vec4f {
     if o.style.z< -4.5 {return squall(w,t,o.color.y,o.color.z,o.color.w>0.5);}
     if o.style.z< -3.5 {return o.color;}
     if o.style.z< -2.5 {
-        let haze=air(w,t);
+        let haze=air(w,t,o.color.yzw);
         let ice=season_air(w,t);
         let a=ice.a+(1.-ice.a)*haze.a;
         let rgb=ice.rgb*ice.a+haze.rgb*haze.a*(1.-ice.a);

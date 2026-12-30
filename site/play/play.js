@@ -10,6 +10,25 @@ const tools = document.querySelector('#tools');
 const expand = document.querySelector('#expand');
 let timeout, failed = false;
 
+// The intro begins with the page, while the browser prepares the renderer.
+// Start the pack after it so even cached downloads begin with the egg.
+async function showStudio() {
+  const studio = document.querySelector('#studio');
+  const intro = studio.getAnimations()[0];
+  if (intro) {
+    const skip = () => intro.finish();
+    const key = e => {
+      if (['Enter', 'Space', 'Escape'].includes(e.code)) skip();
+    };
+    studio.addEventListener('pointerdown', skip);
+    addEventListener('keydown', key);
+    await intro.finished;
+    removeEventListener('keydown', key);
+  }
+  studio.remove();
+}
+const studioDone = showStudio();
+
 function showProgress(fraction) {
   progress.value = fraction;
   // The 5 × 9 sheet holds poses 0–40. Only a complete download gets pose 40.
@@ -59,6 +78,7 @@ try {
   const adapter = await navigator.gpu?.requestAdapter().catch(()=>null);
   useGL ||= !adapter || adapter.info?.isFallbackAdapter;
   const {default: init} = await import('./featherman.js');
+  await studioDone;
   const response = await fetch('featherman.pack');
   if (!response.ok) throw new Error(response.statusText);
   const total = Number(loading.dataset.packBytes) || Number(response.headers.get('content-length'));
