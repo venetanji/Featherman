@@ -23,6 +23,8 @@ info = dict(CFBundleExecutable="$(EXECUTABLE_NAME)", CFBundleIdentifier="$(PRODU
             CFBundleName="Featherman", CFBundlePackageType="APPL", CFBundleInfoDictionaryVersion="6.0",
             CFBundleShortVersionString="$(MARKETING_VERSION)", CFBundleVersion="$(CURRENT_PROJECT_VERSION)",
             LSRequiresIPhoneOS=True, UILaunchScreen={}, UIRequiresFullScreen=True,
+            # Offline game. Reassess if the app or its dependencies add encryption.
+            ITSAppUsesNonExemptEncryption=False,
             UIApplicationSceneManifest={
                 "UIApplicationSupportsMultipleScenes": False,
                 "UISceneConfigurations": {"UIWindowSceneSessionRoleApplication": [{

@@ -3,18 +3,24 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 out=${RUNNER_TEMP:-"$PWD/target"}/ios-simulator
 mkdir -p "$out/smoke"
-udid=$(xcrun simctl list devices available -j | python3 -c '
-import json,re,sys
-devices = json.load(sys.stdin)["devices"]
-# Xcode 27 may append a device family such as iPhone19 to the runtime.
-phones = [(tuple(map(int, version[1].split("-"))), d["udid"])
-          for runtime, group in devices.items()
-          if (version := re.search(r"iOS-([0-9]+(?:-[0-9]+)*)", runtime))
-          if int(version[1].split("-")[0]) >= 27
-          for d in group if d["name"].startswith("iPhone")]
+# Device-specific runtime IDs can include suffixes like iPhone19,1.
+# Read the runtime version from simctl instead of parsing its identifier.
+udid=$(xcrun simctl list -j | python3 -c '
+import json, sys
+inventory = json.load(sys.stdin)
+phones = []
+for runtime in inventory["runtimes"]:
+    if not runtime["isAvailable"] or not runtime["name"].startswith("iOS "):
+        continue
+    version = tuple(map(int, runtime["version"].split(".")))
+    if version[0] < 27:
+        continue
+    for device in inventory["devices"].get(runtime["identifier"], []):
+        if device["isAvailable"] and device["name"].startswith("iPhone"):
+            phones.append((version, device["name"] == "iPhone 17", device["udid"]))
 if not phones:
     sys.exit("No iOS 27 or newer iPhone simulator installed")
-print(max(phones)[1])')
+print(max(phones)[-1])')
 xcrun simctl bootstatus "$udid" -b
 xcrun simctl install "$udid" "$out/products/Featherman.app"
 log="$out/smoke/console.log"
