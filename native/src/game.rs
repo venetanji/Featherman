@@ -545,29 +545,36 @@ impl Game {
         if self.lesson < 4 {
             return (
                 [
-                    "Land on the wetland",
-                    "Land on the mountain",
-                    "Find the second wetland",
-                    "Land on the breeding grounds",
+                    "Fly over the wetland",
+                    "Fly over the mountain",
+                    "Fly over the next wetland",
+                    "Fly over the breeding grounds",
                 ][self.lesson],
                 self.lesson_area().pos,
-            );
-        }
-        if self.id != 0 && self.track.next > 0 && self.track.next < flyway::END {
-            return (
-                flyway::STOPS[self.track.next].0,
-                flyway::stop(self.track.next),
             );
         }
         if self.south {
             return (
                 if self.resting && self.on("store") {
                     "Rest here until spring"
+                } else if self.id != 0 {
+                    "Land at Deep Bay"
                 } else {
                     "Land at the winter store"
                 },
                 self.map.store,
             );
+        }
+        // Point across the world to the bay. Only choose individual
+        // pickups once the flock is close enough to forage there.
+        if self.id != 0 {
+            let bay = flyway::stop(flyway::END);
+            if self.sticks == 3 {
+                return ("Land at Gyeonggi Bay", bay);
+            }
+            if (p - bay).norm() > 650. {
+                return ("Fly to Gyeonggi Bay", bay);
+            }
         }
         if self.sticks < 3 {
             let target = self
@@ -607,6 +614,29 @@ impl Game {
             });
         }
     }
+    fn advance_lesson(&mut self) -> bool {
+        if self.lesson < 4 && self.lesson_area().contains(self.pos()) {
+            self.lesson += 1;
+            self.message = (
+                [
+                    "Land at wetlands to recharge",
+                    "A new bird joined you!",
+                    "Food also restores energy",
+                    "Fly over sticks to collect them",
+                ][self.lesson - 1],
+                2.2,
+            );
+            if self.lesson == 2 {
+                self.grow(1);
+                self.sound.play(Cue::Hatch)
+            } else {
+                self.sound.play(Cue::Coin);
+            }
+            self.burst(self.pos(), 0xffca53, 12);
+            return true;
+        }
+        false
+    }
     fn land(&mut self) {
         if self.hatch.is_some() || self.story.arriving() {
             return;
@@ -630,25 +660,10 @@ impl Game {
             b.velocity = V::zeros();
         }
 
-        if self.story_landing() {
+        if self.story_landing() || self.advance_lesson() {
             return;
         }
-        if self.lesson < 4 && self.lesson_area().contains(self.pos()) {
-            self.lesson += 1;
-            self.message = (
-                [
-                    "Wetlands restore energy",
-                    "A new bird joined you!",
-                    "Food also restores energy",
-                    "Fly over sticks to collect them",
-                ][self.lesson - 1],
-                2.2,
-            );
-            if self.lesson == 2 {
-                self.grow(1);
-                self.sound.play(Cue::Hatch)
-            }
-        } else if self.on("store") {
+        if self.on("store") {
             self.at_store = true;
             if self.birds.len() >= self.route().goal {
                 self.mode = Mode::Won;
@@ -785,7 +800,6 @@ impl Game {
         self.snow = (self.snow + dt * speed).min(refuge);
         if self.at_store && self.snow >= refuge {
             self.year += 1;
-            self.track.next = 1;
             self.south = false;
             self.map.restock(self.id, &mut self.rng);
             self.message = ("Spring! Head north", 2.);
@@ -1155,7 +1169,6 @@ impl Game {
                 self.grow(r.brood);
                 self.sticks = 0;
                 self.south = true;
-                self.track.next = flyway::END - 1;
                 self.hatch = None;
                 self.score += 100 * r.brood;
                 self.burst(self.pos(), 0xffca53, 54);
@@ -1228,8 +1241,12 @@ impl Game {
         }
         self.update_flock(dt);
         if self.id != 0 {
-            self.track
-                .record(self.birds[0].last, self.birds[0].p, self.south);
+            self.track.record(self.birds[0].last, self.pos());
+            if self.story.solo() {
+                self.track.guide(self.pos(), self.south);
+            }
+        } else if !self.resting && self.tumble <= 0. {
+            self.advance_lesson();
         }
         self.collect();
         if self.energy <= 0. && self.recovery.is_none() && self.mode == Mode::Fly {
@@ -1272,6 +1289,36 @@ impl Game {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn tutorial_flyovers_count_once_without_landing() {
+        let mut g = Game::new(0, 745, Sound::new());
+        g.hazards.clear();
+        let initial = g.birds.len();
+        for lesson in 1..=4 {
+            g.birds[0].p = g.lesson_area().pos;
+            for _ in 0..2 {
+                g.tick(v(0., -1.), false);
+                assert!(!g.resting);
+                assert_eq!(g.lesson, lesson);
+            }
+        }
+        assert_eq!(g.birds.len(), initial + 1);
+    }
+
+    #[test]
+    fn arcade_bearings_point_to_the_destination_on_any_route() {
+        for id in 1..=3 {
+            let mut g = Game::new(id, 745, Sound::new());
+            for i in [0, 7, 2, 9] {
+                g.birds[0].p = flyway::stop(i);
+                g.south = false;
+                assert_eq!(g.objective().1, flyway::stop(flyway::END));
+                g.south = true;
+                assert_eq!(g.objective().1, g.map.store);
+            }
+        }
+    }
+
     #[test]
     fn turns_travel_down_a_compact_flock() {
         let mut g = Game::new(3, 745, Sound::new());

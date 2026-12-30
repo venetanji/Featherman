@@ -45,7 +45,7 @@ Run a local build from the repository root with `native/target/release/featherma
 
 Use arrows and **Enter**, a controller or the pointer. The title screen offers **Story**, **Arcade** and **Tutorial**. Arcade offers Hatching, Juvenile and Aviator on the same East Asian coastline. The three levels vary flight power, energy use, flock size, winter speed, hazard density and brood goals. Space skips the opening animation.
 
-Tap a direction to flap. Build speed with repeated taps or hold to keep flapping. Release to soar, then tap **X** for another beat along the current heading. WASD, arrows, the left stick and dragging also steer. Tap **Space**, the controller’s **A** or the screen to land. Release the direction before taking off again.
+Tap a direction to flap. Build speed with repeated taps or hold to keep flapping. Release to soar, then tap **X** for another beat along the current heading. WASD, arrows, the left stick and dragging also steer. Tap **Space**, the controller’s **A** or the screen to land. Release the direction before taking off again. In Tutorial, fly over the four marked areas in order. Landing is optional until you’re ready to nest.
 
 The top panel shows the chapter or difficulty, flock size, energy percentage, feathers and coins. Watch the yellow lightning bar. A green **+** suggests a rest stop when the route is long. Land to recharge, especially at wetlands. Food gives a small boost. Exhaustion sends a bird toward shore and out of your flock. The last bird can spend a feather to recover. Feathers also absorb energy damage from storms. Water offers no recovery. Sharks approach only in deep water, at least 150 map units offshore and at least 20 metres deep on the geographic routes. The painted tutorial uses only distance from land.
 
@@ -55,7 +55,7 @@ A blue dashed circle marks rain that slows you down. An amber circle marks a lig
 
 Gather three sticks and land on the breeding cliffs. Hold the landing control to warm the nest. Fly south to the store and stay there to advance winter. Each spring brings more sticks. Reach the flock goal and land at the store to win.
 
-In Story or Arcade, press **Tab**, use the controller's **Select** button or tap the 20 km scale to pause and view the map. Gold marks the 12-point route from Deep Bay to Gyeonggi Bay, about 2,490 km one way. Cyan tracks your own travel. The distance to your next target and accumulated travel use spherical distances between geographic coordinates. Tutorial retains its original practice scale.
+In Story or Arcade, press **Tab**, use the controller's **Select** button or tap the 20 km scale to pause and view the map. The gold arrow points to the current objective, circled on the map. Gold connects 12 landmarks between Deep Bay and Gyeonggi Bay, about 2,490 km along the coast. Cyan tracks your own flight. In Arcade and **The Leader**, the dashed line suggests one possible route. Choose your own crossings and rest stops. Near Gyeonggi Bay, the arrow helps you find sticks. The distance to your next target and accumulated travel use spherical distances between geographic coordinates. Tutorial retains its original practice scale.
 
 Daylight cycles every 96 seconds of gameplay. Press **F6** during flight to preview the next phase. Dawn, noon, sunset and midnight change the lighting without advancing the seasons or using energy. Pausing freezes the cycle. Each Arcade year opens with warmth moving north from Deep Bay. The thaw crosses the map in about 36 seconds on Hatching, 24 seconds on Juvenile or 20 seconds on Aviator. Summer lasts until the chicks hatch. Winter then moves south and waits just north of the winter store. Rest there after closing the shop to speed up the end of winter and start the next year. The length of a year depends on your flight and stopovers. The tutorial begins in summer so the first lessons are free of cold exposure.
 
@@ -67,9 +67,9 @@ The four chapters use 12 animated watercolors. Each original illustration from p
 
 In Story, scenes play until a flight or a decision. Press **Enter**, **Space**, controller **A** or tap the picture to advance. **Esc** returns to the menu. To watch all four chapters without changing your checkpoint, run `native/target/release/featherman --fullscreen --story-reel`.
 
-1. **The Little Spoonbill** — Follow the golden guide from Deep Bay to Gyeonggi Bay. Pass the coastal markers, land at the cliffs and find your way home. The young bird travels without a flock and skips nest building.
+1. **The Little Spoonbill** — Follow the golden guide from Deep Bay to Gyeonggi Bay. You can skip coastal markers. Land at the cliffs, then fly back and land at Deep Bay. The young bird travels without a flock and skips nest building.
 2. **The Gift** — Take the mask. On land the new guide wears the black feather coat. In flight a golden trail follows the leader.
-3. **The Leader** — Take seven birds north, hatch chicks and return with at least six birds. If too few make it, rest at the winter store and try again next spring.
+3. **The Leader** — Choose your route north with seven birds, hatch chicks and return with at least six birds. If too few make it, rest at the winter store and try again next spring.
 4. **The Legacy** — Accompany one young bird to the Shantou wetland and pass on the mask.
 
 **Continue** restarts the current leg from a local checkpoint. Coins and feathers carry over at checkpoints. Leaving mid-flight loses progress since the last checkpoint. **Replay** starts the story again after the ending. Arcade and Tutorial leave the story save alone.

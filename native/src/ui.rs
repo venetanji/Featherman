@@ -594,8 +594,7 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
     } else {
         format!("{} m", ((g.pos() - goal).norm() * 0.1).round() as u32)
     };
-    // Route tracking already points to the next stop by the time we land.
-    // Identify the actual resting place separately from that destination.
+    // A rest stop can be far from the current objective.
     let rest;
     let status = if let Some(target) = g.recovery {
         if (target - g.pos()).norm() > 0.01 {
@@ -697,11 +696,16 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
             let route = g.guide && warning.is_none() && g.recovery.is_none() && g.hatch.is_none();
             let head = p - v(0., 16.);
             if route {
+                let bearing = (goal - g.pos()).try_normalize(24.);
+                if let Some(dir) = bearing {
+                    controls::bearing(d, head - v(234., 0.), dir, 0.72);
+                }
+                let inset = if bearing.is_some() { 42. } else { 0. };
                 d.text(
                     Face::Vanilla,
                     &title,
-                    head - v(72., 0.),
-                    v(360., 28.),
+                    head - v(72. - inset * 0.5, 0.),
+                    v(360. - inset, 28.),
                     CREAM,
                 );
                 d.line(head + v(116., -8.), head + v(116., 8.), 2., RIM, 0.65);

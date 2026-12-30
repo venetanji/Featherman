@@ -328,7 +328,7 @@ pub struct Track {
     pub open: bool,
 }
 impl Track {
-    pub fn record(&mut self, last: V, p: V, south: bool) {
+    pub fn record(&mut self, last: V, p: V) {
         self.total += km(last, p);
         if self.points.last().is_none_or(|q| (*q - p).norm() > 38.) {
             if self.points.len() >= 3072 {
@@ -336,12 +336,26 @@ impl Track {
             }
             self.points.push(p);
         }
-        if (p - stop(self.next)).norm() < 142. {
-            self.next = if south {
-                self.next.saturating_sub(1)
-            } else {
-                (self.next + 1).min(END)
-            };
+    }
+
+    // The young bird follows the coast. Advance past any skipped stops
+    // without letting a detour or a storm rewind the guide.
+    pub fn guide(&mut self, p: V, south: bool) {
+        let end = if south { 0 } else { END };
+        // Rejoin at the closest remaining landmark even across bends where
+        // a shortcut never crosses the outgoing leg of a skipped stop.
+        let remaining = self.next.min(end)..=self.next.max(end);
+        let distance = |i| (p - stop(i)).norm_squared();
+        self.next = remaining
+            .min_by(|&a, &b| distance(a).total_cmp(&distance(b)))
+            .unwrap();
+        if self.next != end {
+            let here = stop(self.next);
+            let next = if south { self.next - 1 } else { self.next + 1 };
+            let delta = p - here;
+            if delta.norm_squared() <= 142. * 142. || delta.dot(&(stop(next) - here)) >= 0. {
+                self.next = next;
+            }
         }
     }
 }
@@ -393,8 +407,18 @@ pub fn chart(d: &mut Draw, g: &crate::game::Game) {
     for i in 1..=END {
         let a = screen(stop(i - 1));
         let b = screen(stop(i));
-        d.line(a, b, 5., 0x102532, 0.79);
-        d.line(a, b, 2.6, 0xffcf77, 1.);
+        if g.story.solo() {
+            d.line(a, b, 5., 0x102532, 0.79);
+            d.line(a, b, 2.6, 0xffcf77, 1.);
+        } else {
+            // Beyond the guided journey this is only a suggested coastal path.
+            let n = ((b - a).norm() / 12.).ceil();
+            for j in 0..n as usize {
+                let start = a.lerp(&b, j as f32 / n);
+                let end = a.lerp(&b, (j as f32 + 0.52) / n);
+                d.line(start, end, 2.4, GOLD, 0.68);
+            }
+        }
     }
     for pts in g.track.points.windows(2) {
         d.line(screen(pts[0]), screen(pts[1]), 3.8, 0x88fcff, 0.92);
@@ -415,7 +439,19 @@ pub fn chart(d: &mut Draw, g: &crate::game::Game) {
             d.text(Face::Vanilla, name, q, v(121., 18.) * k, CREAM);
         }
     }
+    let next = g.objective();
+    let goal = screen(next.1);
     let player = screen(g.pos());
+    if let Some(dir) = (goal - player).try_normalize(55.) {
+        controls::bearing(d, player + dir * 28., dir, 0.5);
+    }
+    // The open centre lets the player dot sit inside the destination ring.
+    for i in 0..20 {
+        let a = i as f32 * std::f32::consts::TAU / 20.;
+        let q = goal + v(a.cos(), a.sin()) * 14.;
+        d.dot(q, 4.1, 0x102634, 1.);
+        d.dot(q, 2.6, GOLD, 1.);
+    }
     d.dot(player, 12., 0xfffae8, 1.);
     d.dot(player, 8., 0x037981, 1.);
     let mint = 0xa4dcca;
@@ -427,7 +463,6 @@ pub fn chart(d: &mut Draw, g: &crate::game::Game) {
     controls::plaque(d, panel, size, 32., mint);
     let coord = coordinates(g.pos());
     let loc = format!("{:.2} N    {:.2} E", coord.y, coord.x);
-    let next = g.objective();
     let leg = format!("{:.1} km to target", km(g.pos(), next.1));
     let total = format!("{:.1} km travelled", g.track.total);
     let season = format!(
@@ -468,7 +503,8 @@ pub fn chart(d: &mut Draw, g: &crate::game::Game) {
             color,
         );
     }
-    for (side, label, color) in [(-1., "Route", GOLD), (1., "Track", 0x88fcff)] {
+    let route = if g.story.solo() { "Guide" } else { "Coast" };
+    for (side, label, color) in [(-1., route, GOLD), (1., "Track", 0x88fcff)] {
         let p = left + v(side * 67., 82.) * k;
         d.line(p - v(48., 0.) * k, p - v(23., 0.) * k, 4. * k, color, 1.);
         d.label(label, p + v(21., 0.) * k, 21. * k, CREAM);
@@ -492,6 +528,24 @@ pub fn chart(d: &mut Draw, g: &crate::game::Game) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn the_guide_rejoins_after_shortcuts_and_never_rewinds() {
+        for (south, start, shortcut, onward, end) in
+            [(false, 1, 7, 8, END), (true, END - 1, 2, 1, 0)]
+        {
+            let mut track = Track {
+                next: start,
+                ..Default::default()
+            };
+            track.guide(stop(shortcut), south);
+            assert_eq!(track.next, onward);
+            track.guide(stop(start), south);
+            assert_eq!(track.next, onward);
+            track.guide(stop(end), south);
+            assert_eq!(track.next, end);
+        }
+    }
+
     #[test]
     fn shading_is_cached_and_finite_at_the_edges_and_along_the_route() {
         let posts = grid();

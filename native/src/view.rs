@@ -645,73 +645,6 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
     if let Some(w) = warning {
         d.warning_edges(w.critical, w.pulse());
     }
-    if g.guide && g.hatch.is_none() && warning.is_none() && g.recovery.is_none() {
-        let target = screen(g.objective().1);
-        let delta = target - lead;
-        // Intersect the bearing with the visible playfield, keeping the HUD clear.
-        let p = marker(lead, target, s);
-        if (p - target).norm() > 1. {
-            let dir = delta.try_normalize(0.01).unwrap_or(v(0., -1.));
-            let side = v(dir.y, -dir.x);
-            d.dot(p, 26., INK, 0.96);
-            for sign in [-1., 1.] {
-                d.line(
-                    p + dir * 11.,
-                    p - dir * 8. + side * sign * 11.,
-                    5.,
-                    GOLD,
-                    1.,
-                )
-            }
-        } else {
-            for i in 0..18 {
-                let a = i as f32 * 0.349 + time * 0.6;
-                d.dot(
-                    p + v(a.sin(), a.cos()) * (55. + 3. * (3. * time).sin()),
-                    3.5,
-                    GOLD,
-                    1.,
-                );
-            }
-        }
-    }
-    if g.guide && (warning.is_some() || g.recovery.is_some()) && g.land_rate() == 0. {
-        // An exhausted bird flies to this same point when it breaks away.
-        let shore = screen(g.nearest_shore(player));
-        let dir = (shore - lead).try_normalize(0.01).unwrap_or(v(0., -1.));
-        let aim = marker(lead, shore, s);
-        let q = if (aim - lead).norm() < 88. {
-            lead + dir * 88.
-        } else {
-            aim
-        };
-        let ring = (time * 1.1).fract();
-        d.dot(q, 22. + 18. * ring, MINT, (1. - ring) * 0.48);
-        d.dot(q, 23., INK, 0.95);
-        d.dot(q, 18., MINT, 1.);
-        d.label("+", q, 38., INK);
-        if (aim - lead).norm() > 160. {
-            let side = v(-dir.y, dir.x);
-            let tip = aim - dir * 32.;
-            for sign in [-1., 1.] {
-                d.line(tip, tip - dir * 10. + side * sign * 8., 5., MINT, 1.);
-            }
-        }
-    } else if g.guide && !g.resting && g.energy < 0.54 && g.land_rate() == 0. {
-        let goal = g.objective().1;
-        if let Some(stop) = g
-            .stop(goal)
-            .filter(|p| (*p - goal).norm() > 150. && (goal - player).norm() > g.energy * 1700.)
-        {
-            let mut q = marker(lead, screen(stop), s);
-            if (q - marker(lead, screen(goal), s)).norm() < 58. {
-                q += (lead - q).try_normalize(0.01).unwrap_or(v(0., 1.)) * 62.;
-            }
-            d.dot(q, 22., INK, 0.95);
-            d.dot(q, 18., MINT, 1.);
-            d.label("+", q, 38., INK);
-        }
-    }
     for out in &g.leaving {
         let b = &out.bird;
         let p = b.last.lerp(&b.p, alpha);
@@ -852,6 +785,74 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
     for h in g.hazards.iter().filter(|h| h.kind <= 2) {
         let p = screen(h.pos + v(h.speed * (alpha - 1.) * STEP as f32, 0.));
         weather(d, h, p, time, zoom, player, true);
+    }
+    // Keep the bearing above storms and the flock. The mint rescue
+    // marker takes priority when the bird needs to find land immediately.
+    if g.guide && g.hatch.is_none() && warning.is_none() && g.recovery.is_none() {
+        let target = screen(g.objective().1);
+        let p = marker(lead, target, s);
+        let k = ui::hud_scale(s);
+        let pulse = (time * 4.).sin();
+        let visible = (p - target).norm() <= 1.;
+        if visible {
+            // A dark edge keeps the landing circle visible over beaches and snow.
+            for i in 0..20 {
+                let a = i as f32 * std::f32::consts::TAU / 20. + time * 0.35;
+                let q = p + v(a.sin(), a.cos()) * (52. + 3. * pulse) * k;
+                d.dot(q, 5. * k, INK, 0.85);
+                d.dot(q, 3.3 * k, GOLD, 1.);
+            }
+        }
+        if let Some(dir) = (target - lead).try_normalize(1.) {
+            let offset = if visible { 86. } else { 5. };
+            let q = p - dir * (offset - 4. * pulse) * k;
+            if !visible || (target - lead).norm() > 178. * k {
+                if !visible {
+                    d.dot(q + v(0., 3.) * k, 34. * k, INK, 0.36);
+                    d.dot(q, 33. * k, INK, 0.97);
+                    d.dot(q, 30. * k, GOLD, 1.);
+                    d.dot(q, 27. * k, 0x153b40, 1.);
+                }
+                crate::controls::bearing(d, q, dir, k);
+            }
+        }
+    }
+    if g.guide && (warning.is_some() || g.recovery.is_some()) && g.land_rate() == 0. {
+        // An exhausted bird flies to this same point when it breaks away.
+        let shore = screen(g.nearest_shore(player));
+        let dir = (shore - lead).try_normalize(0.01).unwrap_or(v(0., -1.));
+        let aim = marker(lead, shore, s);
+        let q = if (aim - lead).norm() < 88. {
+            lead + dir * 88.
+        } else {
+            aim
+        };
+        let ring = (time * 1.1).fract();
+        d.dot(q, 22. + 18. * ring, MINT, (1. - ring) * 0.48);
+        d.dot(q, 23., INK, 0.95);
+        d.dot(q, 18., MINT, 1.);
+        d.label("+", q, 38., INK);
+        if (aim - lead).norm() > 160. {
+            let side = v(-dir.y, dir.x);
+            let tip = aim - dir * 32.;
+            for sign in [-1., 1.] {
+                d.line(tip, tip - dir * 10. + side * sign * 8., 5., MINT, 1.);
+            }
+        }
+    } else if g.guide && !g.resting && g.energy < 0.54 && g.land_rate() == 0. {
+        let goal = g.objective().1;
+        if let Some(stop) = g
+            .stop(goal)
+            .filter(|p| (*p - goal).norm() > 150. && (goal - player).norm() > g.energy * 1700.)
+        {
+            let mut q = marker(lead, screen(stop), s);
+            if (q - marker(lead, screen(goal), s)).norm() < 68. {
+                q += (lead - q).try_normalize(0.01).unwrap_or(v(0., 1.)) * 70.;
+            }
+            d.dot(q, 22., INK, 0.95);
+            d.dot(q, 18., MINT, 1.);
+            d.label("+", q, 38., INK);
+        }
     }
     if let Some(w) = warning {
         // A small warning beside the lead bird follows the same two attacks

@@ -389,7 +389,7 @@ impl Game {
             match stage {
                 First => "Steer to flap. Release to soar. Tap to land.",
                 Return => "Follow the coast back to Deep Bay",
-                Lead => "Keep six together for the journey home",
+                Lead => "Choose your own route to the cliffs",
                 Home => "Bring at least six birds to Deep Bay",
                 Legacy => "Take the young bird to the first wetland",
                 _ => unreachable!(),
@@ -483,8 +483,9 @@ impl Game {
         if self.story.stage() == Legacy {
             return Some(("Land together at Shantou", flyway::stop(1)));
         }
-        if self.track.next != 0 && self.track.next != flyway::END {
-            return None;
+        if self.story.solo() && self.track.next != 0 && self.track.next != flyway::END {
+            let i = self.track.next;
+            return Some((flyway::STOPS[i].0, flyway::stop(i)));
         }
         match self.story.stage() {
             First => Some(("Land at Gyeonggi Bay", flyway::stop(flyway::END))),
@@ -505,11 +506,10 @@ impl Game {
         if !self.story.active {
             return false;
         }
-        let end = flyway::END;
         match self.story.stage() {
-            First if self.on("cliff") && self.track.next == end => self.arrive(Return),
-            Return if self.on("store") && self.track.next == 0 => self.arrive(Gift),
-            Home | Lead if self.south && self.on("store") && self.track.next == 0 => {
+            First if self.on("cliff") => self.arrive(Return),
+            Return if self.on("store") => self.arrive(Gift),
+            Home | Lead if self.south && self.on("store") => {
                 if self.birds.len() >= KEEP {
                     self.arrive(Legacy)
                 } else {
@@ -527,11 +527,8 @@ impl Game {
                 self.select = 0;
                 self.sound.play(Cue::Land);
             }
-            _ if self.on("store")
-                || self.on("cliff") && (self.story.solo() || self.track.next != end) =>
-            {
+            _ if self.on("store") || self.on("cliff") && self.story.solo() => {
                 self.sound.play(Cue::Land);
-                self.message = ("Follow the gold markers along the coast", 2.);
             }
             _ => return false,
         }
@@ -576,7 +573,6 @@ mod tests {
         assert_eq!((g.birds.len(), g.coins, g.feathers), (9, 67, 4));
         g.birds.truncate(5);
         g.birds[0].p = g.map.store;
-        g.track.next = 0;
         g.activate();
         assert_eq!(g.mode, Mode::Shop);
         assert_eq!(g.story.stage(), Home);
@@ -584,20 +580,46 @@ mod tests {
         fs::remove_dir(dir).unwrap();
     }
     #[test]
-    fn a_shortcut_does_not_award_the_mask() {
+    fn shortcuts_still_require_landing_at_each_story_destination() {
+        use crate::audio::Sound;
+        for (stage, end, next) in [(First, flyway::END, Return), (Return, 0, Gift)] {
+            let mut g = Game::new(0, 16, Sound::new());
+            g.story.mark.stage = stage;
+            g.story_flight();
+            g.birds[0].p = flyway::stop(end);
+            assert_ne!(g.track.next, end);
+            assert!(!g.story.arriving());
+            g.activate();
+            assert!(g.story.arriving());
+            for _ in 0..210 {
+                g.tick(V::zeros(), false);
+            }
+            assert_eq!((g.mode, g.story.stage()), (Mode::Story, next));
+        }
+    }
+
+    #[test]
+    fn a_leader_can_nest_and_bring_the_flock_home_by_any_route() {
         use crate::audio::Sound;
         let mut g = Game::new(0, 16, Sound::new());
-        g.resume_story();
-        for _ in 0..4 {
-            g.activate();
-        }
-        for p in [g.map.store, flyway::stop(flyway::END)] {
-            g.birds[0].p = p;
-            g.activate();
-            assert_eq!(g.story.stage(), First);
-            assert_eq!(g.mode, Mode::Fly);
-            assert!(g.hatch.is_none());
-        }
+        g.story.mark.stage = Lead;
+        g.story_flight();
+        let bay = flyway::stop(flyway::END);
+        assert_eq!(g.objective().1, bay);
+        g.birds[0].p = bay;
+        g.activate();
+        assert!(g.hatch.is_none());
+        g.sticks = 3;
+        g.activate();
+        assert!(g.hatch.is_some());
+
+        g.story.mark.stage = Home;
+        g.story.mark.flock = 7;
+        g.story_flight();
+        assert_eq!(g.objective().1, g.map.store);
+        g.birds[0].p = g.map.store;
+        g.activate();
+        assert!(g.story.arriving());
     }
 
     #[test]

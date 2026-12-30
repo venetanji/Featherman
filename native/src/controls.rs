@@ -252,6 +252,20 @@ pub fn plaque(d: &mut Draw, p: V, size: V, r: f32, rim: u32) {
     d.panel(p, size - V::repeat(10.), r - 5., 0x153b40, 1.);
 }
 
+// Use the same north-up bearing on the playfield and beside the goal.
+pub fn bearing(d: &mut Draw, p: V, dir: V, k: f32) {
+    let along = dir * k;
+    let side = v(-along.y, along.x);
+    let tip = p + along * 17.;
+    for (width, tint) in [(15., 0x102d2e), (9., GOLD)] {
+        d.line(p - along * 17., tip, width * k, tint, 1.);
+        for sign in [-1., 1.] {
+            d.line(tip, p + side * (sign * 15.), width * k, tint, 1.);
+        }
+    }
+    d.line(p - along * 16., tip, k * 2.5, CREAM, 1.);
+}
+
 pub fn bolt(d: &mut Draw, p: V, color: u32) {
     let shape = [v(5., -16.), v(-9., 1.), v(8., -1.), v(-5., 16.)];
     for (width, tint) in [(12., 0x102d2e), (7., color)] {
