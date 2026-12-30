@@ -45,6 +45,7 @@ struct App {
     keys: HashSet<Key>,
     cursor: V,
     drag: Option<V>,
+    touch_id: Option<u64>,
     prev: Instant,
     acc: f64,
     menu_time: f64,
@@ -133,6 +134,7 @@ impl App {
             Key::KeyF => {
                 g.sound.effects.fetch_xor(true, Relaxed);
             }
+            Key::KeyZ if g.mode == Mode::Fly => g.zoom.cycle(),
             Key::KeyG => {
                 g.guide = !g.guide;
                 g.message = (if g.guide { "Guide on" } else { "Guide off" }, 1.3)
@@ -209,6 +211,7 @@ impl App {
             ) {
                 Some(0) => self.game.back(),
                 Some(1) => self.key(Key::Tab),
+                Some(2) => self.game.zoom.cycle(),
                 _ => self.drag = Some(self.cursor),
             }
         } else if let Some(i) = ui::choice(
@@ -250,6 +253,7 @@ impl App {
                         Button::DPadLeft => Key::ArrowLeft,
                         Button::DPadRight => Key::ArrowRight,
                         Button::West => Key::KeyG,
+                        Button::North => Key::KeyZ,
                         _ => continue,
                     };
                     commands.push(key);
@@ -335,6 +339,9 @@ impl App {
                 held,
             );
             self.acc -= STEP
+        }
+        if self.game.mode == Mode::Fly && !self.game.track.open && self.gallery.is_none() {
+            self.game.zoom.animate(dt as f32);
         }
         let gpu = self.gpu.as_mut().unwrap();
         if let Some(i) = self.gallery {
@@ -424,6 +431,7 @@ impl ApplicationHandler for App {
         self.drag = None;
         self.tap = None;
         self.keys.clear();
+        self.touch_id = None;
         if self.game.mode == Mode::Fly && !self.game.track.open {
             self.game.back();
         }
@@ -472,6 +480,7 @@ impl ApplicationHandler for App {
                 }
                 if !f && !self.bench {
                     self.keys.clear();
+                    self.touch_id = None;
                     self.tap = None;
                     self.drag = None;
                     if self.game.mode == Mode::Fly && !self.game.track.open {
@@ -518,13 +527,39 @@ impl ApplicationHandler for App {
                 }
             }
             WindowEvent::Touch(touch) => {
-                self.cursor =
-                    v(touch.location.x as f32, touch.location.y as f32) / gpu.input_scale();
+                let pos = v(touch.location.x as f32, touch.location.y as f32) / gpu.input_scale();
+                if touch.phase == TouchPhase::Started {
+                    // A second thumb can change zoom without moving or releasing
+                    // the steering finger. Its release must never trigger a landing.
+                    if self.game.mode == Mode::Fly
+                        && !self.game.track.open
+                        && self.gallery.is_none()
+                        && self.intro >= 2.
+                        && ui::choice(gpu.draw.size, &self.game, pos) == Some(2)
+                    {
+                        self.game.zoom.cycle();
+                        return;
+                    }
+                    self.game.zoom.touch_default();
+                    if self.touch_id.is_none() {
+                        self.touch_id = Some(touch.id);
+                    }
+                }
+                if self.touch_id != Some(touch.id) {
+                    return;
+                }
+                self.cursor = pos;
                 match touch.phase {
                     TouchPhase::Started => self.mouse(true),
-                    TouchPhase::Ended => self.release(),
-                    TouchPhase::Cancelled => self.mouse(false),
-                    _ => (),
+                    TouchPhase::Ended | TouchPhase::Cancelled => {
+                        self.touch_id = None;
+                        if touch.phase == TouchPhase::Ended {
+                            self.release();
+                        } else {
+                            self.mouse(false);
+                        }
+                    }
+                    TouchPhase::Moved => (),
                 }
             }
             WindowEvent::RedrawRequested => self.redraw(el),
@@ -585,6 +620,7 @@ fn launch(event_loop: EventLoop<()>, save_dir: Option<std::path::PathBuf>) {
         keys: HashSet::new(),
         cursor: V::zeros(),
         drag: None,
+        touch_id: None,
         prev: Instant::now(),
         menu_time: 0.,
         title_time: 0.,

@@ -133,9 +133,52 @@ impl Warning {
         peak(0.045).max(peak(0.225) * 0.76)
     }
 }
+// The camera preference belongs to the session, including retries and new legs.
+#[derive(Clone, Copy)]
+pub struct FlightZoom {
+    level: usize,
+    scale: f32,
+    manual: bool,
+}
+impl FlightZoom {
+    const LEVELS: [(f32, &'static str); 3] = [(1., "1x"), (1.3, "1.3x"), (1.6, "1.6x")];
+
+    fn new(touch: bool) -> Self {
+        let level = usize::from(touch);
+        Self {
+            level,
+            scale: Self::LEVELS[level].0,
+            manual: false,
+        }
+    }
+    pub fn touch_default(&mut self) {
+        if !self.manual && self.level == 0 {
+            *self = Self::new(true);
+        }
+    }
+    pub fn cycle(&mut self) {
+        self.manual = true;
+        self.level = (self.level + 1) % Self::LEVELS.len();
+    }
+    pub fn label(&self) -> &'static str {
+        Self::LEVELS[self.level].1
+    }
+    pub fn scale(&self) -> f32 {
+        self.scale
+    }
+    pub fn animate(&mut self, dt: f32) {
+        let target = Self::LEVELS[self.level].0;
+        self.scale += (target - self.scale) * (1. - (-14. * dt).exp());
+        if (target - self.scale).abs() < 0.001 {
+            self.scale = target;
+        }
+    }
+}
+
 pub struct Game {
     pub story: crate::story::Story,
     pub track: flyway::Track,
+    pub zoom: FlightZoom,
     // Cosmetic feedback follows fixed-step events even between renders.
     pub meter: f32,
     pub previous_meter: f32,
@@ -229,6 +272,7 @@ impl Game {
         }
         let mut g = Self {
             story: Default::default(),
+            zoom: FlightZoom::new(cfg!(any(target_os = "ios", target_os = "android"))),
             track: flyway::Track {
                 next: 1,
                 points: vec![start],
@@ -391,12 +435,14 @@ impl Game {
     pub fn start(&mut self, id: usize) {
         let guide = self.guide;
         let classic = self.classic;
+        let zoom = self.zoom;
         let mut story = std::mem::take(&mut self.story);
         story.active = false;
         *self = Self::new(id, self.rng.0, self.sound.clone());
         self.story = story;
         self.guide = guide;
         self.classic = classic;
+        self.zoom = zoom;
         self.sound.play(Cue::Land);
     }
     pub fn menu(&mut self) {
@@ -1294,6 +1340,48 @@ impl Game {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn flight_zoom_follows_touch_until_the_player_chooses_a_view() {
+        let mut g = Game::new(0, 745, Sound::new());
+        assert_eq!(g.zoom.scale(), 1.);
+        g.zoom.touch_default();
+        assert_eq!(g.zoom.scale(), 1.3);
+        g.zoom.cycle();
+        g.zoom.animate(1. / 60.);
+        assert!(g.zoom.scale() > 1.3 && g.zoom.scale() < 1.6);
+        for _ in 0..60 {
+            g.zoom.animate(1. / 60.);
+        }
+        assert_eq!(g.zoom.scale(), 1.6);
+        g.start(1);
+        assert_eq!(g.zoom.label(), "1.6x");
+        g.zoom.cycle();
+        g.zoom.touch_default();
+        g.retry();
+        g.zoom.animate(1.);
+        assert_eq!(g.zoom.scale(), 1.);
+        assert_eq!(g.zoom.label(), "1x");
+    }
+
+    #[test]
+    fn camera_preferences_leave_the_migration_unchanged() {
+        let mut wide = Game::new(2, 745, Sound::new());
+        let mut close = Game::new(2, 745, Sound::new());
+        close.zoom.touch_default();
+        for i in 0..360 {
+            if i % 77 == 0 {
+                close.zoom.cycle();
+            }
+            close.zoom.animate(STEP as f32);
+            for g in [&mut wide, &mut close] {
+                g.tick(v(0.5, -1.), false);
+            }
+            assert_eq!(wide.pos(), close.pos());
+            assert_eq!(wide.energy, close.energy);
+            assert_eq!(wide.objective(), close.objective());
+        }
+    }
+
     #[test]
     fn tutorial_flyovers_count_once_without_landing() {
         let mut g = Game::new(0, 745, Sound::new());

@@ -349,7 +349,7 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
     let r = g.route();
     let time = t as f32;
     let player = g.birds[0].last.lerp(&g.pos(), alpha);
-    let zoom = (s.x / r.w).max((s.y / 940.).min(1.2)).max(s.y / r.h);
+    let zoom = (s.x / r.w).max((s.y / 940.).min(1.2)).max(s.y / r.h) * g.zoom.scale();
     let half = s * (0.5 / zoom);
     let cam = v(
         player.x.max(half.x).min(r.w - half.x),

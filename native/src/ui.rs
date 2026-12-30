@@ -109,6 +109,9 @@ pub fn choice(s: V, g: &Game, p: V) -> Option<usize> {
         if (p - pause_center(s)).norm() < 45. * hud_scale(s) {
             return Some(0);
         }
+        if ((p - zoom_center(s)).abs() - ZOOM_SIZE * (0.5 * map_scale(s))).max() <= 4. {
+            return Some(2);
+        }
         return (g.id != 0
             && ((p - map_center(s)).abs() - MAP_SIZE * (0.5 * map_scale(s))).max() <= 3.)
             .then_some(1);
@@ -309,6 +312,7 @@ fn ribbon(d: &mut Draw, from: V, control: V, to: V, phase: f32, tint: u32) -> V 
 }
 
 const MAP_SIZE: V = V::new(192., 84.);
+const ZOOM_SIZE: V = V::new(158., 88.);
 const RIM: u32 = 0xa4dcca;
 pub fn hud_scale(s: V) -> f32 {
     (s.y / 1000.).clamp(1., 1.36)
@@ -330,9 +334,34 @@ fn map_center(s: V) -> V {
     }
 }
 
+fn zoom_center(s: V) -> V {
+    if tall(s) {
+        v(s.x - 102. * map_scale(s), 171. * hud_scale(s))
+    } else {
+        v(s.x - 108. * map_scale(s), s.y - 60.)
+    }
+}
+
+fn zoom_button(d: &mut Draw, zoom: FlightZoom) {
+    let p = zoom_center(d.size);
+    d.ui_group(p, map_scale(d.size), |d| {
+        controls::plaque(d, p, ZOOM_SIZE, 26., RIM);
+        let lens = p - v(42., 5.);
+        d.line(lens + v(12., 12.), lens + v(24., 24.), 8., RIM, 1.);
+        d.dot(lens, 19., RIM, 1.);
+        d.dot(lens, 14., 0x153b40, 1.);
+        d.label(zoom.label(), p + v(24., 0.), 34., CREAM);
+    });
+}
+
 fn map_button(d: &mut Draw, g: &Game, zoom: f32) {
     let p = map_center(d.size);
-    let scale = 20. * zoom / map_scale(d.size) / crate::flyway::km(g.pos(), g.pos() + v(1., 0.));
+    let units = zoom / map_scale(d.size) / crate::flyway::km(g.pos(), g.pos() + v(1., 0.));
+    let (scale, distance) = if units * 20. <= MAP_SIZE.x - 24. {
+        (units * 20., "20 km")
+    } else {
+        (units * 10., "10 km")
+    };
     controls::plaque(d, p, MAP_SIZE, 26., RIM);
     let label = p - v(0., 15.);
     d.label("Map", label - v(25., 0.), 30., CREAM);
@@ -346,7 +375,7 @@ fn map_button(d: &mut Draw, g: &Game, zoom: f32) {
         d.line(end, center, 2.5, RIM, 1.);
     }
     d.panel(center, v(58., 20.), 5., 0x153b40, 1.);
-    d.label("20 km", center - v(0., 2.), 19., RIM);
+    d.label(distance, center - v(0., 2.), 19., RIM);
 }
 
 // Each paid wingbeat lights the meter briefly. Take the brightest pulse
@@ -635,6 +664,7 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
             }
         }
     }
+    zoom_button(d, g.zoom);
     if g.id != 0 {
         d.ui_group(map_center(s), map_scale(s), |d| map_button(d, g, fx.zoom));
     }
@@ -934,6 +964,7 @@ fn flight_targets_follow_the_layout() {
     for size in [
         v(1040., 800.),
         v(1422., 800.),
+        v(1731., 800.),
         v(1040., 1040.),
         v(1040., 1050.),
         v(1040., 1849.),
@@ -943,6 +974,15 @@ fn flight_targets_follow_the_layout() {
         let half = MAP_SIZE * (map_scale(size) * 0.5);
         assert_eq!(choice(size, &g, pause), Some(0));
         assert_eq!(choice(size, &g, map), Some(1));
+        let zoom = zoom_center(size);
+        let bounds = ZOOM_SIZE * (0.5 * map_scale(size));
+        assert_eq!(choice(size, &g, zoom), Some(2));
+        assert!((zoom - bounds).min() > 0. && (size - zoom - bounds).min() > 0.);
+        if tall(size) {
+            assert!(zoom.y - bounds.y > map.y + half.y);
+        } else {
+            assert!(zoom.x - bounds.x > size.x * 0.5 + 279.);
+        }
         assert_eq!(choice(size, &g, size * 0.5), None);
         for sign in [-1., 1.] {
             let edge = map + v(sign * half.x, 0.);
@@ -959,6 +999,7 @@ fn flight_targets_follow_the_layout() {
     g.start(0);
     let s = v(1040., 1849.);
     assert_eq!(choice(s, &g, map_center(s)), None);
+    assert_eq!(choice(s, &g, zoom_center(s)), Some(2));
 }
 
 #[test]
