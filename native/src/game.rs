@@ -756,18 +756,20 @@ impl Game {
             .map(Area::recovery_rate)
             .fold(if self.id != 0 { 0.18 } else { 0. }, f32::max)
     }
-    // Reward a near-shore landing using the original touch margin. Only
-    // show feet when there is solid ground directly under that bird.
+    // Select the pose per bird. Keep the swim animation until an exhausted
+    // bird has actually reached its recovery point.
     pub fn floating(&self, p: V) -> bool {
         if self.id != 0 {
-            return self.resting && !self.dry(p);
+            return self.resting
+                && !self.dry(p)
+                && (self.recovery.is_some() || !flyway::in_wading_range(p));
         }
         self.resting
             && !self
                 .map
                 .areas
                 .iter()
-                .any(|a| a.kind != "ocean" && a.near(p, 0.01))
+                .any(|a| a.kind != "ocean" && a.contains(p))
     }
     fn collect(&mut self) {
         let mut bursts = Vec::new();

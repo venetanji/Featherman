@@ -700,7 +700,11 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
     } else if g.south && g.resting && g.on("store") {
         "Stay here until spring"
     } else if g.resting && g.land_rate() == 0. {
-        "Water gives no energy. Take off!"
+        if g.floating(g.pos()) {
+            "Water gives no energy. Take off!"
+        } else {
+            "Wading. Move inland to recharge"
+        }
     } else if g.resting && g.id != 0 && g.guide && g.landed_at >= 0. {
         let city = g
             .map
@@ -785,7 +789,8 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
             if route {
                 let bearing = (goal - g.pos()).try_normalize(24.);
                 if let Some(dir) = bearing {
-                    controls::bearing(d, head - v(234., 0.), dir, 0.72);
+                    let size = if g.story.leader() { 0.5 } else { 0.62 };
+                    controls::bearing(d, head - v(234., 0.), dir, size);
                 }
                 let inset = if bearing.is_some() { 42. } else { 0. };
                 d.text(

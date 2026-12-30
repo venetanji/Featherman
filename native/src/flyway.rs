@@ -193,6 +193,11 @@ fn at(p: V) -> usize {
 pub fn land(p: V) -> bool {
     shore_distance(p) <= 0.
 }
+// A spoonbill can stand in the surf up to roughly one landing sprite's
+// leg length from the beach. Leave the actual waterline and depth intact.
+pub fn in_wading_range(p: V) -> bool {
+    shore_distance(p) <= 18.
+}
 pub fn deep_water(p: V) -> bool {
     // Coast smoothing flattens underwater posts. Read the original signed
     // elevation in metres as well as the playable shoreline distance.

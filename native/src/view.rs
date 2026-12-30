@@ -343,6 +343,19 @@ fn recovery_stars(d: &mut Draw, p: V, r: f32, t: f32, strength: f32) {
     }
 }
 
+// The landing pose is centred above the toes. Settle its contact shadow
+// and feet on the same nearby beach, without changing the flight track.
+fn beach_offset(p: V, toes: V, age: f32) -> V {
+    let feet = p + toes;
+    let delta = crate::flyway::nearest(feet) - feet;
+    // A pier or nesting ledge can be well beyond the natural beach.
+    if delta.norm_squared() > (toes.norm() + 30.).powi(2) {
+        return V::zeros();
+    }
+    let t = (age / 0.18).clamp(0., 1.);
+    delta * (t * t * (3. - 2. * t))
+}
+
 fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
     let s = d.size;
     let c = s * 0.5;
@@ -674,12 +687,28 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
         0.
     };
     let flock = g.birds.iter().enumerate().map(|(i, b)| {
-        let p = screen(b.last.lerp(&b.p, alpha));
-        let w = if i == 0 && !g.story.solo() { 124. } else { 77. } * zoom;
-        (i, b, p, w, if i == 0 { heading } else { b.heading(alpha) })
+        let mut p = screen(b.last.lerp(&b.p, alpha));
+        let width = if i == 0 && !g.story.solo() { 124. } else { 77. };
+        let floating = g.floating(b.p);
+        if g.id != 0 && g.resting && !floating {
+            let toes = if i == 0 && g.story.leader() {
+                v(0., 38.)
+            } else {
+                v(2., 47.) * (width * 0.73 / 128.)
+            };
+            p += beach_offset(b.p, toes, age) * zoom;
+        }
+        (
+            i,
+            b,
+            p,
+            width * zoom,
+            if i == 0 { heading } else { b.heading(alpha) },
+            floating,
+        )
     });
     // Draw every shadow before the flock so neighbours never shade each other.
-    for (i, b, p, w, heading) in flock.clone() {
+    for (i, _, p, w, heading, floating) in flock.clone() {
         if !g.resting {
             d.bird_shadow(
                 p + (v(0., 22.) + shadow * 47.) * zoom + shadow * if i == 0 { lift } else { 0. },
@@ -688,14 +717,14 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
                 wing_frame(i),
                 0.48 - 0.16 * light.ambient[3],
             );
-        } else if g.floating(b.p) {
+        } else if floating {
             water_shadow(d, p, w);
         } else if !(i == 0 && g.story.leader()) {
             // The toes in the original 128px landing track sit at (66,111).
             standing_shadow(d, p + v(2., 47.) * (w * 0.73 / 128.), w * 0.60, 1.);
         }
     }
-    for (i, b, p, w, heading) in flock.clone().rev() {
+    for (i, b, p, w, heading, floating) in flock.clone().rev() {
         let leader = i == 0 && g.story.leader();
         let plumage = damp(WHITE, b.wet);
         if leader && !g.resting {
@@ -707,7 +736,7 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
                 }
             }
         }
-        if g.floating(b.p) {
+        if floating {
             let surface = p + v(0.03, 0.26) * w;
             if g.recovery.is_some() && b.velocity.norm() > 1. {
                 let back = -b.velocity.normalize();
@@ -771,7 +800,7 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
             );
         }
     }
-    for (i, b, p, w, heading) in flock {
+    for (i, b, p, w, heading, _) in flock {
         if b.wet > 0. {
             droplets(
                 d,
@@ -798,6 +827,7 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
         let visible = (p - target).norm() <= 1.;
         if visible {
             // A dark edge keeps the landing circle visible over beaches and snow.
+            let k = if g.story.leader() { 0.78 * k } else { k };
             for i in 0..20 {
                 let a = i as f32 * std::f32::consts::TAU / 20. + time * 0.35;
                 let q = p + v(a.sin(), a.cos()) * (52. + 3. * pulse) * k;
@@ -805,12 +835,22 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
                 d.dot(q, 3.3 * k, GOLD, 1.);
             }
         }
-        if let Some(dir) = (target - lead).try_normalize(1.) {
+        // After the solo journey the HUD compass and destination ring are
+        // enough. Keep the playfield clear until a shore rescue is needed.
+        if let Some(dir) = (target - lead)
+            .try_normalize(1.)
+            .filter(|_| !g.story.leader())
+        {
             // Slide the pointer in ahead of the ring as the goal comes
             // into view, so it never jumps across the pickup or landmark.
             let offset = (86. - (target - p).norm() / k).max(5.);
             let q = p - dir * (offset - 4. * pulse) * k;
             if !visible || (target - lead).norm() > 178. * k {
+                let k = k * if g.story.solo() || g.id == 0 {
+                    0.78
+                } else {
+                    0.65
+                };
                 if !visible {
                     d.dot(q + v(0., 3.) * k, 34. * k, INK, 0.36);
                     d.dot(q, 33. * k, INK, 0.97);
@@ -941,6 +981,35 @@ pub fn render(d: &mut Draw, g: &Game, menu_time: f64, title_time: f32, alpha: f3
         ui::overlay(d, g, menu_time as f32)
     }
 }
+#[test]
+fn birds_settle_at_the_waterline_without_moving_the_flight_track() {
+    use crate::flyway;
+    let mut g = Game::new(1, 16, crate::audio::Sound::new());
+    let offshore = flyway::project(125., 24.);
+    let shore = flyway::nearest(offshore);
+    let outward = (offshore - shore).normalize();
+    let surf = (1..48)
+        .map(|step| shore + outward * step as f32)
+        .find(|&p| !flyway::land(p) && flyway::in_wading_range(p))
+        .unwrap();
+    g.birds[0].p = surf;
+    g.resting = false;
+    g.activate();
+    assert!(!g.floating(surf));
+    assert!(g.floating(offshore));
+    assert!(g.floating(shore + outward * 48.));
+    assert_eq!(g.land_rate(), 0.);
+    for toes in [v(0., 38.), v(2., 47.) * (77. * 0.73 / 128.)] {
+        assert_eq!(beach_offset(surf, toes, 0.), V::zeros());
+        let settled = surf + toes + beach_offset(surf, toes, 0.2);
+        assert!(flyway::land(settled));
+    }
+    assert_eq!(g.pos(), surf);
+    g.recovery = Some(shore);
+    assert!(g.floating(surf));
+    assert!(!g.floating(shore));
+}
+
 #[test]
 fn full_wingbeat() {
     for i in 0..360 {
