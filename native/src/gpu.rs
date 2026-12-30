@@ -1188,14 +1188,22 @@ impl Gpu {
         // Winit reports physical pointer coordinates even when rendering below display resolution.
         #[cfg(target_arch = "wasm32")]
         let (w, h) = {
-            let long = w.max(h) as f32;
-            let short = w.min(h) as f32;
+            // Device-pixel observers can report a different scale from
+            // devicePixelRatio, which winit uses to convert pointer events.
+            // Use that same coordinate space for the backing texture.
+            use winit::platform::web::WindowExtWebSys;
+            let canvas = self.window.canvas().unwrap();
+            let dpr = self.window.scale_factor() as f32;
+            let w = canvas.client_width().max(1) as f32 * dpr;
+            let h = canvas.client_height().max(1) as f32 * dpr;
+            let long = w.max(h);
+            let short = w.min(h);
             let ratio =
                 (long / 1920.).max(short / 1080.).max(1.) * [1., 1.25, 1.5][self.quality.level];
             self.quality.input_scale = ratio;
             (
-                ((w as f32 / ratio).round() as u32).max(1),
-                ((h as f32 / ratio).round() as u32).max(1),
+                ((w / ratio).round() as u32).max(1),
+                ((h / ratio).round() as u32).max(1),
             )
         };
         let attachment = |label, format| {
