@@ -18,7 +18,9 @@ fn noise(i: usize) -> f32 {
     ((i as f32 * 73.17).sin() * 4375.545).rem_euclid(1.)
 }
 fn marker(lead: V, target: V, size: V) -> V {
-    let margin = v(48., 135. * ui::hud_scale(size));
+    // Clear the energy panel (132 units plus its shadow) even when
+    // the badge opens into the 60-unit target ring on a diagonal.
+    let margin = v(64., 200.) * ui::hud_scale(size);
     let start = lead
         .zip_map(&margin, f32::max)
         .zip_map(&(size - margin), f32::min);
@@ -804,7 +806,9 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
             }
         }
         if let Some(dir) = (target - lead).try_normalize(1.) {
-            let offset = if visible { 86. } else { 5. };
+            // Slide the pointer in ahead of the ring as the goal comes
+            // into view, so it never jumps across the pickup or landmark.
+            let offset = (86. - (target - p).norm() / k).max(5.);
             let q = p - dir * (offset - 4. * pulse) * k;
             if !visible || (target - lead).norm() > 178. * k {
                 if !visible {
@@ -949,7 +953,12 @@ fn bearing_hits_the_edge_in_line_with_the_goal() {
     let goal = v(1550., -14000.);
     let start = s * 0.5;
     let pin = marker(start, goal, s);
-    assert!((pin.y - 135.).abs() < 0.001);
+    for size in [s, v(1040., 1849.)] {
+        let k = ui::hud_scale(size);
+        let corner = marker(size * 0.5, v(-800., -2000.), size);
+        assert!(corner.y - 60. * k >= 138. * k);
+        assert!(corner.x >= 60. * k);
+    }
     assert!((pin - start).normalize().dot(&(goal - start).normalize()) > 0.99999);
     let close = v(300., 240.);
     assert_eq!(marker(start, close, s), close);
