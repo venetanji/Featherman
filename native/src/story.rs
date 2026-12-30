@@ -586,6 +586,7 @@ mod tests {
             let mut g = Game::new(0, 16, Sound::new());
             g.story.mark.stage = stage;
             g.story_flight();
+            assert!(g.wing_hints());
             g.birds[0].p = flyway::stop(end);
             assert_ne!(g.track.next, end);
             assert!(!g.story.arriving());
@@ -604,6 +605,7 @@ mod tests {
         let mut g = Game::new(0, 16, Sound::new());
         g.story.mark.stage = Lead;
         g.story_flight();
+        assert!(!g.wing_hints());
         let bay = flyway::stop(flyway::END);
         assert_eq!(g.objective().1, bay);
         g.birds[0].p = bay;
@@ -616,6 +618,7 @@ mod tests {
         g.story.mark.stage = Home;
         g.story.mark.flock = 7;
         g.story_flight();
+        assert!(!g.wing_hints());
         assert_eq!(g.objective().1, g.map.store);
         g.birds[0].p = g.map.store;
         g.activate();

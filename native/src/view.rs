@@ -858,7 +858,7 @@ fn world(d: &mut Draw, g: &Game, t: f64, alpha: f32) {
             d.label("+", q, 38., INK);
         }
     }
-    if let Some(w) = warning {
+    if let Some(w) = warning.filter(|_| g.wing_hints()) {
         // A small warning beside the lead bird follows the same two attacks
         // as the sound. Gold turns red and the silhouette changes at 14%.
         let pulse = w.pulse();

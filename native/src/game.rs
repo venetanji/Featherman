@@ -1072,6 +1072,11 @@ impl Game {
             self.last_gain = -1.;
         }
     }
+    // Only the practice flight and solo journey teach the link between
+    // the meter and the wings. This is independent of the current flock size.
+    pub fn wing_hints(&self) -> bool {
+        self.guide && (self.id == 0 || self.story.solo())
+    }
     pub fn charge_age(&self, t: f64) -> f32 {
         (t - self.charge_started).max(0.) as f32
     }

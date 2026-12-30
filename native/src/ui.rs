@@ -349,9 +349,32 @@ fn map_button(d: &mut Draw, g: &Game, zoom: f32) {
     d.label("20 km", center - v(0., 2.), 19., RIM);
 }
 
+// Each paid wingbeat lights the meter briefly. Take the brightest pulse
+// so the quick beats on takeoff blend without adding up to a white flash.
+fn drain_pulse(g: &Game, t: f64) -> f32 {
+    if g.wing_hints()
+        || g.resting
+        || g.tumble > 0.
+        || g.mode != Mode::Fly
+        || g.warning.is_some()
+        || g.charge_glow(t) > 0.
+    {
+        return 0.;
+    }
+    g.impulses
+        .iter()
+        .map(|start| {
+            let age = (t - start) as f32;
+            let f = (age / 0.04).min((0.27 - age) / 0.23).clamp(0., 1.);
+            f * f * (3. - 2. * f)
+        })
+        .fold(0., f32::max)
+}
+
 // Return the actual end of the animated fill, so flaps originate there.
 fn energy(d: &mut Draw, g: &Game, meter: f32, warning: Option<Warning>, accent: u32, t: f64) -> V {
     let glow = g.charge_glow(t);
+    let beat = drain_pulse(g, t);
     let age = g.charge_age(t);
     let pulse = 0.5 - 0.5 * (age * std::f32::consts::TAU * 1.65).cos();
     let origin = v(194., 50.);
@@ -359,6 +382,17 @@ fn energy(d: &mut Draw, g: &Game, meter: f32, warning: Option<Warning>, accent: 
     let center = origin + v(width * 0.5, 0.);
     let fill = width * meter.clamp(0., 1.);
     let tip = origin + v(fill, 0.);
+    if beat > 0. {
+        for pad in [12., 22.] {
+            d.panel(
+                center,
+                v(width + pad, 28. + pad),
+                14. + pad * 0.5,
+                GOLD,
+                0.22 * beat,
+            );
+        }
+    }
     if glow > 0. && warning.is_none() {
         for pad in [10., 18., 26.] {
             d.panel(
@@ -394,9 +428,25 @@ fn energy(d: &mut Draw, g: &Game, meter: f32, warning: Option<Warning>, accent: 
         1.,
     );
     d.panel(center, v(width + 2., 30.), 15., 0x09282f, 1.);
+    if let Some(alert) = warning {
+        // Keep the warning readable even at zero fill.
+        d.panel(
+            center,
+            v(width + 2., 30.),
+            15.,
+            accent,
+            0.08 + 0.24 * alert.pulse(),
+        );
+    }
     if fill > 1. {
         let mid = origin + v(fill * 0.5, 0.);
         d.panel(mid, v(fill, 26.), 13f32.min(fill * 0.5), color, 1.);
+        if beat > 0. {
+            d.panel(mid, v(fill, 26.), 13f32.min(fill * 0.5), CREAM, 0.27 * beat);
+            let edge = tip - v(10f32.min(fill * 0.5), 0.);
+            d.dot(edge, 12. + 6. * beat, GOLD, 0.36 * beat);
+            d.dot(edge, 7. * beat, WHITE, 0.85 * beat);
+        }
         if glow > 0. {
             d.charge_fill(mid, fill, age, glow);
         }
@@ -431,11 +481,13 @@ fn energy(d: &mut Draw, g: &Game, meter: f32, warning: Option<Warning>, accent: 
         );
     }
     let active = glow > 0.25 && warning.is_none();
-    controls::bolt(
-        d,
-        origin - v(16., 0.),
-        if active { 0x92ffca } else { color },
-    );
+    let bolt = origin - v(16., 0.);
+    if let Some(alert) = warning.filter(|_| !g.wing_hints()) {
+        d.dot(bolt, 14. + 2. * alert.pulse(), accent, 1.);
+        d.label(if alert.critical { "!!" } else { "!" }, bolt, 24., INK);
+    } else {
+        controls::bolt(d, bolt, if active { 0x92ffca } else { color });
+    }
     d.text(
         Face::Vanilla,
         &format!("{:.0}%", 100. * g.energy),
@@ -533,7 +585,12 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
     }
     // Reverse the flap trail while resting. Stop emitting once full, but
     // let the final spark reach the moving end of the fill.
-    if g.resting && g.hatch.is_none() && g.charge_glow(fx.t) > 0. && g.land_rate() > 0. {
+    if g.wing_hints()
+        && g.resting
+        && g.hatch.is_none()
+        && g.charge_glow(fx.t) > 0.
+        && g.land_rate() > 0.
+    {
         if let Some((f, side)) = g.charge_spark(fx.t) {
             let from = fx.lead + v(38. * side, 6.) * fx.zoom;
             let elbow = from.lerp(&tip, 0.46) + v(82. * side, -54.);
@@ -541,7 +598,7 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
             d.tinted("star", p, v(28., 40.), 0., 1., WHITE);
         }
     }
-    if !g.resting && g.tumble <= 0. {
+    if g.wing_hints() && !g.resting && g.tumble <= 0. {
         let side = v(fx.heading.cos(), fx.heading.sin());
         let color = if warning.is_some() { accent } else { 0xffde4c };
         for start in g.impulses {
@@ -758,6 +815,34 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
         });
     }
 }
+#[test]
+fn energy_feedback_follows_the_flight_and_actual_beats() {
+    let mut g = Game::new(0, 745, crate::audio::Sound::new());
+    g.tick(v(0., -1.), false);
+    assert!(g.wing_hints());
+    assert_eq!(drain_pulse(&g, g.time + 0.04), 0.);
+    g.guide = false;
+    assert!(!g.wing_hints());
+    assert!(drain_pulse(&g, g.time + 0.04) > 0.99);
+    g.guide = true;
+    for id in 1..=3 {
+        g.start(id);
+        assert!(!g.wing_hints());
+        assert_eq!(drain_pulse(&g, g.time), 0.);
+        g.tick(v(0., -1.), false);
+        assert!(drain_pulse(&g, g.time + 0.04) > 0.99);
+        assert_eq!(drain_pulse(&g, g.time + 0.28), 0.);
+        g.warning = Some(Warning {
+            age: 0.,
+            critical: true,
+        });
+        assert_eq!(drain_pulse(&g, g.time + 0.04), 0.);
+        g.warning = None;
+        g.activate();
+        assert_eq!(drain_pulse(&g, g.time + 0.04), 0.);
+    }
+}
+
 #[test]
 fn original_buttons_and_actions() {
     let mut g = Game::new(0, 745, crate::audio::Sound::new());
