@@ -1,4 +1,4 @@
-name: Export signed iOS app
+name: Sign iOS and upload to TestFlight
 on:
   workflow_dispatch:
     inputs:
@@ -7,14 +7,25 @@ on:
         required: true
         type: string
       build:
-        description: Unused numeric build number for this version
+        description: Numeric build number
         required: true
+        type: string
+      upload:
+        description: Upload the signed IPA to App Store Connect for TestFlight
+        type: boolean
+        default: true
+      build_run:
+        description: Reuse the IPA from a successful signed master run (optional)
         type: string
 permissions:
   contents: read
+  actions: read
+concurrency:
+  group: ios-distribution-${{ inputs.version }}-${{ inputs.build }}
+  cancel-in-progress: false
 jobs:
   export:
-    if: github.ref == 'refs/heads/master' && github.repository == 'venetanji/Featherman'
+    if: inputs.build_run == '' && github.ref == 'refs/heads/master' && github.repository == 'venetanji/Featherman'
     runs-on: macos-15
     timeout-minutes: 40
     environment: ios-signing
@@ -90,3 +101,55 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
+
+  testflight:
+    needs: export
+    if: >-
+      !cancelled() && inputs.upload && github.ref == 'refs/heads/master' &&
+      github.repository == 'venetanji/Featherman' &&
+      (needs.export.result == 'success' || (needs.export.result == 'skipped' && inputs.build_run != ''))
+    runs-on: macos-15
+    # Reuse the App Store Connect key already used for notarization.
+    environment: mac-signing
+    timeout-minutes: 30
+    steps:
+      - name: Verify the signed build and its source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.build_run }}
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$BUILD" =~ ^[1-9][0-9]*$ ]]
+          if [[ -n "$RUN" ]]; then
+            [[ "$RUN" =~ ^[1-9][0-9]*$ ]]
+            repo="repos/$GITHUB_REPOSITORY"
+            gh api "$repo/actions/runs/$RUN" > provenance.json
+            jq -e '.head_repository.full_name == "venetanji/Featherman" and
+              .path == ".github/workflows/ios-export.yml" and .head_branch == "master" and
+              .event == "workflow_dispatch" and .conclusion == "success"' provenance.json
+            sha=$(jq -r .head_sha provenance.json)
+            gh api "$repo/compare/$sha...$GITHUB_SHA" --jq .status | grep -Ex 'ahead|identical'
+          fi
+          gh run download "${RUN:-$GITHUB_RUN_ID}" -R "$GITHUB_REPOSITORY" -n Featherman-iOS-AppStore
+          ditto -x -k Featherman.ipa verify
+          app=verify/Payload/Featherman.app
+          codesign --verify --strict --verbose=2 "$app"
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = com.hagaostudio.featherman
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = "$VERSION"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = "$BUILD"
+      - name: Upload IPA to App Store Connect
+        env:
+          API_KEY: ${{ secrets.ASC_API_KEY_P8 }}
+          KEY_ID: ${{ secrets.ASC_API_KEY_ID }}
+          ISSUER: ${{ secrets.ASC_API_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$HOME/private_keys"
+          key="$HOME/private_keys/AuthKey_${KEY_ID:?}.p8"
+          trap 'rm -f "$key"' EXIT
+          printf %s "${API_KEY:?}" | base64 -D > "$key"
+          unset API_KEY
+          xcrun altool --upload-app -f Featherman.ipa -t ios --apiKey "$KEY_ID" --apiIssuer "${ISSUER:?}"
