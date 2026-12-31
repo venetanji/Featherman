@@ -20,7 +20,8 @@ Tap a direction to flap, hold to sustain flight and release to glide.
 Use WASD or arrows to steer, X to flap and Space to land.
 Press Z, use the top face button or tap the magnifying glass to cycle
 through 1x, 1.3x and 1.6x zoom. Tab still shows the full migration.
-Rest on land to restore energy. Sharks only approach in deep water.
+Rest on land to restore energy. If one bird lands near a wetland,
+the whole flock recharges, even on water. Sharks only approach in deep water.
 Gather three sticks, land at the cliffs
 and hold Space to hatch. Follow the coast south to the winter store.
 Tab opens the Story or Arcade map. Esc pauses. M toggles music, F effects,

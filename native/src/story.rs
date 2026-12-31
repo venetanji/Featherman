@@ -519,7 +519,11 @@ impl Game {
                     self.select = 0;
                 }
             }
-            Legacy if (self.pos() - flyway::stop(1)).norm() < 82. && self.land_rate() > 0. => {
+            Legacy
+                if self
+                    .nearby_wetland()
+                    .is_some_and(|a| a.pos == flyway::stop(1)) =>
+            {
                 self.arrive(Ending)
             }
             Lead | Home if !self.south && self.on("store") => {
@@ -596,6 +600,26 @@ mod tests {
                 g.tick(V::zeros(), false);
             }
             assert_eq!((g.mode, g.story.stage()), (Mode::Story, next));
+        }
+    }
+
+    #[test]
+    fn legacy_accepts_the_young_bird_landing_at_the_right_wetland() {
+        let mut g = Game::new(0, 745, crate::audio::Sound::new());
+        g.story.mark.stage = Legacy;
+        g.story_flight();
+        g.map.items.clear();
+        for i in [3, 1] {
+            g.resting = false;
+            g.birds[0].p = flyway::stop(i) + v(200., 0.);
+            g.birds[1].p = flyway::stop(i) + v(100., 0.);
+            if i == 1 {
+                g.energy = 0.001;
+                g.tick(v(1., 0.), false);
+            } else {
+                g.activate();
+            }
+            assert_eq!(g.story.arriving(), i == 1);
         }
     }
 

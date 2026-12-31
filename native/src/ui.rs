@@ -699,9 +699,15 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
         g.message.0
     } else if g.south && g.resting && g.on("store") {
         "Stay here until spring"
+    } else if g.resting && g.nearby_wetland().is_some() {
+        if g.energy < 0.99 {
+            "Recharging at the wetland"
+        } else {
+            "Resting at the wetland"
+        }
     } else if g.resting && g.land_rate() == 0. {
         if g.floating(g.pos()) {
-            "Water gives no energy. Take off!"
+            "Open water. Find land or wetlands"
         } else {
             "Wading. Move inland to recharge"
         }

@@ -122,6 +122,8 @@ pub struct Departing {
 }
 pub const LOW_ENERGY: f32 = 0.30;
 const CRITICAL_ENERGY: f32 = 0.14;
+// Roughly one resting bird beyond the wetland's actual edge, at every zoom.
+const WETLAND_MARGIN: f32 = 74.;
 #[derive(Clone, Copy)]
 pub struct Warning {
     pub critical: bool,
@@ -665,7 +667,10 @@ impl Game {
         }
     }
     fn advance_lesson(&mut self) -> bool {
-        if self.lesson < 4 && self.lesson_area().contains(self.pos()) {
+        if self.lesson < 4
+            && (self.lesson_area().contains(self.pos())
+                || self.resting && self.flock_reaches_wetland(self.lesson_area()))
+        {
             self.lesson += 1;
             self.message = (
                 [
@@ -748,17 +753,30 @@ impl Game {
                 .iter()
                 .any(|a| matches!(a.kind.as_str(), "store" | "cliff") && a.contains(p))
     }
+    fn flock_reaches_wetland(&self, area: &Area) -> bool {
+        area.kind == "wetland" && self.birds.iter().any(|b| area.near(b.p, WETLAND_MARGIN))
+    }
+    pub fn nearby_wetland(&self) -> Option<&Area> {
+        self.map
+            .areas
+            .iter()
+            .find(|a| self.flock_reaches_wetland(a))
+    }
     pub fn land_rate(&self) -> f32 {
         let p = self.pos();
+        // Wetlands straddle the waterline. Keep dry ground and each bird's
+        // pose independent of whether the flock can rest together.
+        let wetland = self.nearby_wetland().map_or(0., Area::recovery_rate);
         if self.id != 0 && !self.dry(p) {
-            return 0.;
+            return wetland;
         }
         self.map
             .areas
             .iter()
-            .filter(|a| a.kind != "ocean" && a.contains(p))
+            .filter(|a| !matches!(a.kind.as_str(), "ocean" | "wetland") && a.contains(p))
             .map(Area::recovery_rate)
             .fold(if self.id != 0 { 0.18 } else { 0. }, f32::max)
+            .max(wetland)
     }
     // Select the pose per bird. Keep the swim animation until an exhausted
     // bird has actually reached its recovery point.
@@ -876,7 +894,11 @@ impl Game {
         let r = self.route();
         let p = self.pos();
         self.hit = (self.hit - dt).max(0.);
-        if self.recovery.is_none() && self.resting && self.deep_water(p) {
+        if self.recovery.is_none()
+            && self.resting
+            && self.deep_water(p)
+            && self.nearby_wetland().is_none()
+        {
             if self.shark_timer == 0. {
                 self.shark_path = self.shark_approach(p);
             }
@@ -1249,7 +1271,7 @@ impl Game {
             if self.resting && self.story.active {
                 self.story.lifted_at = Some(self.time);
             }
-            if self.resting && self.land_rate() == 0. {
+            if self.resting && (self.floating(self.pos()) || self.land_rate() == 0.) {
                 self.launch = Some((self.pos(), self.time));
             }
             self.resting = false;
@@ -1306,7 +1328,15 @@ impl Game {
             self.advance_lesson();
         }
         self.collect();
-        if self.energy <= 0. && self.recovery.is_none() && self.mode == Mode::Fly {
+        let exhausted = self.energy <= 0. && self.recovery.is_none() && self.mode == Mode::Fly;
+        if exhausted && self.nearby_wetland().is_some() {
+            // Count the last flap as a normal landing, including Story goals.
+            // Hold position until there is enough energy to take off again.
+            self.energy = 0.;
+            self.tumble = 0.;
+            self.land();
+            self.recovery = Some(self.pos());
+        } else if exhausted {
             let p = self.pos();
             let shore = self.nearest_shore(p);
             let swim = (shore - p).norm() > 0.01;
@@ -1756,6 +1786,87 @@ mod tests {
         }
         assert!(g.energy >= LOW_ENERGY && g.recovery.is_none());
     }
+    #[test]
+    fn a_wingtip_at_the_wetland_shelters_the_whole_flock() {
+        for id in 1..=3 {
+            let mut g = Game::new(id, 745, Sound::new());
+            g.hazards.clear();
+            g.map.items.clear();
+            let site = flyway::stop(1);
+            let offshore = (0..36)
+                .map(|i| {
+                    let (s, c) = (i as f32 * TAU / 36.).sin_cos();
+                    site + v(c, s) * 320.
+                })
+                .find(|&p| g.deep_water(p))
+                .expect("deep water off Shantou");
+            for b in &mut g.birds {
+                *b = Bird::at(offshore);
+            }
+            g.energy = 0.08;
+            g.resting = false;
+            assert_eq!(g.land_rate(), 0.);
+            // Only the trailing bird is close, 58 units past the 82-unit shore.
+            g.birds.last_mut().unwrap().p = site + (offshore - site).normalize() * 140.;
+            assert_eq!(g.land_rate(), 0.4);
+            g.activate();
+            let flock = g.birds.len();
+            g.tick(V::zeros(), false);
+            assert!(g.resting && g.floating(g.pos()));
+            assert!(g.energy > 0.08 && g.charge_glow(g.time) > 0.);
+            assert!(g.warning.is_none());
+            for _ in 0..480 {
+                g.tick(V::zeros(), false);
+                assert!(g.shark().is_none());
+            }
+            assert_eq!((g.energy, g.birds.len(), g.pos()), (1., flock, offshore));
+        }
+    }
+
+    #[test]
+    fn the_last_flap_at_a_wetland_costs_no_bird_or_feather() {
+        for count in [1, 2] {
+            let mut g = Game::new(1, 745, Sound::new());
+            g.hazards.clear();
+            g.map.items.clear();
+            g.birds.truncate(count);
+            let site = flyway::stop(1);
+            for (i, b) in g.birds.iter_mut().rev().enumerate() {
+                *b = Bird::at(site + v(0.8, 0.6) * (140. + i as f32 * 100.));
+                assert!(!flyway::land(b.p));
+            }
+            let feathers = g.feathers;
+            g.energy = 0.001;
+            g.tick(v(1., 0.), false);
+            let landed = g.pos();
+            assert!(g.resting);
+            for _ in 0..120 {
+                g.tick(V::zeros(), false);
+            }
+            assert_eq!(
+                (g.birds.len(), g.feathers, g.pos()),
+                (count, feathers, landed)
+            );
+            assert!(g.recovery.is_none() && g.energy >= LOW_ENERGY && g.energy < 0.5);
+        }
+    }
+
+    #[test]
+    fn tutorial_wetland_accepts_a_water_landing_just_outside_the_polygon() {
+        let mut g = Game::new(0, 745, Sound::new());
+        g.hazards.clear();
+        g.map.items.clear();
+        let edge = g.lesson_area().shore(v(1300., 2980.)).next().unwrap();
+        g.birds[0] = Bird::at(edge + v(50., 0.));
+        assert!(!g.on("wetland"));
+        g.energy = 0.1;
+        g.resting = false;
+        g.activate();
+        g.tick(V::zeros(), false);
+        assert!(g.energy > 0.1 && g.floating(g.pos()));
+        assert_eq!(g.lesson, 1);
+    }
+
     #[test]
     fn exhausted_flock_swims_and_recovers_without_input_or_feathers() {
         for id in 0..4 {
