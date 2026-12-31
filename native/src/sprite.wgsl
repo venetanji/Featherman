@@ -12,6 +12,7 @@ struct Frame {
 };
 @group(0) @binding(2) var<uniform> frame:Frame;
 @group(0) @binding(3) var movie:texture_2d<f32>;
+@group(1) @binding(0) var atmosphere:texture_2d<f32>;
 struct Out {
  @builtin(position) pos: vec4f,
  @location(0) uv: vec2f,
@@ -258,9 +259,12 @@ fn sea(p:vec2f,t:f32,bass:f32,treble:f32,view:vec2f)->vec4f {
         *frame.shaft.rgb*(0.56+0.85*gold+0.20*night);
     let moonFoam=night*spray*vec3f(0.02,0.18,0.31);
     let ice=frost(p);
-    let pack=smoothstep(0.31,0.93,ridge(p)+0.17*ripple);
-    let winter=mix(vec3f(0.032,0.16,0.29),vec3f(0.31,0.63,0.75),pack);
-    let water=mix(seaColor,winter,ice*0.69);
+    var water=seaColor;
+    if ice>0. {
+        let pack=smoothstep(0.31,0.93,ridge(p)+0.17*ripple);
+        let winter=mix(vec3f(0.032,0.16,0.29),vec3f(0.31,0.63,0.75),pack);
+        water=mix(seaColor,winter,ice*0.69);
+    }
     return vec4f((water+caps)*frame.ambient.rgb+reflection+moonFoam,1.);
 }
 // Interpolate over two triangles per cell. The slope changes abruptly
@@ -424,6 +428,7 @@ fn illumination(incident:f32,visibility:f32)->vec3f {
 // A broken veil of spindrift on the cold side, warm pollen haze in
 // clearing air. Ground and water retain their own seasonal materials.
 fn season_air(p:vec2f,t:f32)->vec4f {
+    if p.y-frame.climate.x>=440. {return vec4f(0.);}
     let ice=frost(p);
     let thaw=frame.climate.w;
     let near=1.-smoothstep(80.,440.,abs(frame.climate.x-p.y));
@@ -669,6 +674,15 @@ fn story_shot(o:Out)->vec4f {
     return vec4f(mix(paper,col,smoothstep(0.,1.,o.color.w)),1.);
 }
 
+// Only slow-changing atmospheric light goes through this pass. Encode
+// up to twice white in a filterable RGBA8 target for sun and lightning.
+@fragment fn atmosphere_fs(o:Out)->@location(0) vec4f {
+    let haze=air(o.uv,o.color.x,o.color.yzw);
+    let ice=season_air(o.uv,o.color.x);
+    let a=ice.a+(1.-ice.a)*haze.a;
+    let rgb=ice.rgb*ice.a+haze.rgb*haze.a*(1.-ice.a);
+    return vec4f(0.5*rgb/max(a,0.001),a);
+}
 @fragment fn fs(o:Out)->@location(0) vec4f{
  let aa=length(dpdx(o.local));
  let dx=dpdx(o.uv);
@@ -700,11 +714,9 @@ fn story_shot(o:Out)->vec4f {
     if o.style.z< -4.5 {return squall(w,t,o.color.y,o.color.z,o.color.w>0.5);}
     if o.style.z< -3.5 {return o.color;}
     if o.style.z< -2.5 {
-        let haze=air(w,t,o.color.yzw);
-        let ice=season_air(w,t);
-        let a=ice.a+(1.-ice.a)*haze.a;
-        let rgb=ice.rgb*ice.a+haze.rgb*haze.a*(1.-ice.a);
-        return vec4f(rgb/max(a,0.001),a);
+        let uv=o.local/o.style.xy*0.5+0.5;
+        let tint=textureSampleLevel(atmosphere,linear,uv,0.);
+        return vec4f(tint.rgb*2.,tint.a);
     }
     return sea(w,t,o.color.y,o.color.z,o.local/o.style.xy);
  }
@@ -938,6 +950,8 @@ fn relief(o:Out)->vec4f {
     let distance=o.color.y;
     let t=frame.climate.z;
     let chart=o.color.w<0.2;
+    // Shore motion shifts the edge by at most 1.9 world units.
+    if distance>50. {return vec4f(0.);}
     let n=normalize(vec3f(-o.style.xy*0.94,1.));
     let incident=max(0.,dot(n,frame.direction.xyz));
     let islands=noise(p/138.);
@@ -969,6 +983,7 @@ fn relief(o:Out)->vec4f {
     if chart {
         return vec4f(mix(mix(vec3f(0.28,0.59,0.32),pine,high),snow,cold*0.76),1.-smoothstep(-21.,21.,distance));
     }
+    if distance< -16. {return vec4f(slope,1.);}
     let edge=distance+0.95*sin(t*2.85+0.063*p.y)+1.9*(noise(p/9.)-0.5);
     let beach=mix(vec3f(1.,0.78,0.41),vec3f(0.61,0.79,0.90),cold)*illumination(frame.direction.z,o.color.z)*(0.88+0.23*noise(p/2.6));
     let inland=mix(slope,beach,smoothstep(-14.+islands*7.,-2.,edge));

@@ -68,6 +68,7 @@ pub struct Draw {
     collectibles: HashMap<&'static str, Vec<Region>>,
     letters: [HashMap<char, Letter>; 3],
     batch: Vec<Sprite>,
+    atmosphere_index: Option<usize>,
     pub size: V,
 }
 struct Image {
@@ -500,6 +501,7 @@ fn atlas(device: &Device, queue: &Queue) -> (Draw, Texture) {
             collectibles,
             letters,
             batch: Vec::with_capacity(MAX),
+            atmosphere_index: None,
             size: V::zeros(),
         },
         tex,
@@ -607,13 +609,13 @@ impl Draw {
         zoom: f32,
         heights: [f32; 4],
         shore: [f32; 4],
-        sunlight: [f32; 4],
+        sunlight: [u8; 4],
     ) {
         // Four six-bit samples fit exactly in one float's significand.
         let packed = sunlight
             .into_iter()
             .rev()
-            .fold(0_u32, |bits, f| (bits << 6) | (f * 63.).round() as u32);
+            .fold(0_u32, |bits, sample| (bits << 6) | u32::from(sample));
         self.batch.push(Sprite {
             rect: [p.x, p.y, size.x, size.y],
             uv: heights,
@@ -819,6 +821,9 @@ impl Draw {
         );
     }
     pub fn weather(&mut self, camera: V, zoom: f32, time: f32, levels: [f32; 2], atmosphere: bool) {
+        if atmosphere {
+            self.atmosphere_index = Some(self.batch.len());
+        }
         let map = Region {
             xy: camera,
             size: v(zoom, time),
@@ -996,6 +1001,9 @@ pub struct Gpu {
     queue: Queue,
     config: SurfaceConfiguration,
     pipeline: RenderPipeline,
+    atmosphere_pipeline: RenderPipeline,
+    atmosphere_inputs: BindGroup,
+    atmosphere: Option<(TextureView, BindGroup)>,
     bind: BindGroup,
     buf: Buffer,
     screen: Buffer,
@@ -1208,11 +1216,56 @@ impl Gpu {
         } else {
             1
         };
-        let pipeline=device.create_render_pipeline(&RenderPipelineDescriptor{label:None,layout:None,
- vertex:VertexState{module:&shader,entry_point:Some("vs"),buffers:&[VertexBufferLayout{array_stride:64,step_mode:VertexStepMode::Instance,attributes:&vertex_attr_array![0=>Float32x4,1=>Float32x4,2=>Float32x4,3=>Float32x4]}],compilation_options:Default::default()},
- fragment:Some(FragmentState{module:&shader,entry_point:Some("fs"),targets:&[Some(ColorTargetState{format:output_format,blend:Some(BlendState::ALPHA_BLENDING),write_mask:ColorWrites::ALL})],compilation_options:Default::default()}),
- primitive:Default::default(),depth_stencil:Some(DepthStencilState{
- format:TextureFormat::Depth32Float,depth_write_enabled:true,depth_compare:CompareFunction::LessEqual,stencil:Default::default(),bias:Default::default()}),multisample:MultisampleState{count:samples,..Default::default()},multiview:None,cache:None});
+        let vertex = VertexState {
+            module: &shader,
+            entry_point: Some("vs"),
+            buffers: &[VertexBufferLayout {
+                array_stride: std::mem::size_of::<Sprite>() as u64,
+                step_mode: VertexStepMode::Instance,
+                attributes: &vertex_attr_array![0=>Float32x4,1=>Float32x4,2=>Float32x4,3=>Float32x4],
+            }],
+            compilation_options: Default::default(),
+        };
+        let make_pipeline = |entry, format, blend, count, depth_stencil| {
+            device.create_render_pipeline(&RenderPipelineDescriptor {
+                label: Some(entry),
+                layout: None,
+                vertex: vertex.clone(),
+                fragment: Some(FragmentState {
+                    module: &shader,
+                    entry_point: Some(entry),
+                    targets: &[Some(ColorTargetState {
+                        format,
+                        blend,
+                        write_mask: ColorWrites::ALL,
+                    })],
+                    compilation_options: Default::default(),
+                }),
+                primitive: Default::default(),
+                depth_stencil,
+                multisample: MultisampleState {
+                    count,
+                    ..Default::default()
+                },
+                multiview: None,
+                cache: None,
+            })
+        };
+        let pipeline = make_pipeline(
+            "fs",
+            output_format,
+            Some(BlendState::ALPHA_BLENDING),
+            samples,
+            Some(DepthStencilState {
+                format: TextureFormat::Depth32Float,
+                depth_write_enabled: true,
+                depth_compare: CompareFunction::LessEqual,
+                stencil: Default::default(),
+                bias: Default::default(),
+            }),
+        );
+        let atmosphere_pipeline =
+            make_pipeline("atmosphere_fs", TextureFormat::Rgba8Unorm, None, 1, None);
         let buffer = |size, usage| {
             device.create_buffer(&BufferDescriptor {
                 label: None,
@@ -1226,27 +1279,33 @@ impl Gpu {
             BufferUsages::UNIFORM,
         );
         let buf = buffer((64 * MAX) as u64, BufferUsages::VERTEX);
+        let inputs = [
+            BindGroupEntry {
+                binding: 0,
+                resource: BindingResource::TextureView(&view),
+            },
+            BindGroupEntry {
+                binding: 1,
+                resource: BindingResource::Sampler(&sampler),
+            },
+            BindGroupEntry {
+                binding: 2,
+                resource: screen.as_entire_binding(),
+            },
+            BindGroupEntry {
+                binding: 3,
+                resource: BindingResource::TextureView(&movie_view),
+            },
+        ];
         let bind = device.create_bind_group(&BindGroupDescriptor {
             label: None,
             layout: &pipeline.get_bind_group_layout(0),
-            entries: &[
-                BindGroupEntry {
-                    binding: 0,
-                    resource: BindingResource::TextureView(&view),
-                },
-                BindGroupEntry {
-                    binding: 1,
-                    resource: BindingResource::Sampler(&sampler),
-                },
-                BindGroupEntry {
-                    binding: 2,
-                    resource: screen.as_entire_binding(),
-                },
-                BindGroupEntry {
-                    binding: 3,
-                    resource: BindingResource::TextureView(&movie_view),
-                },
-            ],
+            entries: &inputs,
+        });
+        let atmosphere_inputs = device.create_bind_group(&BindGroupDescriptor {
+            label: Some("Cloud light inputs"),
+            layout: &atmosphere_pipeline.get_bind_group_layout(0),
+            entries: &inputs[..3],
         });
         let mut gpu = Self {
             window,
@@ -1255,6 +1314,9 @@ impl Gpu {
             queue,
             config,
             pipeline,
+            atmosphere_pipeline,
+            atmosphere_inputs,
+            atmosphere: None,
             bind,
             buf,
             screen,
@@ -1296,6 +1358,37 @@ impl Gpu {
                 ((h / ratio).round() as u32).max(1),
             )
         };
+        if self.atmosphere.is_some() && (w, h) == (self.config.width, self.config.height) {
+            return;
+        }
+        // March the same 16 samples at half width and height. Reuse the
+        // target across frames, including menus which skip the light pass.
+        let light = self
+            .device
+            .create_texture(&TextureDescriptor {
+                label: Some("Cloud light"),
+                size: Extent3d {
+                    width: w.div_ceil(2),
+                    height: h.div_ceil(2),
+                    depth_or_array_layers: 1,
+                },
+                mip_level_count: 1,
+                sample_count: 1,
+                dimension: TextureDimension::D2,
+                format: TextureFormat::Rgba8Unorm,
+                usage: TextureUsages::RENDER_ATTACHMENT | TextureUsages::TEXTURE_BINDING,
+                view_formats: &[],
+            })
+            .create_view(&Default::default());
+        let bind = self.device.create_bind_group(&BindGroupDescriptor {
+            label: Some("Cloud light output"),
+            layout: &self.pipeline.get_bind_group_layout(1),
+            entries: &[BindGroupEntry {
+                binding: 0,
+                resource: BindingResource::TextureView(&light),
+            }],
+        });
+        self.atmosphere = Some((light, bind));
         let attachment = |label, format| {
             self.device
                 .create_texture(&TextureDescriptor {
@@ -1372,6 +1465,7 @@ impl Gpu {
         }
         self.queue
             .write_buffer(&self.screen, 16, bytemuck::bytes_of(&self.draw.light));
+        let atmosphere_index = self.draw.atmosphere_index.take();
         let data = &mut self.draw.batch;
         let frame = match self.surface.get_current_texture() {
             Ok(f) => f,
@@ -1390,6 +1484,27 @@ impl Gpu {
         let mut encoder = self.device.create_command_encoder(&Default::default());
         self.queue
             .write_buffer(&self.buf, 0, bytemuck::cast_slice(data));
+        let (light, light_bind) = self.atmosphere.as_ref().unwrap();
+        if let Some(index) = atmosphere_index {
+            let mut pass = encoder.begin_render_pass(&RenderPassDescriptor {
+                label: Some("Volumetric lighting"),
+                color_attachments: &[Some(RenderPassColorAttachment {
+                    view: light,
+                    resolve_target: None,
+                    ops: Operations {
+                        load: LoadOp::Clear(Color::TRANSPARENT),
+                        store: StoreOp::Store,
+                    },
+                })],
+                ..Default::default()
+            });
+            pass.set_pipeline(&self.atmosphere_pipeline);
+            pass.set_bind_group(0, &self.atmosphere_inputs, &[]);
+            // Reuse the fullscreen sprite's camera and cloud atlas coordinates.
+            let offset = (index * std::mem::size_of::<Sprite>()) as u64;
+            pass.set_vertex_buffer(0, self.buf.slice(offset..));
+            pass.draw(0..6, 0..1);
+        }
         {
             let mut pass = encoder.begin_render_pass(&RenderPassDescriptor {
                 label: None,
@@ -1423,6 +1538,7 @@ impl Gpu {
             });
             pass.set_pipeline(&self.pipeline);
             pass.set_bind_group(0, &self.bind, &[]);
+            pass.set_bind_group(1, light_bind, &[]);
             pass.set_vertex_buffer(0, self.buf.slice(..));
             pass.draw(0..6, 0..data.len() as u32);
         }

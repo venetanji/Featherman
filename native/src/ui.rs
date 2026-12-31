@@ -364,10 +364,14 @@ fn map_button(d: &mut Draw, g: &Game, zoom: f32) {
     };
     controls::plaque(d, p, MAP_SIZE, 26., RIM);
     let label = p - v(0., 15.);
-    d.label("Map", label - v(25., 0.), 30., CREAM);
-    let key = label + v(36., 0.);
-    d.panel(key, v(45., 24.), 7., RIM, 1.);
-    d.label("Tab", key, 21., INK);
+    if g.touch_controls {
+        d.label("Map", label, 30., CREAM);
+    } else {
+        d.label("Map", label - v(25., 0.), 30., CREAM);
+        let key = label + v(36., 0.);
+        d.panel(key, v(45., 24.), 7., RIM, 1.);
+        d.label("Tab", key, 21., INK);
+    }
     let center = p + v(0., 18.);
     for sign in [-1., 1.] {
         let end = center + v(sign * scale * 0.5, 0.);
@@ -481,16 +485,6 @@ fn energy(d: &mut Draw, g: &Game, meter: f32, warning: Option<Warning>, accent: 
         }
         if fill > 14. {
             d.panel(mid - v(0., 6.), v(fill - 10., 8.), 4., 0xfffcde, 0.47);
-        }
-        let spent = (meter - g.energy).max(0.) * width;
-        if spent > 0.5 {
-            d.panel(
-                tip - v(spent * 0.5, 0.),
-                v(spent, 18.),
-                2f32.min(spent * 0.5),
-                CREAM,
-                0.79,
-            );
         }
     }
     for i in 1..4 {
@@ -692,7 +686,11 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
     } else if g.tumble > 0. {
         "Caught! Regain your bearings"
     } else if g.hatch.is_some() {
-        "Hold Space or A to hatch"
+        if g.touch_controls {
+            "Touch and hold to hatch"
+        } else {
+            "Hold Space or A to hatch"
+        }
     } else if g.shark().is_some() {
         "Shark! Take off now"
     } else if g.message.1 > 0. {
@@ -726,7 +724,11 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
     } else if g.resting && g.energy < 0.99 {
         "Resting on land"
     } else if warning.is_some() && g.land_rate() > 0. {
-        "Release direction and tap Space or A"
+        if g.touch_controls {
+            "Lift your finger, then tap to land"
+        } else {
+            "Release direction and tap Space or A"
+        }
     } else if g.energy < 0.54 && g.land_rate() > 0. {
         "Land here to recover"
     } else if warning.is_some() {
@@ -746,11 +748,19 @@ pub fn hud(d: &mut Draw, g: &Game, fx: Feedback) {
     } else if g.raining {
         "Rain slows you down"
     } else if g.soaring {
-        "Soaring    /    Tap X to flap"
+        if g.touch_controls {
+            "Soaring    /    Swipe to flap"
+        } else {
+            "Soaring    /    Tap X to flap"
+        }
     } else if g.energy < 0.54 && g.guide {
         "Plan a stop at the green +"
     } else if g.lesson < 4 {
-        "Tap arrows to flap    /    Release to soar    /    Space to land"
+        if g.touch_controls {
+            "Drag to fly    /    Lift to glide    /    Tap to land"
+        } else {
+            "Tap arrows to flap    /    Release to soar    /    Space to land"
+        }
     } else {
         ""
     };

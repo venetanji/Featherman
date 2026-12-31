@@ -250,23 +250,39 @@ pub fn surface(d: &mut Draw, cam: V, zoom: f32, chart: bool) {
     let stride = if chart { 5 } else { 1 };
     let size = v(DX, DY) * (zoom * stride as f32);
     let half = d.size * 0.5;
-    let reach = (half + V::repeat(154.)) / zoom;
+    // Height pushes vertices outwards horizontally and up the screen.
+    // Only the lower edge needs extra rows for peaks. Keep the chart's
+    // sampling origin unchanged since its grid samples every fifth post.
+    let padding = if chart { 154. } else { 1. };
+    let reach = (half + V::repeat(padding)) / zoom;
     let x0 = ((cam.x - reach.x) / DX) as usize;
     let y0 = ((cam.y - reach.y) / DY) as usize;
     let x1 = (((cam.x + reach.x) / DX).ceil() as usize).min(COLS - stride);
-    let y1 = (((cam.y + reach.y) / DY).ceil() as usize).min(ROWS - stride);
+    let bottom = (half.y + 154.) / zoom;
+    let y1 = (((cam.y + bottom) / DY).ceil() as usize).min(ROWS - stride);
     let [sx, sy, sz, _] = d.light.direction;
     let bearing = 2. + sx / -sy * DY / DX;
     let a = (bearing as usize).min(3);
     let blend = bearing - a as f32;
     let altitude = sz / sx.hypot(sy);
-    let sunlight = |i| {
+    // A post is shared by up to four quads. Cache its six-bit sunlight
+    // for this frame, retaining just the current and next rows.
+    let sunlight = |i, sample: &mut u8| {
+        if *sample != u8::MAX {
+            return *sample;
+        }
         let p = shade(posts, i);
         let horizon = p.horizon[a] * (1. - blend) + p.horizon[a + 1] * blend;
         let f = (0.5 + (altitude - horizon) * 1.65).clamp(0., 1.);
-        p.exposure * (0.16 + 0.84 * f * f * (3. - 2. * f))
+        let light = p.exposure * (0.16 + 0.84 * f * f * (3. - 2. * f));
+        *sample = (light * 63.).round() as u8;
+        *sample
     };
-    for y in (y0..y1).step_by(stride) {
+    let mut rows = [[u8::MAX; COLS]; 2];
+    for (row, y) in (y0..y1).step_by(stride).enumerate() {
+        let top = row % 2;
+        let bottom = 1 - top;
+        rows[bottom].fill(u8::MAX);
         for x in (x0..x1).step_by(stride) {
             let i = y * COLS + x;
             let indices = [i, i + stride, i + stride * COLS, i + stride * (COLS + 1)];
@@ -280,7 +296,12 @@ pub fn surface(d: &mut Draw, cam: V, zoom: f32, chart: bool) {
                 zoom,
                 corners.map(|p| p.height),
                 corners.map(|p| p.distance),
-                indices.map(sunlight),
+                [
+                    sunlight(indices[0], &mut rows[top][x]),
+                    sunlight(indices[1], &mut rows[top][x + stride]),
+                    sunlight(indices[2], &mut rows[bottom][x]),
+                    sunlight(indices[3], &mut rows[bottom][x + stride]),
+                ],
             );
         }
     }
@@ -523,7 +544,12 @@ pub fn chart(d: &mut Draw, g: &crate::game::Game) {
     let resume = right + v(0., if stacked { 55. } else { 83. }) * k;
     controls::button(d, resume, v(203., 64.) * k, "Resume", true);
     if !stacked {
-        d.label("Tab or tap anywhere", resume + v(0., 61.), 19., mint);
+        let hint = if g.touch_controls {
+            "Tap anywhere to resume"
+        } else {
+            "Tab or tap anywhere"
+        };
+        d.label(hint, resume + v(0., 61.), 19., mint);
     }
     d.label(
         "Terrain   /   Mapzen   USGS   NOAA",

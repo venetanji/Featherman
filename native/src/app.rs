@@ -36,6 +36,23 @@ use winit::{
     keyboard::{KeyCode as Key, PhysicalKey},
     window::{Fullscreen, WindowId},
 };
+struct FlightDrag {
+    origin: V,
+    steered: bool,
+}
+impl FlightDrag {
+    fn new(origin: V) -> Self {
+        Self {
+            origin,
+            steered: false,
+        }
+    }
+    fn direction(&self, cursor: V) -> Option<V> {
+        let delta = cursor - self.origin;
+        (delta.norm_squared() >= 9. * 9.).then_some(delta)
+    }
+}
+
 struct App {
     game: Game,
     gpu: Option<gpu::Gpu>,
@@ -44,7 +61,7 @@ struct App {
     pads: Option<Gilrs>,
     keys: HashSet<Key>,
     cursor: V,
-    drag: Option<V>,
+    drag: Option<FlightDrag>,
     touch_id: Option<u64>,
     prev: Instant,
     acc: f64,
@@ -56,11 +73,49 @@ struct App {
     bench: bool,
     frames: usize,
     start: Instant,
+    frame_times: Vec<f64>,
     focused: bool,
     wait_for_neutral: bool,
     tap: Option<V>,
 }
 impl App {
+    fn new(game: Game, pads: Option<Gilrs>, bench: bool, reel: bool) -> Self {
+        Self {
+            game,
+            gpu: None,
+            #[cfg(target_arch = "wasm32")]
+            pending: Default::default(),
+            pads,
+            keys: HashSet::new(),
+            cursor: V::zeros(),
+            drag: None,
+            touch_id: None,
+            prev: Instant::now(),
+            menu_time: 0.,
+            title_time: 0.,
+            previous_mode: Mode::Menu,
+            gallery: None,
+            // The browser already played intro.csd before downloading the game.
+            intro: if cfg!(target_arch = "wasm32") || bench || reel {
+                2.
+            } else {
+                0.
+            },
+            acc: 0.,
+            bench,
+            frames: 0,
+            start: Instant::now(),
+            frame_times: if bench {
+                Vec::with_capacity(720)
+            } else {
+                Vec::new()
+            },
+            focused: true,
+            wait_for_neutral: false,
+            tap: None,
+        }
+    }
+
     fn key(&mut self, k: Key) {
         if self.game.track.open {
             if matches!(k, Key::Tab | Key::Escape | Key::Space | Key::Enter) {
@@ -212,7 +267,7 @@ impl App {
                 Some(0) => self.game.back(),
                 Some(1) => self.key(Key::Tab),
                 Some(2) => self.game.zoom.cycle(),
-                _ => self.drag = Some(self.cursor),
+                _ => self.drag = Some(FlightDrag::new(self.cursor)),
             }
         } else if let Some(i) = ui::choice(
             self.gpu.as_ref().unwrap().draw.size,
@@ -224,18 +279,16 @@ impl App {
         }
     }
     fn release(&mut self) {
-        if let Some(p) = self.drag {
-            if (self.cursor - p).norm() >= 9. && self.game.mode == Mode::Fly {
-                self.tap = Some(self.cursor - p);
-            }
+        let Some(drag) = self.drag.take() else { return };
+        if drag.steered || self.game.mode != Mode::Fly || self.game.hatch.is_some() {
+            return;
         }
-        if self.drag.is_some_and(|p| (self.cursor - p).norm() < 9.)
-            && self.game.mode == Mode::Fly
-            && self.game.hatch.is_none()
-        {
-            self.game.activate()
+        // A swipe between simulation steps still gets one beat. A landing
+        // tap supersedes any swipe that hasn't been consumed yet.
+        self.tap = drag.direction(self.cursor);
+        if self.tap.is_none() {
+            self.game.activate();
         }
-        self.mouse(false);
     }
     fn input(&mut self) -> (V, bool) {
         let mut pad = V::zeros();
@@ -285,11 +338,12 @@ impl App {
                 key(Key::ArrowRight, Key::KeyD) - key(Key::ArrowLeft, Key::KeyA),
                 key(Key::ArrowDown, Key::KeyS) - key(Key::ArrowUp, Key::KeyW),
             );
-        if let Some(p) = self.drag {
-            let d = self.cursor - p;
-            if d.norm() >= 9. {
-                dir += d / 78.
-            }
+        if let Some(d) = self
+            .drag
+            .as_ref()
+            .and_then(|drag| drag.direction(self.cursor))
+        {
+            dir += d / 78.;
         }
         if self.wait_for_neutral {
             self.wait_for_neutral = dir.norm_squared() > 0.001;
@@ -299,6 +353,28 @@ impl App {
             dir,
             held || self.keys.contains(&Key::Space) || self.keys.contains(&Key::Enter),
         )
+    }
+    fn advance(&mut self, dir: V, held: bool) {
+        // A render at 144 Hz may have no 120 Hz physics step.
+        if self.acc >= STEP {
+            if let Some(drag) = &mut self.drag {
+                drag.steered |= drag.direction(self.cursor).is_some();
+            }
+        }
+        while self.acc >= STEP {
+            let tap = self.tap.take().unwrap_or_default();
+            self.game.tick(
+                if self.bench {
+                    v(0., -1.)
+                } else if dir.norm_squared() > 0.001 {
+                    dir
+                } else {
+                    tap
+                },
+                held,
+            );
+            self.acc -= STEP
+        }
     }
     fn redraw(&mut self, el: &ActiveEventLoop) {
         let now = Instant::now();
@@ -326,20 +402,7 @@ impl App {
         {
             self.acc += dt;
         }
-        while self.acc >= STEP {
-            let tap = self.tap.take().unwrap_or_default();
-            self.game.tick(
-                if self.bench {
-                    v(0., -1.)
-                } else if dir.norm_squared() > 0.001 {
-                    dir
-                } else {
-                    tap
-                },
-                held,
-            );
-            self.acc -= STEP
-        }
+        self.advance(dir, held);
         if self.game.mode == Mode::Fly && !self.game.track.open && self.gallery.is_none() {
             self.game.zoom.animate(dt as f32);
         }
@@ -408,16 +471,22 @@ impl App {
         }
         self.frames += 1;
         if self.bench {
-            if self.frames == 60 {
-                self.start = Instant::now()
+            let end = Instant::now();
+            if self.frames > 60 {
+                self.frame_times
+                    .push((end - self.start).as_secs_f64() * 1000.);
             }
+            self.start = end;
             if self.frames == 780 {
+                self.frame_times.sort_unstable_by(f64::total_cmp);
+                let seconds = self.frame_times.iter().sum::<f64>() / 1000.;
+                let percentile =
+                    |p: usize| self.frame_times[(p * self.frame_times.len()).div_ceil(100) - 1];
                 println!(
-                    "{} x {} surface, 720 presented frames in {:.3}s, {:.1} fps",
+                    "{} x {} surface, 720 presented frames in {:.3}s, {:.1} fps, frame ms p50 {:.2} p95 {:.2} p99 {:.2}",
                     gpu.window.inner_size().width,
                     gpu.window.inner_size().height,
-                    self.start.elapsed().as_secs_f64(),
-                    720. / self.start.elapsed().as_secs_f64()
+                    seconds, 720. / seconds, percentile(50), percentile(95), percentile(99)
                 );
                 el.exit()
             }
@@ -540,7 +609,7 @@ impl ApplicationHandler for App {
                         self.game.zoom.cycle();
                         return;
                     }
-                    self.game.zoom.touch_default();
+                    self.game.use_touch_controls();
                     if self.touch_id.is_none() {
                         self.touch_id = Some(touch.id);
                     }
@@ -611,40 +680,72 @@ fn launch(event_loop: EventLoop<()>, save_dir: Option<std::path::PathBuf>) {
             game.watch_story();
         }
     }
-    let app = App {
-        game,
-        gpu: None,
-        #[cfg(target_arch = "wasm32")]
-        pending: Default::default(),
-        pads: Gilrs::new().ok(),
-        keys: HashSet::new(),
-        cursor: V::zeros(),
-        drag: None,
-        touch_id: None,
-        prev: Instant::now(),
-        menu_time: 0.,
-        title_time: 0.,
-        previous_mode: Mode::Menu,
-        gallery: None,
-        // The browser already played intro.csd before downloading the game.
-        intro: if cfg!(target_arch = "wasm32") || bench || reel {
-            2.
-        } else {
-            0.
-        },
-        acc: 0.,
-        bench,
-        frames: 0,
-        start: Instant::now(),
-        focused: true,
-        wait_for_neutral: false,
-        tap: None,
-    };
+    let app = App::new(game, Gilrs::new().ok(), bench, reel);
     #[cfg(not(target_arch = "wasm32"))]
     event_loop.run_app(&mut { app }).unwrap();
     #[cfg(target_arch = "wasm32")]
     {
         use winit::platform::web::EventLoopExtWebSys;
         event_loop.spawn_app(app);
+    }
+}
+
+#[cfg(test)]
+mod pointer_tests {
+    use super::*;
+
+    fn flight() -> App {
+        let mut game = Game::new(1, 745, audio::Sound::new());
+        game.hazards.clear();
+        game.map.items.clear();
+        let mut app = App::new(game, None, false, false);
+        app.intro = 2.;
+        app.drag = Some(FlightDrag::new(V::zeros()));
+        app.cursor = v(80., 0.);
+        app
+    }
+
+    fn step(app: &mut App) {
+        let (dir, held) = app.input();
+        app.acc += STEP;
+        app.advance(dir, held);
+    }
+
+    #[test]
+    fn releasing_a_steering_drag_glides_without_an_extra_beat() {
+        let mut app = flight();
+        step(&mut app);
+        let beats = app.game.beats;
+        app.release();
+        step(&mut app);
+        assert!(app.game.soaring);
+        assert_eq!(app.game.beats, beats);
+    }
+
+    #[test]
+    fn returning_to_the_drag_origin_is_not_a_landing_tap() {
+        let mut app = flight();
+        step(&mut app);
+        app.cursor = V::zeros();
+        app.release();
+        step(&mut app);
+        assert!(!app.game.resting && app.game.soaring);
+    }
+
+    #[test]
+    fn short_swipes_count_once_but_a_later_landing_cancels_a_pending_flap() {
+        let mut app = flight();
+        let (dir, held) = app.input();
+        app.acc = STEP * 0.5;
+        app.advance(dir, held);
+        app.release();
+        step(&mut app);
+        assert_eq!(app.game.beats, 1);
+        app.drag = Some(FlightDrag::new(V::zeros()));
+        app.release();
+        app.drag = Some(FlightDrag::new(app.cursor));
+        app.release();
+        step(&mut app);
+        assert!(app.game.resting);
     }
 }

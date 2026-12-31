@@ -181,6 +181,7 @@ pub struct Game {
     pub story: crate::story::Story,
     pub track: flyway::Track,
     pub zoom: FlightZoom,
+    pub touch_controls: bool,
     // Cosmetic feedback follows fixed-step events even between renders.
     pub meter: f32,
     pub previous_meter: f32,
@@ -272,9 +273,11 @@ impl Game {
                 });
             }
         }
+        let touch_controls = cfg!(any(target_os = "ios", target_os = "android"));
         let mut g = Self {
             story: Default::default(),
-            zoom: FlightZoom::new(cfg!(any(target_os = "ios", target_os = "android"))),
+            zoom: FlightZoom::new(touch_controls),
+            touch_controls,
             track: flyway::Track {
                 next: 1,
                 points: vec![start],
@@ -434,10 +437,15 @@ impl Game {
             b.turn(dt);
         }
     }
+    pub fn use_touch_controls(&mut self) {
+        self.touch_controls = true;
+        self.zoom.touch_default();
+    }
     pub fn start(&mut self, id: usize) {
         let guide = self.guide;
         let classic = self.classic;
         let zoom = self.zoom;
+        let touch_controls = self.touch_controls;
         let mut story = std::mem::take(&mut self.story);
         story.active = false;
         *self = Self::new(id, self.rng.0, self.sound.clone());
@@ -445,6 +453,7 @@ impl Game {
         self.guide = guide;
         self.classic = classic;
         self.zoom = zoom;
+        self.touch_controls = touch_controls;
         self.sound.play(Cue::Land);
     }
     pub fn menu(&mut self) {
@@ -1380,7 +1389,7 @@ mod tests {
     fn flight_zoom_follows_touch_until_the_player_chooses_a_view() {
         let mut g = Game::new(0, 745, Sound::new());
         assert_eq!(g.zoom.scale(), 1.);
-        g.zoom.touch_default();
+        g.use_touch_controls();
         assert_eq!(g.zoom.scale(), 1.3);
         g.zoom.cycle();
         g.zoom.animate(1. / 60.);
@@ -1390,10 +1399,12 @@ mod tests {
         }
         assert_eq!(g.zoom.scale(), 1.6);
         g.start(1);
+        assert!(g.touch_controls);
         assert_eq!(g.zoom.label(), "1.6x");
         g.zoom.cycle();
-        g.zoom.touch_default();
+        g.use_touch_controls();
         g.retry();
+        assert!(g.touch_controls);
         g.zoom.animate(1.);
         assert_eq!(g.zoom.scale(), 1.);
         assert_eq!(g.zoom.label(), "1x");
